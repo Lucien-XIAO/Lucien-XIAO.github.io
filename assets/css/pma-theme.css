@@ -1134,3 +1134,58 @@ a.parcours-course-name:hover { text-decoration: underline; text-underline-offset
   .course-meta-grid { grid-template-columns: 1fr; }
   .info-cards-grid { grid-template-columns: 1fr; }
 }
+
+/* Personal guide notice, kept distinct from informational alerts. */
+body.theme-claude.pma-page .alert.pma-disclaimer {
+  --pma-notice-color: #b42318;
+  background: rgba(180, 35, 24, 0.055);
+  border: 1px solid rgba(180, 35, 24, 0.24);
+  border-left: 3px solid var(--pma-notice-color);
+  margin: 0 0 40px;
+  padding: 20px 24px;
+  gap: 14px;
+}
+body.theme-claude.pma-page .pma-disclaimer > i {
+  color: var(--pma-notice-color);
+  font-size: 20px;
+  margin-top: 3px;
+}
+body.theme-claude.pma-page .pma-disclaimer-content {
+  min-width: 0;
+}
+body.theme-claude.pma-page .pma-disclaimer-title {
+  border: 0;
+  padding: 0;
+  color: var(--pma-notice-color);
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.4;
+  margin: 0 0 8px;
+}
+body.theme-claude.pma-page .pma-disclaimer p {
+  color: var(--site-text);
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 0;
+}
+[data-theme="dark"] body.theme-claude.pma-page .alert.pma-disclaimer {
+  --pma-notice-color: #ff958c;
+  background: rgba(255, 149, 140, 0.07);
+  border-color: rgba(255, 149, 140, 0.3);
+  border-left-color: var(--pma-notice-color);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) body.theme-claude.pma-page .alert.pma-disclaimer {
+    --pma-notice-color: #ff958c;
+    background: rgba(255, 149, 140, 0.07);
+    border-color: rgba(255, 149, 140, 0.3);
+    border-left-color: var(--pma-notice-color);
+  }
+}
+@media (max-width: 600px) {
+  body.theme-claude.pma-page .alert.pma-disclaimer {
+    padding: 16px;
+    gap: 10px;
+  }
+}

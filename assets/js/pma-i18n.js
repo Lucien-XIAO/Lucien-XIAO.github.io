@@ -1,5 +1,13 @@
 (function () {
   const TRANSLATIONS = {
+    "Attention — Guide non officiel": {
+      en: "Important — Unofficial guide",
+      zh: "注意——非官方指南",
+    },
+    "Ce guide non officiel du M2-PMA s’appuie sur mon expérience personnelle au cours de l’année universitaire 2025–2026. Il est fourni à titre indicatif et peut contenir des erreurs ou des informations obsolètes. Pour les candidatures, les choix de cours et les démarches administratives, référez-vous aux documents officiels à jour et vérifiez les informations auprès de l’équipe pédagogique. Je décline toute responsabilité quant aux décisions prises sur la base de ce guide et à leurs conséquences.": {
+      en: "This unofficial M2-PMA guide is based on my personal experience during the 2025–2026 academic year. It is provided for information only and may contain errors or outdated information. For applications, course choices and administrative procedures, consult the latest official documents and check with the program team. I accept no responsibility for decisions made on the basis of this guide or their consequences.",
+      zh: "本指南根据我在 2025–2026 学年的个人经历整理，属于非官方 M2-PMA 指南，仅供参考，可能存在错误或过时信息。涉及申请、选课或行政手续时，请向项目教学团队核实，并以最新官方文件为准。对于读者依据本指南作出的决定及其后果，我不承担责任。",
+    },
     "Doctorat (Thèse) – Synthèse du processus de candidature": {
       en: "Doctorate (PhD) - Application Process Summary",
       zh: "博士申请流程概要",

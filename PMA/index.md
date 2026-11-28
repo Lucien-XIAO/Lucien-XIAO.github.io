@@ -14,6 +14,15 @@ layout: pma
   </div>
 </div>
 
+<!-- ===== GUIDE NOTICE ===== -->
+<aside class="alert pma-disclaimer" aria-labelledby="pma-disclaimer-title" data-pma-i18n-scope>
+  <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+  <div class="pma-disclaimer-content">
+    <h2 class="pma-disclaimer-title" id="pma-disclaimer-title">Attention — Guide non officiel</h2>
+    <p>Ce guide non officiel du M2-PMA s’appuie sur mon expérience personnelle au cours de l’année universitaire 2025–2026. Il est fourni à titre indicatif et peut contenir des erreurs ou des informations obsolètes. Pour les candidatures, les choix de cours et les démarches administratives, référez-vous aux documents officiels à jour et vérifiez les informations auprès de l’équipe pédagogique. Je décline toute responsabilité quant aux décisions prises sur la base de ce guide et à leurs conséquences.</p>
+  </div>
+</aside>
+
 <!-- ===== INTRODUCTION ===== -->
 <div class="pma-section">
   <h2 class="pma-section-title"><i class="fa-solid fa-circle-info"></i> Présentation du programme</h2>
