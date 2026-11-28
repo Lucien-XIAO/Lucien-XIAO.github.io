@@ -639,6 +639,16 @@
       fr: "Encadrement :",
       zh: "指导教师：",
     },
+    "home.last_updated": {
+      en: "Last updated:",
+      fr: "Dernière mise à jour :",
+      zh: "最后更新：",
+    },
+    "home.last_updated.timezone": {
+      en: "(Paris time)",
+      fr: "(heure de Paris)",
+      zh: "（巴黎时间）",
+    },
     "footer.copyright": {
       en: "© 2026 Yuguang XIAO. All rights reserved.",
       fr: "© 2026 Yuguang XIAO. Tous droits réservés.",

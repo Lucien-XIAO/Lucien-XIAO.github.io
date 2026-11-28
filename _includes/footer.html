@@ -1,5 +1,12 @@
 <footer class="site-footer">
   <div class="footer-inner">
+    {% if page.url == "/" %}
+    <p class="home-last-updated">
+      <span data-i18n="home.last_updated">Last updated:</span>
+      <time datetime="{{ site.time | date_to_xmlschema }}">{{ site.time | date: "%Y-%m-%d %H:%M" }}</time>
+      <span data-i18n="home.last_updated.timezone">(Paris time)</span>
+    </p>
+    {% endif %}
     <p data-i18n="footer.copyright">&copy; 2026 Yuguang XIAO. All rights reserved.</p>
     <button class="back-to-top" id="backToTop" aria-label="Back to top" data-i18n-aria-label="footer.back_to_top">
       <i class="fa-solid fa-arrow-up"></i>
