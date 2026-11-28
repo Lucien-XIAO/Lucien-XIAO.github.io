@@ -2661,9 +2661,9 @@
       zh: '我已在 <a href="https://www.univ-gustave-eiffel.fr/" target="_blank" rel="noopener noreferrer">UGE</a> 开始博士阶段并入职博士研究岗位，在 <a href="https://lama-umr8050.fr/" target="_blank" rel="noopener noreferrer">LAMA</a> 研究数学统计力学中的界面模型。',
     },
     "cv.doctoral.institution": {
-      en: "Université Gustave Eiffel",
-      fr: "Université Gustave Eiffel",
-      zh: "Université Gustave Eiffel",
+      en: "Université Gustave Eiffel, Champs-sur-Marne",
+      fr: "Université Gustave Eiffel, Champs-sur-Marne",
+      zh: "Université Gustave Eiffel, Champs-sur-Marne",
     },
     "home.news.graduated": {
       en: "I have completed my M2 at Sorbonne Université. My <a href=\"/#experience\">internship report and slides</a> on the inverse-square long-range Ising model are now available.",

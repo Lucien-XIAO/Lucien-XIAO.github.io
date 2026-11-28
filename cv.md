@@ -27,7 +27,7 @@ title: Curriculum Vitae
           <h3><span data-i18n="cv.doctoral.degree">PhD in Mathematics · Doctoral researcher</span> <span class="cv-status" data-i18n="cv.doctoral.status">Current</span></h3>
           <p class="cv-institution">
             <img class="cv-school-logo cv-school-logo-uge" src="/assets/img/uge-mark.svg" width="24" height="24" alt="" loading="lazy" decoding="async">
-            <span data-i18n="cv.doctoral.institution">Université Gustave Eiffel</span>
+            <span data-i18n="cv.doctoral.institution">Université Gustave Eiffel, Champs-sur-Marne</span>
           </p>
           <p data-i18n="cv.doctoral.unit">Research unit: LAMA (CNRS, Université Gustave Eiffel & Université Paris-Est Créteil).</p>
           <p data-i18n-html="cv.doctoral.project">Doctoral project: <strong><em>Modèles d’Interfaces en Mécanique Statistique Mathématique</em></strong>.</p>
