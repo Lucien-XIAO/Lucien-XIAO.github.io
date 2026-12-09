@@ -1,0 +1,3142 @@
+/* ==========================================================================
+   Refinement layer — December 2026
+   Loaded last, after editorial.css (see _includes/head.html and
+   _layouts/pma.html). It keeps the September layout, the content and every
+   class name, and only refines typography, colour, spacing and component
+   detail. It also repairs a few rendering glitches left by earlier layers
+   (nested card shadows, the off-centre homepage footer, the 100vw hero that
+   scrolled sideways on Windows, unreadable widgets in dark mode).
+
+   Screen only: the print stylesheet for the CV in editorial.css is untouched.
+   To switch the whole refresh off, remove the two <link> tags that load it.
+   ========================================================================== */
+
+@media screen {
+
+  /* ------------------------------------------------------------------------
+     1. Tokens
+     The --site-* names come from editorial.css; the legacy --claude-* names
+     resolve through them, so older rules pick these values up as well.
+     ------------------------------------------------------------------------ */
+
+  :root,
+  [data-theme="light"] {
+    color-scheme: light;
+
+    --site-accent: #2f7380;
+    --site-accent-strong: #225964;
+    --site-accent-soft: rgba(47, 115, 128, 0.075);
+    --site-accent-line: rgba(47, 115, 128, 0.45);
+
+    --site-bg: #ffffff;
+    --site-surface: #ffffff;
+    --site-sunk: #f4f7f7;
+
+    --site-text: #1e2528;
+    --site-ink-soft: #3a4447;
+    --site-muted: #5c676b;
+    --site-faint: #8a9396;
+
+    --site-border: rgba(30, 37, 40, 0.12);
+    --site-border-strong: rgba(30, 37, 40, 0.22);
+
+    --site-radius: 6px;
+    --site-radius-lg: 10px;
+
+    /* Flat by default: only floating things (menus, the portrait) cast a shadow. */
+    --site-shadow: none;
+    --site-shadow-pop: 0 1px 2px rgba(17, 32, 36, 0.06), 0 16px 36px -16px rgba(17, 32, 36, 0.28);
+    --site-shadow-photo: 0 1px 2px rgba(17, 32, 36, 0.08), 0 22px 44px -22px rgba(17, 32, 36, 0.38);
+
+    --site-logo-tile: #ffffff;
+    --site-nav-bg: rgba(255, 255, 255, 0.86);
+    --site-on-accent: #ffffff;
+
+    /* Semantic tints, used only by the M2-PMA guide (badges, alerts, mentions). */
+    --site-red: #9c342d;
+    --site-red-soft: rgba(176, 65, 58, 0.09);
+    --site-red-line: rgba(176, 65, 58, 0.26);
+    --site-blue: #2a5593;
+    --site-blue-soft: rgba(49, 93, 168, 0.08);
+    --site-blue-line: rgba(49, 93, 168, 0.26);
+    --site-amber: #855610;
+    --site-amber-soft: rgba(176, 116, 28, 0.1);
+    --site-amber-line: rgba(176, 116, 28, 0.3);
+    --site-green: #23634a;
+    --site-green-soft: rgba(44, 122, 89, 0.09);
+    --site-green-line: rgba(44, 122, 89, 0.28);
+
+    --site-font-display: "Spectral", "Noto Serif SC", "Songti SC", "STSong", Georgia, "Times New Roman", serif;
+    --site-font-cjk: "Noto Serif SC", "Songti SC", "STSong", serif;
+    --site-font-text: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+
+    --claude-paper-rgb: 255, 255, 255;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+
+      --site-accent: #88c4cf;
+      --site-accent-strong: #a9d8df;
+      --site-accent-soft: rgba(136, 196, 207, 0.11);
+      --site-accent-line: rgba(136, 196, 207, 0.5);
+
+      --site-bg: #111618;
+      --site-surface: #171d20;
+      --site-sunk: #161c1f;
+
+      --site-text: #e8ecec;
+      --site-ink-soft: #c9d0d1;
+      --site-muted: #a2acaf;
+      --site-faint: #778286;
+
+      --site-border: rgba(232, 236, 236, 0.13);
+      --site-border-strong: rgba(232, 236, 236, 0.24);
+
+      --site-shadow: none;
+      --site-shadow-pop: 0 1px 2px rgba(0, 0, 0, 0.4), 0 18px 40px -16px rgba(0, 0, 0, 0.7);
+      --site-shadow-photo: 0 1px 2px rgba(0, 0, 0, 0.5), 0 24px 48px -22px rgba(0, 0, 0, 0.8);
+
+      --site-logo-tile: #f3f5f5;
+      --site-nav-bg: rgba(17, 22, 24, 0.84);
+      --site-on-accent: #0d1214;
+
+      --site-red: #f0a69e;
+      --site-red-soft: rgba(240, 166, 158, 0.12);
+      --site-red-line: rgba(240, 166, 158, 0.32);
+      --site-blue: #a8c4ec;
+      --site-blue-soft: rgba(168, 196, 236, 0.12);
+      --site-blue-line: rgba(168, 196, 236, 0.32);
+      --site-amber: #e4bf80;
+      --site-amber-soft: rgba(228, 191, 128, 0.12);
+      --site-amber-line: rgba(228, 191, 128, 0.32);
+      --site-green: #96d3b8;
+      --site-green-soft: rgba(150, 211, 184, 0.12);
+      --site-green-line: rgba(150, 211, 184, 0.32);
+
+      --claude-paper-rgb: 23, 29, 32;
+    }
+  }
+
+  [data-theme="dark"] {
+    color-scheme: dark;
+
+    --site-accent: #88c4cf;
+    --site-accent-strong: #a9d8df;
+    --site-accent-soft: rgba(136, 196, 207, 0.11);
+    --site-accent-line: rgba(136, 196, 207, 0.5);
+
+    --site-bg: #111618;
+    --site-surface: #171d20;
+    --site-sunk: #161c1f;
+
+    --site-text: #e8ecec;
+    --site-ink-soft: #c9d0d1;
+    --site-muted: #a2acaf;
+    --site-faint: #778286;
+
+    --site-border: rgba(232, 236, 236, 0.13);
+    --site-border-strong: rgba(232, 236, 236, 0.24);
+
+    --site-shadow: none;
+    --site-shadow-pop: 0 1px 2px rgba(0, 0, 0, 0.4), 0 18px 40px -16px rgba(0, 0, 0, 0.7);
+    --site-shadow-photo: 0 1px 2px rgba(0, 0, 0, 0.5), 0 24px 48px -22px rgba(0, 0, 0, 0.8);
+
+    --site-logo-tile: #f3f5f5;
+    --site-nav-bg: rgba(17, 22, 24, 0.84);
+    --site-on-accent: #0d1214;
+
+    --site-red: #f0a69e;
+    --site-red-soft: rgba(240, 166, 158, 0.12);
+    --site-red-line: rgba(240, 166, 158, 0.32);
+    --site-blue: #a8c4ec;
+    --site-blue-soft: rgba(168, 196, 236, 0.12);
+    --site-blue-line: rgba(168, 196, 236, 0.32);
+    --site-amber: #e4bf80;
+    --site-amber-soft: rgba(228, 191, 128, 0.12);
+    --site-amber-line: rgba(228, 191, 128, 0.32);
+    --site-green: #96d3b8;
+    --site-green-soft: rgba(150, 211, 184, 0.12);
+    --site-green-line: rgba(150, 211, 184, 0.32);
+
+    --claude-paper-rgb: 23, 29, 32;
+  }
+
+  /* ------------------------------------------------------------------------
+     2. Base
+     ------------------------------------------------------------------------ */
+
+  body.theme-claude {
+    background: var(--site-bg);
+    color: var(--site-text);
+    font-family: var(--site-font-text);
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body.theme-claude ::selection {
+    background: color-mix(in srgb, var(--site-accent) 24%, transparent);
+    color: inherit;
+  }
+
+  body.theme-claude :focus-visible {
+    border-radius: var(--site-radius);
+    outline: 2px solid var(--site-accent);
+    outline-offset: 3px;
+  }
+
+  /* One display face for every heading that earlier layers set in a serif.
+     Spectral leads so that Latin text, digits and French apostrophes use Latin
+     glyphs; Chinese falls through to Noto Serif SC. */
+  body.theme-claude :is(
+    .mobile-brand,
+    .home-hero-copy h1,
+    .section-title,
+    .publications-hero h1,
+    .teaching-hero h1,
+    .talks-hero h1,
+    .cv-hero h1,
+    .notebook-hero h1,
+    .notebook-detail-hero h1,
+    .mathreader-hero h1,
+    .cv-section-title,
+    .teaching-period-title,
+    .notebook-section-title,
+    .mathreader-section h2,
+    .cv-document-header h1,
+    .cv-document-section h2,
+    .notebook-card h2,
+    .lab-card h2,
+    .notebook-placeholder h2,
+    .notebook-selection h2,
+    .notebook-photo-selection h2,
+    .translation-catalog h2,
+    .translation-statement-copy h2,
+    .translation-feature-copy h2,
+    .essay-article h2,
+    .saw-rule-demo-header h3,
+    .saw-explorer-header h3,
+    .pma-hero h1,
+    .pma-section-title,
+    .rule-section-title,
+    .essay-article[lang="en"],
+    .essay-article[lang="fr"]
+  ) {
+    font-family: var(--site-font-display);
+  }
+
+  body.theme-claude.pma-page :is(.pma-hero h1, .pma-section-title, .rule-section-title) {
+    font-family: var(--site-font-display);
+  }
+
+  /* ------------------------------------------------------------------------
+     3. Navigation
+     ------------------------------------------------------------------------ */
+
+  body.theme-claude .top-nav {
+    background: var(--site-nav-bg);
+    border-bottom: 1px solid var(--site-border);
+  }
+
+  @media (min-width: 641px) {
+    /* The mobile menu is a fixed child of the bar, so the blur stays desktop-only. */
+    body.theme-claude .top-nav {
+      -webkit-backdrop-filter: saturate(1.5) blur(16px);
+      backdrop-filter: saturate(1.5) blur(16px);
+    }
+  }
+
+  body.theme-claude .nav-left {
+    gap: 28px;
+  }
+
+  /* Small tablets keep the full bar, so the links sit closer together. */
+  @media (min-width: 641px) and (max-width: 820px) {
+    body.theme-claude .nav-left,
+    body.theme-claude.pma-page .nav-left {
+      gap: 16px;
+    }
+  }
+
+  body.theme-claude .nav-left > a,
+  body.theme-claude .nav-left > a:not(:first-child),
+  body.theme-claude .nav-more > summary {
+    border-bottom: 2px solid transparent;
+    color: var(--site-ink-soft);
+    font-family: var(--site-font-text);
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.005em;
+    padding: 10px 0 8px;
+  }
+
+  body.theme-claude .nav-left > a:hover,
+  body.theme-claude .nav-left > a:not(:first-child):hover,
+  body.theme-claude .nav-more > summary:hover {
+    color: var(--site-accent-strong);
+  }
+
+  body.theme-claude .nav-left > a.nav-active,
+  body.theme-claude .nav-left > a:not(:first-child).nav-active,
+  body.theme-claude .nav-more-active > summary {
+    border-bottom-color: var(--site-accent);
+    color: var(--site-text);
+    font-weight: 600;
+  }
+
+  /* A drawn chevron instead of the "⌄" glyph, which sits differently per font. */
+  body.theme-claude .nav-more > summary {
+    gap: 8px;
+  }
+
+  body.theme-claude .nav-more > summary::after {
+    border-bottom: 1.5px solid currentColor;
+    border-right: 1.5px solid currentColor;
+    content: "";
+    height: 5px;
+    margin-top: -3px;
+    opacity: 0.7;
+    transform: rotate(45deg);
+    width: 5px;
+  }
+
+  body.theme-claude .nav-more[open] > summary::after {
+    margin-top: 3px;
+    transform: rotate(-135deg);
+  }
+
+  body.theme-claude .nav-more-menu {
+    background: var(--site-surface);
+    border: 1px solid var(--site-border);
+    border-radius: var(--site-radius-lg);
+    box-shadow: var(--site-shadow-pop);
+    gap: 1px;
+    left: -12px;
+    min-width: 184px;
+    padding: 6px;
+    top: calc(100% + 12px);
+  }
+
+  /* The second selector outranks an old ".nav-left a:not(:first-child)" rule
+     that indented and emboldened every menu item but the first. */
+  body.theme-claude .nav-left .nav-more-menu a,
+  body.theme-claude .nav-left .nav-more-menu a:not(:first-child) {
+    border: 0;
+    border-radius: 6px;
+    color: var(--site-ink-soft);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.3;
+    margin: 0;
+    padding: 9px 10px;
+  }
+
+  body.theme-claude .nav-left .nav-more-menu a:hover,
+  body.theme-claude .nav-left .nav-more-menu a:not(:first-child):hover {
+    background: var(--site-accent-soft);
+    color: var(--site-accent-strong);
+  }
+
+  body.theme-claude .nav-left .nav-more-menu a.nav-active,
+  body.theme-claude .nav-left .nav-more-menu a:not(:first-child).nav-active {
+    background: var(--site-accent-soft);
+    color: var(--site-text);
+    font-weight: 600;
+  }
+
+  /* Language and theme controls: quiet icon buttons rather than outlined boxes. */
+  body.theme-claude .nav-right {
+    gap: 4px;
+  }
+
+  body.theme-claude .language-switcher {
+    gap: 2px;
+  }
+
+  body.theme-claude .language-flag,
+  body.theme-claude .nav-right .theme-toggle,
+  body.theme-claude .hamburger {
+    background: transparent;
+    border: 0;
+    border-radius: 999px !important;
+    color: var(--site-ink-soft);
+    height: 36px;
+    transition: background-color 140ms ease, color 140ms ease !important;
+    width: 36px;
+  }
+
+  body.theme-claude .language-flag {
+    font-size: 19px;
+  }
+
+  body.theme-claude .nav-right .theme-toggle {
+    font-size: 16px;
+    padding: 0;
+  }
+
+  body.theme-claude .language-flag:hover,
+  body.theme-claude .nav-right .theme-toggle:hover,
+  body.theme-claude .hamburger:hover {
+    background: var(--site-accent-soft);
+    color: var(--site-accent-strong);
+  }
+
+  /* ------------------------------------------------------------------------
+     4. Homepage hero
+     ------------------------------------------------------------------------ */
+
+  /* Full-bleed through the layout instead of 100vw, which overflowed by the
+     scrollbar width wherever scrollbars take up space. */
+  body.theme-claude.home-page .wrapper {
+    max-width: none;
+    padding: 0;
+  }
+
+  body.theme-claude.home-page .content {
+    padding: 64px 0 0;
+  }
+
+  body.theme-claude .home-hero {
+    box-sizing: border-box;
+    margin: 0;
+    min-height: calc(100svh - 64px);
+    /* Room below the copy for the interface drawn by home-research-animation.js. */
+    padding: 48px 0 clamp(160px, 21svh, 208px);
+    width: 100%;
+  }
+
+  body.theme-claude .home-research-canvas {
+    opacity: 0.9;
+  }
+
+  body.theme-claude .home-hero-inner {
+    gap: clamp(40px, 6.2vw, 78px);
+    grid-template-columns: 248px minmax(0, 1fr);
+    max-width: 940px;
+  }
+
+  body.theme-claude .home-portrait {
+    border: 0;
+    border-radius: 8px;
+    box-shadow: var(--site-shadow-photo);
+    height: 308px;
+    outline: 1px solid rgba(0, 0, 0, 0.08);
+    outline-offset: -1px;
+    width: 248px;
+  }
+
+  body.theme-claude .home-hero-copy h1 {
+    font-size: clamp(46px, 5.7vw, 68px);
+    font-weight: 500;
+    letter-spacing: -0.024em;
+    line-height: 1.02;
+    margin: 0 0 22px;
+  }
+
+  body.theme-claude .home-hero-copy h1 span {
+    color: var(--site-muted);
+    font-family: var(--site-font-cjk);
+    font-size: 0.3em;
+    font-weight: 500;
+    letter-spacing: 0.34em;
+    margin-top: 18px;
+  }
+
+  body.theme-claude .home-hero-copy > p {
+    color: var(--site-ink-soft);
+    font-size: clamp(18px, 1.75vw, 20.5px);
+    line-height: 1.6;
+    max-width: 30em;
+    text-wrap: pretty;
+  }
+
+  body.theme-claude .home-email {
+    border-bottom: 1px solid var(--site-accent-line);
+    border-radius: 0 !important;
+    color: var(--site-muted);
+    font-size: 14.5px;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.005em;
+    margin-top: 20px;
+    padding: 0 0 1px;
+    transition: color 140ms ease, border-color 140ms ease !important;
+  }
+
+  body.theme-claude .home-email:hover {
+    border-bottom-color: var(--site-accent);
+    color: var(--site-accent-strong);
+  }
+
+  body.theme-claude .home-hero-actions {
+    gap: 12px;
+    margin-top: 30px;
+  }
+
+  body.theme-claude .home-action {
+    background: var(--site-surface);
+    border: 1px solid var(--site-border-strong);
+    border-radius: 8px;
+    color: var(--site-text);
+    font-size: 14.5px;
+    font-weight: 600;
+    letter-spacing: 0.005em;
+    min-height: 44px;
+    padding: 0 22px;
+    transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease !important;
+  }
+
+  body.theme-claude .home-action:hover {
+    background: var(--site-surface);
+    border-color: var(--site-accent);
+    color: var(--site-accent-strong);
+  }
+
+  body.theme-claude .home-action-primary {
+    background: var(--site-accent);
+    border-color: var(--site-accent);
+    color: var(--site-on-accent);
+  }
+
+  body.theme-claude .home-action-primary:hover {
+    background: var(--site-accent-strong);
+    border-color: var(--site-accent-strong);
+    color: var(--site-on-accent);
+  }
+
+  body.theme-claude .home-scroll-cue {
+    bottom: 22px;
+    color: var(--site-faint);
+    font-size: 10px;
+    letter-spacing: 0.18em;
+  }
+
+  /* ------------------------------------------------------------------------
+     5. Homepage sections
+     ------------------------------------------------------------------------ */
+
+  body.theme-claude.home-page .section {
+    margin: 0 auto 88px;
+    max-width: 820px;
+    padding: 0 32px;
+  }
+
+  body.theme-claude.home-page .section:first-of-type {
+    padding-top: 28px;
+  }
+
+  body.theme-claude.home-page .section:last-of-type {
+    margin-bottom: 104px;
+  }
+
+  body.theme-claude .section-title,
+  body.theme-claude .section.is-collapsible .section-title,
+  body.theme-claude #interests .section-title {
+    border-bottom: 1px solid var(--site-border);
+    font-size: 28px;
+    font-weight: 500;
+    letter-spacing: -0.012em;
+    line-height: 1.2;
+    margin: 0 0 26px;
+    padding: 0 0 13px;
+  }
+
+  body.theme-claude .section-body {
+    font-size: 16px;
+  }
+
+  body.theme-claude .section-body p {
+    margin: 0 0 16px;
+  }
+
+  body.theme-claude .intro-copy {
+    line-height: 1.78;
+  }
+
+  /* Running-text links: the underline carries the colour, the words stay ink. */
+  body.theme-claude.home-page .section-body a {
+    color: var(--site-text);
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-color: var(--site-accent-line);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3.5px;
+    transition: color 140ms ease, text-decoration-color 140ms ease !important;
+  }
+
+  body.theme-claude.home-page .section-body a:hover {
+    color: var(--site-accent-strong);
+    text-decoration-color: currentColor;
+  }
+
+  /* Offices: two short facts on one line. */
+  body.theme-claude #about-me .home-office {
+    color: var(--site-text);
+    display: inline-block;
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    margin: 0;
+  }
+
+  body.theme-claude #about-me .home-office span {
+    color: var(--site-muted);
+    font-weight: 400;
+  }
+
+  body.theme-claude #about-me .home-office + .home-office {
+    border-left: 1px solid var(--site-border-strong);
+    margin-left: 18px;
+    padding-left: 18px;
+  }
+
+  /* News: date column, then the item. */
+  body.theme-claude .news-list {
+    column-gap: 32px;
+    display: grid;
+    grid-template-columns: minmax(11.5em, max-content) minmax(0, 1fr);
+    max-width: none;
+  }
+
+  body.theme-claude .news-card,
+  body.theme-claude .news-card:first-child,
+  body.theme-claude .news-card.card {
+    column-gap: 32px;
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(11.5em, max-content) minmax(0, 1fr);
+    padding: 16px 0;
+  }
+
+  body.theme-claude .news-card,
+  body.theme-claude .timeline-item {
+    border-radius: 0 !important;
+  }
+
+  body.theme-claude .news-card:first-child {
+    padding-top: 0;
+  }
+
+  body.theme-claude .news-card:last-child {
+    border-bottom: 0 !important;
+    padding-bottom: 0;
+  }
+
+  body.theme-claude .news-card p {
+    display: contents;
+  }
+
+  body.theme-claude .news-card strong {
+    color: var(--site-accent-strong);
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    line-height: 1.95;
+    white-space: nowrap;
+  }
+
+  @supports (grid-template-columns: subgrid) {
+    body.theme-claude .news-card,
+    body.theme-claude .news-card:first-child,
+    body.theme-claude .news-card.card {
+      grid-template-columns: subgrid;
+    }
+  }
+
+  /* Research: term, then description, on the same grid as News. */
+  body.theme-claude .research-list {
+    gap: 0;
+  }
+
+  body.theme-claude .research-item {
+    border-bottom: 1px solid var(--site-border);
+    column-gap: 32px;
+    display: grid;
+    grid-template-columns: 11.5em minmax(0, 1fr);
+    padding: 16px 0;
+  }
+
+  body.theme-claude .research-item:first-child {
+    padding-top: 0;
+  }
+
+  body.theme-claude .research-item:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  body.theme-claude .research-item h4 {
+    display: block;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.7;
+  }
+
+  body.theme-claude .research-item h4::after {
+    content: none;
+  }
+
+  body.theme-claude .research-item p {
+    color: var(--site-ink-soft);
+    display: block;
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  /* Education and research experience: logo, entry, period set to the right. */
+  body.theme-claude .timeline-item {
+    padding: 22px 0;
+  }
+
+  body.theme-claude .section-body > .timeline-item:first-child {
+    padding-top: 2px;
+  }
+
+  body.theme-claude .section-body > .timeline-item:last-child {
+    border-bottom: 0 !important;
+    padding-bottom: 0;
+  }
+
+  body.theme-claude .experience-item {
+    gap: 20px;
+    padding-bottom: 0;
+  }
+
+  body.theme-claude .institution-logo {
+    background: var(--site-logo-tile);
+    border: 1px solid var(--site-border);
+    border-radius: 8px;
+    height: 48px;
+    margin: 3px 0 0;
+    padding: 5px;
+    width: 48px;
+  }
+
+  body.theme-claude .experience-content {
+    column-gap: 24px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: 3px;
+  }
+
+  body.theme-claude .experience-content > * {
+    grid-column: 1;
+  }
+
+  body.theme-claude .experience-content p {
+    margin: 0;
+  }
+
+  body.theme-claude .experience-content > .exp-period {
+    color: var(--site-muted);
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+    font-weight: 500;
+    grid-column: 2;
+    grid-row: 1;
+    letter-spacing: 0;
+    line-height: 1.75;
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  body.theme-claude .exp-title {
+    font-size: 16.5px;
+    line-height: 1.5;
+  }
+
+  body.theme-claude .exp-title strong {
+    font-weight: 600;
+  }
+
+  body.theme-claude .exp-detail {
+    color: var(--site-muted);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  body.theme-claude .exp-detail em {
+    font-style: normal;
+  }
+
+  /* The internship topic is a title: italic in the display face. */
+  body.theme-claude .exp-subject {
+    color: var(--site-text);
+    font-family: var(--site-font-display);
+    font-size: 17px;
+    font-style: italic;
+    font-weight: 500;
+  }
+
+  /* Chinese has no italic: set titles upright in the Song face instead of a
+     synthetic slant. */
+  :root:lang(zh) body.theme-claude .exp-subject,
+  :root:lang(zh) body.theme-claude .intro-copy em {
+    font-family: var(--site-font-cjk);
+    font-style: normal;
+  }
+
+  :root:lang(zh) body.theme-claude .exp-subject {
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  body.theme-claude .experience-content .action-links {
+    margin-top: 10px;
+  }
+
+  /* Report / Slides and other document links. */
+  body.theme-claude .action-links {
+    gap: 8px;
+  }
+
+  body.theme-claude .action-links a,
+  body.theme-claude.home-page .section-body .action-links a {
+    background: var(--site-surface);
+    border: 1px solid var(--site-border-strong);
+    border-radius: 999px;
+    color: var(--site-ink-soft);
+    font-size: 13px;
+    font-weight: 500;
+    gap: 7px;
+    line-height: 1.2;
+    min-height: 30px;
+    padding: 0 12px;
+    text-decoration: none;
+    transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease !important;
+  }
+
+  body.theme-claude .action-links a i {
+    color: var(--site-accent);
+    font-size: 12.5px;
+  }
+
+  body.theme-claude .action-links a:hover,
+  body.theme-claude.home-page .section-body .action-links a:hover {
+    background: var(--site-accent-soft);
+    border-color: var(--site-accent-line);
+    color: var(--site-accent-strong);
+  }
+
+  /* Selected resources. */
+  body.theme-claude .materials-grid {
+    gap: 12px;
+  }
+
+  body.theme-claude .material-link,
+  body.theme-claude.home-page .section-body a.material-link {
+    align-items: start;
+    background: var(--site-surface);
+    border: 1px solid var(--site-border);
+    border-radius: var(--site-radius-lg);
+    box-shadow: none;
+    color: var(--site-text);
+    gap: 16px;
+    grid-template-columns: 40px minmax(0, 1fr);
+    min-height: 0;
+    padding: 18px 20px 19px;
+    text-decoration: none;
+    transition: background-color 140ms ease, border-color 140ms ease !important;
+  }
+
+  body.theme-claude .material-link:hover,
+  body.theme-claude.home-page .section-body a.material-link:hover {
+    background: var(--site-sunk);
+    border-color: var(--site-accent-line);
+    box-shadow: none;
+    color: var(--site-text);
+  }
+
+  body.theme-claude .material-link-icon {
+    background: var(--site-accent-soft);
+    border-radius: 8px;
+    color: var(--site-accent);
+    font-size: 15px;
+    height: 40px;
+    width: 40px;
+  }
+
+  body.theme-claude .material-link strong {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.4;
+    margin-bottom: 3px;
+  }
+
+  body.theme-claude .material-link:hover strong {
+    color: var(--site-accent-strong);
+  }
+
+  body.theme-claude .material-link em {
+    color: var(--site-muted);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  /* ------------------------------------------------------------------------
+     6. Footer and utilities
+     ------------------------------------------------------------------------ */
+
+  body.theme-claude.home-page .site-footer {
+    padding: 0 32px 64px;
+  }
+
+  body.theme-claude .site-footer p {
+    color: var(--site-faint);
+    font-size: 13px;
+    padding-top: 0;
+  }
+
+  body.theme-claude .back-to-top {
+    background: var(--site-surface);
+    border: 1px solid var(--site-border-strong);
+    border-radius: 999px !important;
+    box-shadow: var(--site-shadow-pop);
+    color: var(--site-ink-soft);
+    height: 40px;
+    width: 40px;
+  }
+
+  body.theme-claude .back-to-top:hover {
+    background: var(--site-surface);
+    border-color: var(--site-accent);
+    color: var(--site-accent-strong);
+  }
+
+  body.theme-claude .contact-toast {
+    border-radius: 8px !important;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 12px 18px;
+  }
+
+  /* ------------------------------------------------------------------------
+     7. Small screens (homepage)
+     ------------------------------------------------------------------------ */
+
+  @media (max-width: 760px) {
+    body.theme-claude .home-hero-inner {
+      gap: 34px;
+      grid-template-columns: 168px minmax(0, 1fr);
+    }
+
+    body.theme-claude .home-portrait {
+      height: 210px;
+      width: 168px;
+    }
+
+    body.theme-claude .home-hero-copy h1 {
+      font-size: clamp(38px, 7.6vw, 50px);
+    }
+  }
+
+  @media (max-width: 640px) {
+    body.theme-claude.home-page .content {
+      padding: 56px 0 0;
+    }
+
+    body.theme-claude .home-hero {
+      min-height: calc(100svh - 56px);
+      padding: 32px 0 176px;
+    }
+
+    body.theme-claude .home-hero-inner {
+      gap: 26px;
+    }
+
+    body.theme-claude .home-portrait {
+      height: 200px;
+      width: 160px;
+    }
+
+    body.theme-claude .home-hero-copy h1 {
+      font-size: 40px;
+      margin-bottom: 18px;
+    }
+
+    body.theme-claude .home-hero-copy h1 span {
+      margin-top: 14px;
+    }
+
+    body.theme-claude .home-hero-copy > p {
+      font-size: 17.5px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    body.theme-claude .home-hero-actions {
+      margin-top: 26px;
+    }
+
+    body.theme-claude.home-page .section {
+      margin-bottom: 64px;
+      padding: 0 22px;
+    }
+
+    body.theme-claude.home-page .section:first-of-type {
+      padding-top: 16px;
+    }
+
+    body.theme-claude.home-page .section:last-of-type {
+      margin-bottom: 72px;
+    }
+
+    body.theme-claude .section-title,
+    body.theme-claude .section.is-collapsible .section-title,
+    body.theme-claude #interests .section-title {
+      font-size: 25px;
+      margin-bottom: 22px;
+    }
+
+    body.theme-claude.home-page .site-footer {
+      padding: 0 22px 48px;
+    }
+
+    /* Stack label and content instead of running two columns. */
+    body.theme-claude .news-list,
+    body.theme-claude .news-card,
+    body.theme-claude .news-card:first-child,
+    body.theme-claude .news-card.card {
+      display: block;
+    }
+
+    body.theme-claude .news-card.card {
+      padding: 16px 0;
+    }
+
+    body.theme-claude .news-card.card:first-child {
+      padding-top: 0;
+    }
+
+    body.theme-claude .news-card.card:last-child {
+      padding-bottom: 0;
+    }
+
+    body.theme-claude .news-card p {
+      display: block;
+    }
+
+    body.theme-claude .news-card strong {
+      display: block;
+      line-height: 1.5;
+      margin-bottom: 4px;
+    }
+
+    body.theme-claude .research-item {
+      display: block;
+    }
+
+    body.theme-claude .research-item h4 {
+      margin-bottom: 2px;
+    }
+
+    body.theme-claude .experience-item {
+      gap: 14px;
+    }
+
+    body.theme-claude .institution-logo {
+      height: 44px;
+      width: 44px;
+    }
+
+    body.theme-claude .experience-content {
+      display: block;
+    }
+
+    body.theme-claude .experience-content > .exp-period {
+      margin-top: 2px;
+      text-align: left;
+    }
+
+    body.theme-claude .experience-content p + p {
+      margin-top: 2px;
+    }
+
+    body.theme-claude .materials-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 460px) {
+    body.theme-claude #about-me .home-office {
+      display: block;
+    }
+
+    body.theme-claude #about-me .home-office + .home-office {
+      border-left: 0;
+      margin-left: 0;
+      margin-top: 4px;
+      padding-left: 0;
+    }
+  }
+}
+
+@media screen {
+
+  /* ------------------------------------------------------------------------
+     8. Interior pages: shared pieces
+     ------------------------------------------------------------------------ */
+
+  body.theme-claude.interior-page .page-wrapper {
+    padding-top: 124px;
+  }
+
+  body.theme-claude.interior-page :is(
+    .publications-hero,
+    .teaching-hero,
+    .talks-hero,
+    .notebook-hero,
+    .notebook-detail-hero,
+    .mathreader-hero,
+    .cv-document-header
+  ) h1 {
+    font-size: clamp(36px, 4.6vw, 48px);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    margin: 0 0 16px;
+    text-wrap: balance;
+  }
+
+  body.theme-claude.interior-page :is(
+    .publications-kicker,
+    .teaching-kicker,
+    .talks-kicker,
+    .cv-kicker,
+    .notebook-kicker,
+    .mathreader-kicker
+  ) {
+    color: var(--site-accent-strong);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+  }
+
+  body.theme-claude.interior-page :is(
+    .publications-lede,
+    .teaching-lede,
+    .talks-lede,
+    .cv-lede,
+    .notebook-lede,
+    .mathreader-lead
+  ) {
+    color: var(--site-ink-soft);
+    font-size: 17px;
+    line-height: 1.65;
+    text-wrap: pretty;
+  }
+
+  /* Second-level headings inside pages. */
+  body.theme-claude.interior-page :is(
+    .cv-section-title,
+    .teaching-period-title,
+    .notebook-section-title,
+    .mathreader-section h2,
+    .cv-document-section h2,
+    .notebook-selection h2,
+    .notebook-photo-selection h2,
+    .translation-catalog h2
+  ) {
+    border-bottom: 1px solid var(--site-border);
+    font-size: 25px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+    padding-bottom: 12px;
+  }
+
+  /* Photographs: one frame everywhere. */
+  body.theme-claude.interior-page :is(
+    .publications-hero-photo,
+    .teaching-hero-photo,
+    .talks-hero-photo,
+    .cv-hero-photo,
+    .mathreader-product-shot,
+    .mathreader-place-photo,
+    .notebook-photo-pair,
+    .misc-figure,
+    .photo-journal-card
+  ) img {
+    border: 0;
+    border-radius: 8px;
+    box-shadow: none;
+    outline: 1px solid rgba(0, 0, 0, 0.08);
+    outline-offset: -1px;
+  }
+
+  body.theme-claude.interior-page :is(
+    .publications-hero-photo,
+    .teaching-hero-photo,
+    .talks-hero-photo,
+    .cv-hero-photo,
+    .mathreader-product-shot,
+    .mathreader-place-photo,
+    .notebook-photo-pair,
+    .misc-figure
+  ) figcaption {
+    color: var(--site-faint);
+    font-size: 12px;
+    line-height: 1.5;
+    margin-top: 9px;
+  }
+
+  /* Document-style links (Report, Slides, PDF…) keep the homepage look here too. */
+  body.theme-claude .page-main .action-links a:not(.home-action):not(.mathreader-actions a) {
+    color: var(--site-ink-soft);
+    text-decoration: none;
+  }
+
+  body.theme-claude .page-main .action-links a:not(.home-action):not(.mathreader-actions a):hover {
+    color: var(--site-accent-strong);
+  }
+
+  /* ------------------------------------------------------------------------
+     9. Publications and teaching
+     ------------------------------------------------------------------------ */
+
+  body.theme-claude .publications-hero,
+  body.theme-claude .teaching-hero,
+  body.theme-claude .talks-hero {
+    margin-bottom: 40px;
+  }
+
+  /* Wider photograph beside the title. Below 721px the earlier layers narrow
+     the photograph and then stack it under the text; that stays as it is. */
+  @media (min-width: 721px) {
+    body.theme-claude .publications-hero,
+    body.theme-claude .teaching-hero,
+    body.theme-claude .talks-hero {
+      gap: 56px;
+      grid-template-columns: minmax(0, 1fr) 264px;
+      padding-bottom: 36px;
+    }
+
+    body.theme-claude .publications-hero-photo,
+    body.theme-claude .teaching-hero-photo,
+    body.theme-claude .talks-hero-photo {
+      max-width: 264px;
+    }
+  }
+
+  /* The empty state is a sentence, not a ruled box under an already ruled header. */
+  body.theme-claude .publications-page .empty-state-card {
+    border: 0;
+    padding: 0;
+  }
+
+  body.theme-claude .empty-state-desc {
+    color: var(--site-ink-soft);
+    font-size: 16.5px;
+    margin: 0;
+  }
+
+  body.theme-claude .exp-card {
+    padding: 26px 0;
+  }
+
+  body.theme-claude .exp-header {
+    align-items: baseline;
+    margin-bottom: 6px;
+  }
+
+  body.theme-claude .exp-role {
+    font-size: 17px;
+    font-weight: 600;
+  }
+
+  body.theme-claude .exp-org {
+    color: var(--site-muted);
+    font-size: 15px;
+  }
+
+  body.theme-claude .exp-date {
+    border: 0;
+    color: var(--site-muted);
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+    font-weight: 500;
+    padding: 0;
+  }
+
+  body.theme-claude .exp-details {
+    gap: 6px;
+    margin-top: 12px;
+  }
+
+  body.theme-claude .exp-details li {
+    color: var(--site-ink-soft);
+    font-size: 15.5px;
+    line-height: 1.7;
+    padding-left: 18px;
+  }
+
+  body.theme-claude .exp-details li::before {
+    background: var(--site-accent);
+    border-radius: 50%;
+    content: "";
+    height: 4px;
+    left: 2px;
+    top: 0.72em;
+    width: 4px;
+  }
+
+  /* ------------------------------------------------------------------------
+     10. CV
+     ------------------------------------------------------------------------ */
+
+  body.theme-claude .cv-document-header {
+    margin-bottom: 44px;
+    padding-bottom: 30px;
+  }
+
+  body.theme-claude .cv-profile-line {
+    color: var(--site-muted);
+    font-size: 13px;
+    margin-top: 20px;
+  }
+
+  body.theme-claude .cv-entry {
+    gap: 32px;
+    grid-template-columns: 116px minmax(0, 1fr);
+    padding: 24px 0;
+  }
+
+  body.theme-claude .cv-entry:last-child {
+    border-bottom: 0;
+  }
+
+  body.theme-claude .cv-entry time {
+    color: var(--site-muted);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.7;
+    padding-top: 1px;
+  }
+
+  body.theme-claude .cv-entry-content h3 {
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.45;
+  }
+
+  body.theme-claude .cv-entry-content p {
+    color: var(--site-ink-soft);
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  body.theme-claude .cv-entry-content .cv-institution {
+    color: var(--site-muted);
+    font-weight: 500;
+  }
+
+  body.theme-claude .cv-status,
+  body.theme-claude .education-status {
+    background: var(--site-accent-soft);
+    border: 0;
+    color: var(--site-accent-strong);
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    padding: 3px 8px;
+  }
+
+  /* The status pill sits beside the title, or directly under it when the
+     title needs the whole line. */
+  body.theme-claude .cv-entry-content h3 {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+  }
+
+  body.theme-claude .cv-entry-content h3 .cv-status {
+    margin-left: 0;
+    vertical-align: baseline;
+  }
+
+  /* ------------------------------------------------------------------------
+     11. Notebook: index, cards, lists, photographs
+     ------------------------------------------------------------------------ */
+
+  body.theme-claude .notebook-hero {
+    margin-bottom: 36px;
+    padding-bottom: 34px;
+  }
+
+  body.theme-claude .notebook-detail-hero {
+    margin-bottom: 32px;
+    padding-bottom: 30px;
+  }
+
+  body.theme-claude .page-main .notebook-back-link:not(.home-action):not(.mathreader-actions a) {
+    color: var(--site-muted);
+    font-size: 13.5px;
+    font-weight: 500;
+    margin-bottom: 22px;
+    text-decoration: none;
+  }
+
+  body.theme-claude .page-main .notebook-back-link:not(.home-action):not(.mathreader-actions a):hover {
+    color: var(--site-accent-strong);
+  }
+
+  body.theme-claude .notebook-back-link::before {
+    font-size: 11px;
+  }
+
+  body.theme-claude .notebook-categories {
+    gap: 10px 28px;
+    margin: 0 0 44px;
+    padding-bottom: 20px;
+  }
+
+  body.theme-claude .page-main .notebook-categories a:not(.home-action):not(.mathreader-actions a) {
+    color: var(--site-ink-soft);
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  body.theme-claude .page-main .notebook-categories a:not(.home-action):not(.mathreader-actions a):hover {
+    color: var(--site-accent-strong);
+    text-decoration: underline;
+    text-decoration-color: var(--site-accent-line);
+    text-underline-offset: 4px;
+  }
+
+  /* Reading list rows. */
+  body.theme-claude .reading-list > a {
+    gap: 28px;
+    padding: 22px 0;
+  }
+
+  body.theme-claude .reading-list strong {
+    font-family: var(--site-font-display);
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: -0.005em;
+    line-height: 1.35;
+    transition: color 140ms ease;
+  }
+
+  body.theme-claude .reading-list small {
+    color: var(--site-muted);
+    font-size: 15px;
+    line-height: 1.6;
+    margin-top: 5px;
+  }
+
+  body.theme-claude .reading-list a > i {
+    color: var(--site-faint);
+    transition: color 140ms ease, transform 180ms ease;
+  }
+
+  body.theme-claude .reading-list a:hover > i {
+    color: var(--site-accent);
+    transform: translateX(3px);
+  }
+
+  body.theme-claude .page-main .section-more-link:not(.home-action):not(.mathreader-actions a) {
+    font-size: 14px;
+    font-weight: 500;
+    margin-top: 18px;
+  }
+
+  /* Cards: essays, projects, experiments. */
+  body.theme-claude .notebook-grid,
+  body.theme-claude .lab-grid {
+    gap: 14px;
+  }
+
+  body.theme-claude .notebook-card,
+  body.theme-claude .lab-card {
+    background: var(--site-surface);
+    border: 1px solid var(--site-border);
+    border-radius: var(--site-radius-lg) !important;
+    padding: 24px;
+    transition: background-color 140ms ease, border-color 140ms ease !important;
+  }
+
+  body.theme-claude .lab-card {
+    padding: 14px 14px 20px;
+  }
+
+  body.theme-claude a.notebook-card:hover,
+  body.theme-claude a.lab-card:hover {
+    background: var(--site-sunk);
+    border-color: var(--site-accent-line);
+  }
+
+  /* Parts of a card are not cards: earlier wildcard rules boxed them. */
+  body.theme-claude :is(
+    .notebook-card-kicker,
+    .notebook-card-tags,
+    .notebook-card-action,
+    .notebook-card-cover
+  ) {
+    border-radius: 0 !important;
+    box-shadow: none;
+  }
+
+  body.theme-claude .notebook-card-kicker {
+    color: var(--site-accent-strong);
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.13em;
+    margin-bottom: 12px;
+  }
+
+  body.theme-claude .notebook-card h2,
+  body.theme-claude .lab-card h2,
+  body.theme-claude .notebook-placeholder h2 {
+    font-size: 21px;
+    font-weight: 500;
+    letter-spacing: -0.005em;
+    line-height: 1.3;
+    margin-bottom: 10px;
+    transition: color 140ms ease;
+  }
+
+  body.theme-claude .lab-card h2 {
+    font-size: 19px;
+  }
+
+  body.theme-claude a.notebook-card:hover h2,
+  body.theme-claude a.lab-card:hover h2 {
+    color: var(--site-accent-strong);
+  }
+
+  body.theme-claude .notebook-card p,
+  body.theme-claude .lab-card p,
+  body.theme-claude .notebook-placeholder p {
+    color: var(--site-muted);
+    font-size: 14.5px;
+    line-height: 1.6;
+  }
+
+  body.theme-claude .notebook-card-tags {
+    gap: 6px 0;
+    padding-top: 20px;
+  }
+
+  body.theme-claude .notebook-card-tags span {
+    color: var(--site-faint);
+    font-size: 12px;
+  }
+
+  body.theme-claude .notebook-card-tags span + span::before {
+    color: var(--site-border-strong);
+    margin: 0 9px;
+  }
+
+  body.theme-claude .notebook-card-action {
+    color: var(--site-accent-strong);
+    font-size: 13px;
+    font-weight: 600;
+    margin-top: 16px;
+  }
+
+  body.theme-claude .lab-card .notebook-card-kicker,
+  body.theme-claude .lab-card h2,
+  body.theme-claude .lab-card p,
+  body.theme-claude .lab-card .notebook-card-action {
+    margin-left: 8px;
+    margin-right: 8px;
+  }
+
+  body.theme-claude .lab-card .notebook-card-action {
+    margin-top: auto;
+    padding-top: 16px;
+  }
+
+  body.theme-claude .notebook-card-muted {
+    background: transparent;
+    border-style: dashed;
+    opacity: 1;
+  }
+
+  body.theme-claude .notebook-card-muted h2 {
+    color: var(--site-muted);
+  }
+
+  body.theme-claude .notebook-placeholder {
+    border-radius: var(--site-radius-lg) !important;
+    padding: 30px 32px;
+  }
+
+  /* Photo journal: columns that pack portrait and landscape frames together. */
+  body.theme-claude .photo-journal-grid {
+    column-gap: 16px;
+    columns: 3 240px;
+    display: block;
+  }
+
+  body.theme-claude .photo-journal-card {
+    background: none;
+    border: 0;
+    border-radius: 0 !important;
+    break-inside: avoid;
+    margin: 0 0 22px;
+    overflow: visible;
+  }
+
+  body.theme-claude .photo-journal-card figcaption {
+    color: var(--site-muted);
+    font-size: 13px;
+    padding: 9px 0 0;
+  }
+
+  body.theme-claude .notebook-photo-pair {
+    gap: 16px;
+  }
+
+  /* Lab detail pages. */
+  body.theme-claude .lab-frame-shell {
+    border: 1px solid var(--site-border);
+    border-radius: var(--site-radius-lg);
+    box-shadow: none;
+    margin-bottom: 26px;
+  }
+
+  body.theme-claude .lab-detail-copy {
+    color: var(--site-ink-soft);
+    font-size: 16px;
+    line-height: 1.75;
+    max-width: 44em;
+  }
+
+  body.theme-claude .misc-figure-grid {
+    gap: 16px;
+    margin-bottom: 26px;
+  }
+
+  /* ------------------------------------------------------------------------
+     12. Translations
+     ------------------------------------------------------------------------ */
+
+  body.theme-claude .translation-catalog table {
+    font-size: 14px;
+  }
+
+  body.theme-claude .translation-catalog :is(th, td) {
+    padding: 16px 16px 16px 0;
+  }
+
+  body.theme-claude .translation-catalog thead th {
+    color: var(--site-faint);
+    font-size: 12.5px;
+    padding-bottom: 10px;
+  }
+
+  body.theme-claude .translation-catalog tbody th {
+    font-size: 15px;
+    font-weight: 500;
+  }
+
+  body.theme-claude .translation-catalog th small {
+    color: var(--site-muted);
+    font-size: 12.5px;
+  }
+
+  body.theme-claude .translation-catalog td {
+    color: var(--site-ink-soft);
+  }
+
+  body.theme-claude .translation-statement {
+    padding: 34px 0 36px;
+  }
+
+  @media (min-width: 721px) {
+    body.theme-claude .translation-statement {
+      gap: 40px;
+    }
+
+    body.theme-claude .translation-feature {
+      gap: 44px;
+    }
+  }
+
+  body.theme-claude .translation-statement-copy h2 {
+    color: var(--site-text);
+    font-size: 27px;
+    font-weight: 500;
+    letter-spacing: -0.012em;
+    line-height: 1.25;
+  }
+
+  body.theme-claude .translation-statement-copy p {
+    color: var(--site-ink-soft);
+    font-size: 16.5px;
+    line-height: 1.75;
+  }
+
+  body.theme-claude .translation-feature {
+    background: var(--site-surface);
+    border: 1px solid var(--site-border);
+    border-radius: var(--site-radius-lg);
+    box-shadow: none;
+    padding: 34px;
+  }
+
+  body.theme-claude .translation-feature + .translation-feature {
+    margin-top: 20px;
+  }
+
+  body.theme-claude .translation-cover a {
+    border: 0;
+    border-radius: 3px;
+    box-shadow: var(--site-shadow-photo);
+    outline: 1px solid rgba(0, 0, 0, 0.1);
+    outline-offset: -1px;
+    transition: box-shadow 180ms ease !important;
+  }
+
+  body.theme-claude .translation-cover a:hover,
+  body.theme-claude .translation-cover a:focus-visible {
+    transform: none;
+  }
+
+  body.theme-claude .translation-cover figcaption {
+    color: var(--site-faint);
+    font-size: 12px;
+    margin-top: 14px;
+  }
+
+  body.theme-claude .translation-feature-copy h2 {
+    color: var(--site-text);
+    font-size: 31px;
+    font-weight: 600;
+    letter-spacing: 0;
+    line-height: 1.25;
+    margin-bottom: 8px;
+  }
+
+  body.theme-claude .translation-byline {
+    color: var(--site-accent-strong);
+    font-size: 13.5px;
+    font-weight: 600;
+  }
+
+  body.theme-claude .translation-summary {
+    color: var(--site-ink-soft);
+    font-size: 15.5px;
+    line-height: 1.72;
+  }
+
+  body.theme-claude .translation-meta dt {
+    color: var(--site-muted);
+    font-size: 12.5px;
+    font-weight: 500;
+  }
+
+  body.theme-claude .translation-meta dd {
+    color: var(--site-text);
+    font-size: 13.5px;
+  }
+
+  body.theme-claude .translation-disclaimer {
+    border-left: 2px solid var(--site-border-strong);
+    color: var(--site-muted);
+    font-size: 12px;
+    padding-left: 14px;
+  }
+}
+
+@media screen {
+
+  /* ------------------------------------------------------------------------
+     13. Essays: one reading column
+     ------------------------------------------------------------------------ */
+
+  body.theme-claude .essay-page {
+    max-width: 740px;
+  }
+
+  body.theme-claude .essay-detail-hero {
+    max-width: none;
+  }
+
+  body.theme-claude.interior-page .essay-detail-hero h1 {
+    font-size: clamp(33px, 4.3vw, 45px);
+    line-height: 1.14;
+    max-width: none;
+  }
+
+  body.theme-claude.interior-page .essay-detail-hero .notebook-lede {
+    font-size: 18px;
+    line-height: 1.65;
+    max-width: none;
+  }
+
+  body.theme-claude .essay-meta {
+    color: var(--site-muted);
+    font-size: 13.5px;
+    margin-top: 20px;
+  }
+
+  body.theme-claude .page-main .essay-language-links a:not(.home-action):not(.mathreader-actions a) {
+    border-color: var(--site-border-strong);
+    color: var(--site-ink-soft);
+    font-size: 12.5px;
+    font-weight: 500;
+    padding: 7px 12px;
+    transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease !important;
+  }
+
+  body.theme-claude .page-main .essay-language-links a:not(.home-action):not(.mathreader-actions a):is(:hover, :focus-visible, .is-active) {
+    background: var(--site-accent-soft);
+    border-color: var(--site-accent-line);
+    color: var(--site-accent-strong);
+  }
+
+  body.theme-claude .essay-article {
+    color: var(--site-text);
+    font-size: 18.5px;
+    line-height: 1.72;
+    max-width: none;
+  }
+
+  /* Chinese keeps Noto Serif SC in front so that its punctuation stays full width. */
+  body.theme-claude .essay-article:not([lang="en"]):not([lang="fr"]) {
+    font-family: var(--site-font-cjk);
+    font-size: 17px;
+    line-height: 1.95;
+  }
+
+  body.theme-claude .essay-article p {
+    margin: 0 0 1.25em;
+  }
+
+  body.theme-claude .essay-opening {
+    font-size: 1.1em;
+    line-height: 1.66;
+  }
+
+  body.theme-claude .essay-article:not([lang="en"]):not([lang="fr"]) .essay-opening {
+    line-height: 1.9;
+  }
+
+  body.theme-claude .essay-article h2 {
+    border-bottom: 1px solid var(--site-border);
+    color: var(--site-text);
+    font-size: 1.48em;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    line-height: 1.28;
+    margin: 2.3em 0 0.95em;
+    padding-bottom: 12px;
+  }
+
+  body.theme-claude .essay-article > h3 {
+    font-family: var(--site-font-display);
+    font-size: 1.16em;
+    font-weight: 600;
+    line-height: 1.4;
+    margin: 1.9em 0 0.6em;
+  }
+
+  body.theme-claude .essay-article strong {
+    font-weight: 600;
+  }
+
+  body.theme-claude .essay-pullquote {
+    background: none;
+    border-left: 2px solid var(--site-accent);
+    color: var(--site-text);
+    font-size: 1.2em;
+    font-style: italic;
+    line-height: 1.52;
+    margin: 1.9em 0;
+    padding: 2px 0 2px 26px;
+  }
+
+  body.theme-claude .essay-article:not([lang="en"]):not([lang="fr"]) .essay-pullquote {
+    font-style: normal;
+    line-height: 1.8;
+  }
+
+  body.theme-claude .essay-note {
+    background: var(--site-sunk);
+    border-left: 2px solid var(--site-border-strong);
+    border-radius: 0 8px 8px 0;
+    font-size: 0.92em;
+    line-height: 1.68;
+    margin: 1.8em 0;
+    padding: 17px 22px;
+  }
+
+  body.theme-claude .essay-note-caution {
+    background: var(--site-accent-soft);
+    border-left-color: var(--site-accent);
+  }
+
+  body.theme-claude .essay-note ul {
+    margin: 8px 0 0;
+    padding-left: 20px;
+  }
+
+  body.theme-claude .essay-sequence {
+    margin: 2em 0;
+  }
+
+  body.theme-claude .essay-step {
+    gap: 18px;
+    padding: 20px 2px;
+  }
+
+  body.theme-claude .essay-step-index {
+    background: var(--site-accent-soft);
+    color: var(--site-accent-strong);
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+  }
+
+  body.theme-claude .essay-step h3 {
+    color: var(--site-text);
+    font-family: var(--site-font-display);
+    font-size: 1.08em;
+    font-weight: 600;
+  }
+
+  body.theme-claude .essay-article:not([lang="en"]):not([lang="fr"]) .essay-step h3 {
+    font-family: var(--site-font-cjk);
+  }
+
+  body.theme-claude .essay-table {
+    font-family: var(--site-font-text);
+    font-size: 14.5px;
+  }
+
+  body.theme-claude .essay-table th {
+    background: var(--site-sunk);
+    border-bottom: 1px solid var(--site-border-strong);
+    color: var(--site-text);
+    font-weight: 600;
+  }
+
+  body.theme-claude .essay-table tbody tr:nth-child(even) {
+    background: none;
+  }
+
+  body.theme-claude .essay-hero-figure img {
+    border: 0;
+    border-radius: 8px;
+    outline: 1px solid rgba(0, 0, 0, 0.08);
+    outline-offset: -1px;
+  }
+
+  body.theme-claude .essay-hero-figure figcaption {
+    color: var(--site-muted);
+    font-size: 13px;
+    line-height: 1.55;
+    margin-top: 12px;
+  }
+
+  body.theme-claude .essay-figure-caption-main strong,
+  body.theme-claude .essay-figure-duo-label {
+    color: var(--site-text);
+  }
+
+  body.theme-claude .essay-figure-credit {
+    color: var(--site-faint);
+    font-size: 11.5px;
+  }
+
+  body.theme-claude .essay-references ol {
+    color: var(--site-muted);
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  body.theme-claude .essay-references li + li {
+    margin-top: 10px;
+  }
+
+  /* Every entry is a link, so the list is not underlined line after line. */
+  body.theme-claude .page-main .essay-references a:not(.home-action):not(.mathreader-actions a) {
+    color: var(--site-accent-strong);
+    text-decoration-color: transparent;
+  }
+
+  body.theme-claude .page-main .essay-references a:not(.home-action):not(.mathreader-actions a):is(:hover, :focus-visible) {
+    text-decoration-color: var(--site-accent-line);
+  }
+
+  /* The interactive figures are drawn on a light sheet by saw-essay.js, so
+     they keep the light palette when the page around them is dark. */
+  body.theme-claude .saw-rule-demo,
+  body.theme-claude .saw-explorer {
+    border-radius: var(--site-radius-lg);
+    box-shadow: none;
+    color-scheme: light;
+
+    --claude-bg: #ffffff;
+    --claude-text: #1e2528;
+    --claude-secondary: #5c676b;
+    --claude-primary: #225964;
+    --claude-jade: #2f7380;
+    --claude-accent: #2f7380;
+    --claude-border: rgba(30, 37, 40, 0.12);
+    --site-text: #1e2528;
+    --site-muted: #5c676b;
+    --site-accent: #2f7380;
+    --site-border: rgba(30, 37, 40, 0.12);
+  }
+
+  body.theme-claude .saw-rule-demo-header h3,
+  body.theme-claude .saw-explorer-header h3 {
+    color: #1e2528;
+    font-size: 20px;
+    font-weight: 500;
+  }
+
+  body.theme-claude .saw-regenerate {
+    border-radius: 6px !important;
+  }
+
+  /* ------------------------------------------------------------------------
+     14. MathReader
+     ------------------------------------------------------------------------ */
+
+  body.theme-claude .mathreader-hero {
+    padding-bottom: 42px;
+  }
+
+  @media (min-width: 721px) {
+    body.theme-claude .mathreader-hero {
+      gap: 52px;
+    }
+  }
+
+  body.theme-claude .mathreader-actions {
+    gap: 10px;
+    margin-top: 26px;
+  }
+
+  body.theme-claude .mathreader-actions a,
+  body.theme-claude .mathreader-status a {
+    background: var(--site-surface);
+    border: 1px solid var(--site-border-strong);
+    border-radius: 8px;
+    color: var(--site-text);
+    font-size: 14px;
+    font-weight: 600;
+    min-height: 42px;
+    padding: 0 18px;
+    transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease !important;
+  }
+
+  body.theme-claude .mathreader-actions a:hover,
+  body.theme-claude .mathreader-status a:hover {
+    background: var(--site-surface);
+    border-color: var(--site-accent);
+    color: var(--site-accent-strong);
+  }
+
+  body.theme-claude .mathreader-actions a:first-child {
+    background: var(--site-accent);
+    border-color: var(--site-accent);
+    color: var(--site-on-accent);
+  }
+
+  body.theme-claude .mathreader-actions a:first-child:hover {
+    background: var(--site-accent-strong);
+    border-color: var(--site-accent-strong);
+    color: var(--site-on-accent);
+  }
+
+  body.theme-claude .mathreader-section {
+    margin-top: 56px;
+  }
+
+  body.theme-claude .mathreader-section > p {
+    color: var(--site-ink-soft);
+    font-size: 16.5px;
+    line-height: 1.75;
+    max-width: 44em;
+  }
+
+  body.theme-claude .mathreader-feature-grid,
+  body.theme-claude .mathreader-detail-grid {
+    gap: 12px;
+  }
+
+  body.theme-claude .mathreader-feature,
+  body.theme-claude .mathreader-detail-grid > div {
+    background: var(--site-surface);
+    border: 1px solid var(--site-border);
+    border-radius: var(--site-radius-lg);
+    padding: 22px 24px;
+  }
+
+  body.theme-claude .mathreader-feature i {
+    color: var(--site-accent);
+    font-size: 17px;
+    margin-bottom: 14px;
+  }
+
+  body.theme-claude .mathreader-feature h3,
+  body.theme-claude .mathreader-detail-grid h3,
+  body.theme-claude .mathreader-step h3 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  body.theme-claude .mathreader-feature p,
+  body.theme-claude .mathreader-detail-grid p,
+  body.theme-claude .mathreader-step p,
+  body.theme-claude .mathreader-status p {
+    color: var(--site-muted);
+    font-size: 14.5px;
+    line-height: 1.65;
+  }
+
+  /* Steps: the dot sits on the rule, level with the step title. */
+  body.theme-claude .mathreader-workflow {
+    border-left: 1px solid var(--site-border-strong);
+    gap: 24px;
+    margin-left: 6px;
+    padding-left: 30px;
+  }
+
+  body.theme-claude .mathreader-step {
+    gap: 14px;
+    grid-template-columns: 34px minmax(0, 1fr);
+  }
+
+  body.theme-claude .mathreader-step::before {
+    background: var(--site-accent);
+    border: 3px solid var(--site-bg);
+    box-sizing: content-box;
+    height: 7px;
+    left: -37px;
+    top: 5px;
+    width: 7px;
+  }
+
+  body.theme-claude .mathreader-step span {
+    color: var(--site-accent-strong);
+    font-family: var(--site-font-text);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    line-height: 1.85;
+  }
+
+  body.theme-claude .mathreader-status {
+    gap: 32px;
+    padding: 30px 0;
+  }
+
+  body.theme-claude.interior-page .mathreader-status h2 {
+    border-bottom: 0;
+    margin-bottom: 8px;
+    padding-bottom: 0;
+  }
+
+  body.theme-claude .mathreader-place-photo {
+    margin-top: 56px;
+  }
+
+  /* ------------------------------------------------------------------------
+     15. Page not found
+     ------------------------------------------------------------------------ */
+
+  body.theme-claude.interior-page .page-404 .error-code {
+    animation: none;
+    background: none;
+    color: var(--site-text);
+    font-family: var(--site-font-display);
+    font-size: clamp(96px, 16vw, 148px);
+    font-weight: 500;
+    letter-spacing: -0.04em;
+    -webkit-text-fill-color: currentColor;
+  }
+
+  body.theme-claude.interior-page .page-404 .error-divider {
+    animation: none;
+    background: var(--site-accent);
+    height: 2px;
+    margin: 22px auto 26px;
+    opacity: 1;
+    width: 48px;
+  }
+
+  body.theme-claude.interior-page .page-404 .error-title {
+    font-family: var(--site-font-display);
+    font-size: 27px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+
+  body.theme-claude.interior-page .page-404 .error-desc {
+    color: var(--site-muted);
+    font-size: 16px;
+    margin-bottom: 34px;
+  }
+
+  body.theme-claude.interior-page .page-main .page-404 a.error-btn:not(.home-action):not(.mathreader-actions a) {
+    background: var(--site-surface);
+    border: 1px solid var(--site-border-strong);
+    border-radius: 8px;
+    box-shadow: none;
+    color: var(--site-text);
+    filter: none;
+    font-size: 14.5px;
+    font-weight: 600;
+    padding: 11px 20px;
+    transform: none;
+    transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease !important;
+  }
+
+  body.theme-claude.interior-page .page-main .page-404 a.error-btn:not(.home-action):not(.mathreader-actions a):hover {
+    border-color: var(--site-accent);
+    color: var(--site-accent-strong);
+  }
+
+  body.theme-claude.interior-page .page-main .page-404 a.error-btn-primary:not(.home-action):not(.mathreader-actions a) {
+    background: var(--site-accent);
+    border-color: var(--site-accent);
+    color: var(--site-on-accent);
+  }
+
+  body.theme-claude.interior-page .page-main .page-404 a.error-btn-primary:not(.home-action):not(.mathreader-actions a):hover {
+    background: var(--site-accent-strong);
+    border-color: var(--site-accent-strong);
+    color: var(--site-on-accent);
+  }
+}
+
+@media screen {
+
+  /* ------------------------------------------------------------------------
+     16. M2-PMA guide
+     pma-theme.css still carries the cinnabar tints of an earlier palette
+     (pink borders and washes); these rules bring its components back onto the
+     site tokens and flatten the boxed hero to match the other pages.
+     ------------------------------------------------------------------------ */
+
+  body.theme-claude.pma-page .pma-wrapper {
+    padding-top: 34px;
+  }
+
+  body.theme-claude.pma-page .pma-campus-strip {
+    border-bottom: 0;
+  }
+
+  body.theme-claude.pma-page .pma-campus-caption {
+    border: 0;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 6px 10px;
+  }
+
+  body.theme-claude.pma-page .pma-breadcrumb {
+    color: var(--site-muted);
+    font-size: 13.5px;
+    margin-bottom: 30px;
+  }
+
+  body.theme-claude.pma-page .pma-breadcrumb a {
+    color: var(--site-muted);
+    font-weight: 500;
+  }
+
+  body.theme-claude.pma-page .pma-breadcrumb a:hover {
+    color: var(--site-accent-strong);
+    filter: none;
+  }
+
+  body.theme-claude.pma-page .pma-hero {
+    background: none;
+    border: 0;
+    border-bottom: 1px solid var(--site-border);
+    border-radius: 0;
+    box-shadow: none;
+    margin-bottom: 52px;
+    overflow: visible;
+    padding: 0 0 36px;
+  }
+
+  body.theme-claude.pma-page .pma-hero-label {
+    color: var(--site-accent-strong);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+  }
+
+  body.theme-claude.pma-page .pma-hero h1 {
+    color: var(--site-text);
+    font-size: clamp(34px, 4.6vw, 46px);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.12;
+    margin-bottom: 14px;
+    text-wrap: balance;
+  }
+
+  /* "1er": a superscript that does not open up the line. */
+  body.theme-claude.pma-page .pma-hero h1 sup {
+    font-size: 0.5em;
+    line-height: 0;
+    vertical-align: 0.72em;
+  }
+
+  body.theme-claude.pma-page .pma-hero p {
+    color: var(--site-ink-soft);
+    font-size: 17px;
+    line-height: 1.65;
+    margin-bottom: 0;
+  }
+
+  body.theme-claude.pma-page .pma-hero-links {
+    gap: 10px;
+    margin-top: 26px;
+  }
+
+  body.theme-claude.pma-page .pma-hero-links a,
+  body.theme-claude.pma-page .resource-btn {
+    background: var(--site-surface);
+    border: 1px solid var(--site-border-strong);
+    border-radius: 8px;
+    color: var(--site-text);
+    font-size: 14px;
+    font-weight: 500;
+    gap: 9px;
+    min-height: 40px;
+    padding: 0 16px;
+    transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease !important;
+  }
+
+  body.theme-claude.pma-page .pma-hero-links a i,
+  body.theme-claude.pma-page .resource-btn i {
+    color: var(--site-accent);
+    font-size: 14px;
+  }
+
+  body.theme-claude.pma-page .pma-hero-links a:hover,
+  body.theme-claude.pma-page .resource-btn:hover {
+    background: var(--site-accent-soft);
+    border-color: var(--site-accent-line);
+    color: var(--site-accent-strong);
+  }
+
+  body.theme-claude.pma-page .pma-section {
+    margin-bottom: 56px;
+  }
+
+  body.theme-claude.pma-page .pma-section-title {
+    border-bottom: 1px solid var(--site-border);
+    font-size: 25px;
+    font-weight: 500;
+    gap: 12px;
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+    margin-bottom: 24px;
+    padding-bottom: 12px;
+  }
+
+  body.theme-claude.pma-page .pma-section-title i {
+    color: var(--site-accent);
+    font-size: 15px;
+  }
+
+  /* Running text and plain links. */
+  body.theme-claude.pma-page .pma-main :is(p, li, span, strong, em, td, dd, .course-meta-value) > a:not([class]) {
+    color: var(--site-accent-strong);
+    text-decoration: underline;
+    text-decoration-color: var(--site-accent-line);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+
+  body.theme-claude.pma-page .pma-main :is(p, li, span, strong, em, td, dd, .course-meta-value) > a:not([class]):hover {
+    filter: none;
+    text-decoration-color: currentColor;
+  }
+
+  body.theme-claude.pma-page .info-box {
+    border-left: 2px solid var(--site-accent);
+    border-radius: 0 !important;
+    color: var(--site-text);
+    font-size: 16px;
+    line-height: 1.75;
+    padding: 2px 0 2px 22px;
+  }
+
+  body.theme-claude.pma-page .alert {
+    background: var(--site-sunk);
+    border: 0;
+    border-radius: 8px !important;
+    color: var(--site-ink-soft);
+    font-size: 14.5px;
+    gap: 13px;
+    line-height: 1.65;
+    padding: 15px 18px;
+  }
+
+  body.theme-claude.pma-page .alert i {
+    color: var(--site-accent);
+    margin-top: 4px;
+  }
+
+  body.theme-claude.pma-page .alert-warning i {
+    color: var(--site-amber);
+  }
+
+  body.theme-claude.pma-page .alert-important i {
+    color: var(--site-red);
+  }
+
+  body.theme-claude.pma-page .alert-success i {
+    color: var(--site-green);
+  }
+
+  /* Boxes. */
+  body.theme-claude.pma-page :is(
+    .course-info-card,
+    .parcours-col,
+    .info-link-card,
+    .ed-box,
+    .condition-card,
+    .exam-table-wrapper,
+    .eval-table-wrapper,
+    .grade-table-wrapper
+  ) {
+    background: var(--site-surface);
+    border: 1px solid var(--site-border);
+    border-radius: var(--site-radius-lg) !important;
+    box-shadow: none;
+  }
+
+  /* Parts of a card are not cards. */
+  body.theme-claude.pma-page :is(
+    .info-cards-grid,
+    .info-link-card-icon,
+    .info-link-card-title,
+    .info-link-card-desc
+  ) {
+    border-radius: 0 !important;
+    box-shadow: none;
+  }
+
+  body.theme-claude.pma-page .course-info-card {
+    padding: 24px 26px;
+  }
+
+  body.theme-claude.pma-page .course-meta-grid {
+    border-bottom: 1px solid var(--site-border);
+  }
+
+  body.theme-claude.pma-page .course-meta-label,
+  body.theme-claude.pma-page .content-list-title {
+    color: var(--site-muted);
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+  }
+
+  body.theme-claude.pma-page .course-meta-value a {
+    color: var(--site-accent-strong);
+  }
+
+  body.theme-claude.pma-page .content-list {
+    gap: 0;
+  }
+
+  body.theme-claude.pma-page .content-list li {
+    background: none;
+    border: 0;
+    border-bottom: 1px solid var(--site-border);
+    border-radius: 0;
+    font-size: 15px;
+    gap: 12px;
+    padding: 11px 0;
+  }
+
+  body.theme-claude.pma-page .content-list li:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  body.theme-claude.pma-page .content-list li::before {
+    background: var(--site-accent);
+    border-radius: 50%;
+    height: 5px;
+    min-width: 5px;
+    transform: none;
+    width: 5px;
+  }
+
+  body.theme-claude.pma-page .content-list .admission-course-item::before {
+    margin-top: 9px;
+  }
+
+  body.theme-claude.pma-page .admission-course-teacher {
+    color: var(--site-muted);
+    font-size: 13px;
+  }
+
+  body.theme-claude.pma-page .resource-group-title {
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  body.theme-claude.pma-page .resource-group-title i {
+    color: var(--site-accent);
+  }
+
+  /* Recommended courses. */
+  body.theme-claude.pma-page .badge-legend {
+    background: none;
+    border: 0;
+    gap: 8px;
+    padding: 0;
+  }
+
+  body.theme-claude.pma-page .badge {
+    border-radius: 999px !important;
+    box-shadow: none;
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    padding: 4px 10px;
+  }
+
+  body.theme-claude.pma-page .badge-red {
+    background: var(--site-red-soft);
+    border: 1px solid var(--site-red-line);
+    color: var(--site-red) !important;
+  }
+
+  body.theme-claude.pma-page .badge-blue {
+    background: var(--site-blue-soft);
+    border: 1px solid var(--site-blue-line);
+    color: var(--site-blue) !important;
+  }
+
+  body.theme-claude.pma-page .badge-orange {
+    background: var(--site-amber-soft);
+    border: 1px solid var(--site-amber-line);
+    color: var(--site-amber) !important;
+  }
+
+  body.theme-claude.pma-page .badge-green {
+    background: var(--site-green-soft);
+    border: 1px solid var(--site-green-line);
+    color: var(--site-green) !important;
+  }
+
+  body.theme-claude.pma-page .badge-gray {
+    background: var(--site-sunk);
+    border: 1px solid var(--site-border);
+    color: var(--site-muted) !important;
+  }
+
+  body.theme-claude.pma-page .semester-label {
+    color: var(--site-muted);
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+  }
+
+  body.theme-claude.pma-page .semester-label::after {
+    background: var(--site-border);
+  }
+
+  body.theme-claude.pma-page .ue-list {
+    gap: 0;
+  }
+
+  body.theme-claude.pma-page .ue-item {
+    background: none;
+    border: 0;
+    border-bottom: 1px solid var(--site-border);
+    border-radius: 0;
+    padding: 13px 0;
+  }
+
+  body.theme-claude.pma-page .ue-item:last-child {
+    border-bottom: 0;
+  }
+
+  body.theme-claude.pma-page .ue-name {
+    font-size: 15px;
+    font-weight: 500;
+  }
+
+  body.theme-claude.pma-page .ue-code {
+    color: var(--site-faint);
+    font-size: 12px;
+  }
+
+  body.theme-claude.pma-page .ue-ects {
+    color: var(--site-muted);
+    font-variant-numeric: tabular-nums;
+    font-weight: 500;
+  }
+
+  /* My path. */
+  body.theme-claude.pma-page .parcours-grid {
+    gap: 16px;
+  }
+
+  body.theme-claude.pma-page :is(.parcours-sem-header, .parcours-sem-s1, .parcours-sem-s2) {
+    background: var(--site-sunk);
+    border-bottom: 1px solid var(--site-border);
+    padding: 15px 22px;
+  }
+
+  body.theme-claude.pma-page .parcours-sem-num,
+  body.theme-claude.pma-page .parcours-sem-s2 .parcours-sem-num {
+    background: var(--site-accent);
+    border-radius: 6px;
+    color: var(--site-on-accent);
+    font-size: 13px;
+    font-weight: 700;
+    height: 30px;
+    width: 30px;
+  }
+
+  body.theme-claude.pma-page .parcours-sem-label {
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+  }
+
+  body.theme-claude.pma-page .parcours-sem-ects {
+    color: var(--site-muted);
+    font-weight: 500;
+  }
+
+  body.theme-claude.pma-page .parcours-course-item {
+    border-bottom: 1px solid var(--site-border);
+    padding: 16px 22px;
+  }
+
+  body.theme-claude.pma-page .parcours-course-item:hover {
+    background: var(--site-sunk);
+  }
+
+  body.theme-claude.pma-page .parcours-idx {
+    color: var(--site-faint);
+    font-family: var(--site-font-text);
+    font-size: 12.5px;
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    padding-top: 3px;
+  }
+
+  body.theme-claude.pma-page .parcours-course-name {
+    font-size: 15px;
+    font-weight: 500;
+  }
+
+  body.theme-claude.pma-page a.parcours-course-name {
+    color: var(--site-accent-strong);
+  }
+
+  body.theme-claude.pma-page .parcours-course-sub {
+    color: var(--site-muted);
+    font-size: 13px;
+  }
+
+  /* Resource cards. */
+  body.theme-claude.pma-page .info-cards-grid {
+    gap: 12px;
+  }
+
+  body.theme-claude.pma-page .info-link-card {
+    gap: 8px;
+    padding: 22px;
+    transition: background-color 140ms ease, border-color 140ms ease !important;
+  }
+
+  body.theme-claude.pma-page .info-link-card:hover {
+    background: var(--site-sunk);
+    border-color: var(--site-accent-line);
+  }
+
+  body.theme-claude.pma-page .info-link-card-icon {
+    background: var(--site-accent-soft);
+    border-radius: 8px !important;
+    color: var(--site-accent);
+    font-size: 15px;
+    margin-bottom: 8px;
+  }
+
+  body.theme-claude.pma-page .info-link-card-title {
+    font-size: 15.5px;
+    font-weight: 600;
+  }
+
+  body.theme-claude.pma-page .info-link-card:hover .info-link-card-title {
+    color: var(--site-accent-strong);
+  }
+
+  body.theme-claude.pma-page .info-link-card-desc {
+    color: var(--site-muted);
+    font-size: 13.5px;
+    line-height: 1.55;
+  }
+
+  /* The validation guide writes its section headings as plain h2 elements with
+     inline margins; they take the same face and rule as the other titles. */
+  body.theme-claude.pma-page .pma-section > h2:not([class]) {
+    border-bottom: 1px solid var(--site-border);
+    color: var(--site-text);
+    font-family: var(--site-font-display);
+    font-size: 23px;
+    font-weight: 500;
+    letter-spacing: -0.008em;
+    line-height: 1.3;
+    margin: 44px 0 20px !important;
+    padding-bottom: 12px;
+  }
+
+  /* Rule pages. */
+  body.theme-claude.pma-page .rule-section-title {
+    border-bottom: 1px solid var(--site-border);
+    font-size: 23px;
+    font-weight: 500;
+    gap: 13px;
+    letter-spacing: -0.008em;
+    margin: 48px 0 20px;
+  }
+
+  body.theme-claude.pma-page .rule-section-title:first-of-type {
+    margin-top: 0;
+  }
+
+  body.theme-claude.pma-page .rule-section-title > i {
+    color: var(--site-accent);
+    font-size: 16px;
+  }
+
+  body.theme-claude.pma-page .rule-num {
+    background: var(--site-accent-soft);
+    border-radius: 50%;
+    color: var(--site-accent-strong);
+    font-family: var(--site-font-text);
+    font-size: 13.5px;
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    height: 30px;
+    width: 30px;
+  }
+
+  body.theme-claude.pma-page .sub-section-title {
+    font-size: 16px;
+    font-weight: 600;
+    margin: 26px 0 12px;
+  }
+
+  body.theme-claude.pma-page .sub-section-title i {
+    color: var(--site-accent);
+  }
+
+  body.theme-claude.pma-page .rule-list {
+    gap: 6px;
+  }
+
+  body.theme-claude.pma-page .rule-list li {
+    background: var(--site-sunk);
+    border: 0;
+    border-radius: 8px;
+    color: var(--site-ink-soft);
+    font-size: 14.5px;
+    padding: 11px 16px 11px 40px;
+  }
+
+  body.theme-claude.pma-page .rule-list li > i:first-child {
+    color: var(--site-accent);
+    left: 15px;
+    top: 15px;
+  }
+
+  body.theme-claude.pma-page .numbered-list li {
+    color: var(--site-ink-soft);
+    font-size: 14.5px;
+  }
+
+  body.theme-claude.pma-page .numbered-list li::before {
+    background: var(--site-accent-soft);
+    color: var(--site-accent-strong);
+    font-weight: 600;
+  }
+
+  body.theme-claude.pma-page .formula-box {
+    background: var(--site-sunk);
+    border: 0;
+    border-radius: 8px;
+  }
+
+  body.theme-claude.pma-page :is(.exam-table, .eval-table, .grade-table) th {
+    background: var(--site-sunk);
+    border-bottom: 1px solid var(--site-border);
+    color: var(--site-muted);
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+  }
+
+  body.theme-claude.pma-page :is(.exam-table, .eval-table, .grade-table) td {
+    border-bottom: 1px solid var(--site-border);
+    color: var(--site-ink-soft);
+  }
+
+  body.theme-claude.pma-page :is(.exam-table, .eval-table, .grade-table) tr:last-child td {
+    border-bottom: 0;
+  }
+
+  body.theme-claude.pma-page :is(.exam-table, .eval-table) tr:hover td {
+    background: var(--site-sunk);
+  }
+
+  body.theme-claude.pma-page .eval-table td:first-child {
+    color: var(--site-text);
+  }
+
+  body.theme-claude.pma-page .eval-table td:last-child {
+    color: var(--site-muted);
+  }
+
+  body.theme-claude.pma-page .grade-range {
+    color: var(--site-accent-strong);
+    font-family: var(--site-font-text);
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+  }
+
+  body.theme-claude.pma-page .exam-link {
+    background: var(--site-surface);
+    border: 1px solid var(--site-border-strong);
+    border-radius: 999px;
+    color: var(--site-ink-soft);
+    font-weight: 500;
+    padding: 4px 11px;
+  }
+
+  body.theme-claude.pma-page .exam-link:hover {
+    background: var(--site-accent-soft);
+    border-color: var(--site-accent-line);
+    color: var(--site-accent-strong);
+  }
+
+  body.theme-claude.pma-page .mention-item {
+    border: 0;
+    border-bottom: 1px solid var(--site-border);
+    border-radius: 0;
+    padding: 12px 0;
+  }
+
+  body.theme-claude.pma-page .mention-list {
+    gap: 0;
+  }
+
+  body.theme-claude.pma-page .mention-item:last-child {
+    border-bottom: 0;
+  }
+
+  body.theme-claude.pma-page .mention-badge {
+    font-weight: 600;
+    min-width: 96px;
+  }
+
+  body.theme-claude.pma-page .mention-ab {
+    color: var(--site-green);
+  }
+
+  body.theme-claude.pma-page .mention-b {
+    color: var(--site-blue);
+  }
+
+  body.theme-claude.pma-page .mention-tb {
+    color: var(--site-accent-strong);
+  }
+
+  body.theme-claude.pma-page .calendar-item {
+    background: none;
+    border: 0;
+  }
+
+  body.theme-claude.pma-page .calendar-item::before {
+    background: var(--site-border-strong);
+    left: 74.5px;
+    width: 1px;
+  }
+
+  body.theme-claude.pma-page .calendar-month {
+    color: var(--site-accent-strong);
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-transform: none;
+    width: 60px;
+    min-width: 60px;
+  }
+
+  body.theme-claude.pma-page .calendar-dot {
+    background: var(--site-bg);
+    border: 2px solid var(--site-accent);
+    border-radius: 50%;
+    height: 9px;
+    margin-top: 7px;
+    min-width: 9px;
+    position: relative;
+    transform: none;
+    width: 9px;
+    z-index: 1;
+  }
+
+  body.theme-claude.pma-page .calendar-content {
+    color: var(--site-ink-soft);
+    font-size: 14.5px;
+  }
+
+  body.theme-claude.pma-page .condition-card .cond-icon {
+    color: var(--site-accent);
+  }
+
+  body.theme-claude.pma-page .ed-box-title {
+    color: var(--site-text);
+    font-weight: 600;
+  }
+
+  body.theme-claude.pma-page .ed-box-list li > i:first-child {
+    color: var(--site-accent);
+  }
+
+  body.theme-claude.pma-page .pma-divider {
+    background: var(--site-border);
+    margin: 52px 0;
+  }
+}
+
+@media screen {
+
+  /* ------------------------------------------------------------------------
+     17. Lab thumbnails
+     Small drawings of what each experiment shows (bond-percolation clusters,
+     a Dobrushin interface, the three-dimensional box), in place of the
+     gradient placeholders. They are inline SVG, so nothing extra is fetched.
+     ------------------------------------------------------------------------ */
+
+  body.theme-claude .lab-preview {
+    background-color: #f4f7f7;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    border: 1px solid var(--site-border);
+    border-radius: 8px;
+    height: 158px;
+    margin-bottom: 18px;
+  }
+
+  body.theme-claude .lab-preview-ising::after,
+  body.theme-claude .lab-preview-ising3d::before {
+    content: none;
+  }
+
+  body.theme-claude .lab-preview-percolation {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 180'%3E%3Crect width='320' height='180' fill='%23f4f7f7'/%3E%3Cpath d='M10 10h.01M30 10h.01M50 10h.01M70 10h.01M90 10h.01M110 10h.01M130 10h.01M150 10h.01M170 10h.01M190 10h.01M210 10h.01M230 10h.01M250 10h.01M270 10h.01M290 10h.01M310 10h.01M10 30h.01M30 30h.01M50 30h.01M70 30h.01M90 30h.01M110 30h.01M130 30h.01M150 30h.01M170 30h.01M190 30h.01M210 30h.01M230 30h.01M250 30h.01M270 30h.01M290 30h.01M310 30h.01M10 50h.01M30 50h.01M50 50h.01M70 50h.01M90 50h.01M110 50h.01M130 50h.01M150 50h.01M170 50h.01M190 50h.01M210 50h.01M230 50h.01M250 50h.01M270 50h.01M290 50h.01M310 50h.01M10 70h.01M30 70h.01M50 70h.01M70 70h.01M90 70h.01M110 70h.01M130 70h.01M150 70h.01M170 70h.01M190 70h.01M210 70h.01M230 70h.01M250 70h.01M270 70h.01M290 70h.01M310 70h.01M10 90h.01M30 90h.01M50 90h.01M70 90h.01M90 90h.01M110 90h.01M130 90h.01M150 90h.01M170 90h.01M190 90h.01M210 90h.01M230 90h.01M250 90h.01M270 90h.01M290 90h.01M310 90h.01M10 110h.01M30 110h.01M50 110h.01M70 110h.01M90 110h.01M110 110h.01M130 110h.01M150 110h.01M170 110h.01M190 110h.01M210 110h.01M230 110h.01M250 110h.01M270 110h.01M290 110h.01M310 110h.01M10 130h.01M30 130h.01M50 130h.01M70 130h.01M90 130h.01M110 130h.01M130 130h.01M150 130h.01M170 130h.01M190 130h.01M210 130h.01M230 130h.01M250 130h.01M270 130h.01M290 130h.01M310 130h.01M10 150h.01M30 150h.01M50 150h.01M70 150h.01M90 150h.01M110 150h.01M130 150h.01M150 150h.01M170 150h.01M190 150h.01M210 150h.01M230 150h.01M250 150h.01M270 150h.01M290 150h.01M310 150h.01M10 170h.01M30 170h.01M50 170h.01M70 170h.01M90 170h.01M110 170h.01M130 170h.01M150 170h.01M170 170h.01M190 170h.01M210 170h.01M230 170h.01M250 170h.01M270 170h.01M290 170h.01M310 170h.01' stroke='%23c9d2d4' stroke-width='2.6' stroke-linecap='round'/%3E%3Cpath d='M70 10L90 10M10 30L10 50M50 30L70 30M90 30L90 50M90 50L90 70M90 70L110 70M110 70L130 70M130 70L130 90M250 70L250 90M110 90L110 110M130 90L130 110M230 90L250 90M50 110L50 130M10 170L30 170' stroke='%23b4bfc2' stroke-width='2.4' stroke-linecap='round' fill='none'/%3E%3Cpath d='M210 10L230 10M210 10L210 30M230 10L230 30M250 10L270 10M250 10L250 30M270 10L290 10M270 10L270 30M290 10L310 10M210 30L230 30M230 30L250 30M250 30L270 30M250 30L250 50M210 50L230 50M230 50L250 50M230 50L230 70' stroke='%237f6aa8' stroke-width='2.4' stroke-linecap='round' fill='none'/%3E%3Cpath d='M290 30L310 30M290 30L290 50M310 30L310 50M270 50L290 50M290 50L310 50M290 50L290 70M270 70L290 70M270 70L270 90M290 70L290 90M290 90L310 90M290 90L290 110M310 90L310 110M270 110L290 110M290 110L290 130M270 130L290 130M290 130L310 130M310 130L310 150M250 150L270 150M250 150L250 170M270 150L290 150M290 150L310 150M230 170L250 170' stroke='%23c08a2e' stroke-width='2.4' stroke-linecap='round' fill='none'/%3E%3Cpath d='M10 10L30 10M30 10L30 30M110 10L130 10M110 10L110 30M130 10L150 10M150 10L150 30M30 30L30 50M110 30L130 30M110 30L110 50M130 30L150 30M150 30L170 30M170 30L190 30M190 30L190 50M30 50L50 50M30 50L30 70M50 50L70 50M50 50L50 70M70 50L70 70M110 50L130 50M130 50L150 50M150 50L170 50M150 50L150 70M170 50L190 50M170 50L170 70M10 70L30 70M10 70L10 90M30 70L50 70M30 70L30 90M50 70L50 90M70 70L70 90M150 70L170 70M170 70L170 90M190 70L210 70M210 70L210 90M10 90L30 90M30 90L30 110M50 90L70 90M70 90L90 90M70 90L70 110M150 90L170 90M150 90L150 110M170 90L190 90M170 90L170 110M190 90L210 90M190 90L190 110M210 90L210 110M30 110L30 130M70 110L70 130M90 110L90 130M170 110L170 130M210 110L210 130M30 130L30 150M70 130L90 130M90 130L110 130M110 130L130 130M130 130L150 130M130 130L130 150M150 130L150 150M190 130L210 130M190 130L190 150M210 130L230 130M230 130L250 130M230 130L230 150M10 150L30 150M50 150L70 150M70 150L90 150M70 150L70 170M90 150L110 150M130 150L130 170M150 150L170 150M150 150L150 170M170 150L190 150M170 150L170 170M190 150L210 150M210 150L230 150M210 150L210 170M50 170L70 170M70 170L90 170M90 170L110 170M110 170L130 170M150 170L170 170M170 170L190 170M190 170L210 170' stroke='%232f7380' stroke-width='2.4' stroke-linecap='round' fill='none'/%3E%3C/svg%3E");
+  }
+
+  body.theme-claude .lab-preview-ising {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 184'%3E%3Crect width='320' height='184' fill='%23c8443c'/%3E%3Cpath d='M0 88H8V88H16V88H24V88H32V88H40V88H48V96H56V88H64V88H72V88H80V88H88V96H96V88H104V96H112V88H120V88H128V96H136V104H144V112H152V112H160V112H168V120H176V120H184V120H192V120H200V120H208V120H216V120H224V120H232V120H240V120H248V120H256V112H264V112H272V104H280V104H288V112H296V112H304V112H312V112H320V184H0Z' fill='%23315da8'/%3E%3Cpath d='M56 136h8v8h-8zM88 120h8v8h-8zM152 144h8v8h-8zM256 112h8v8h-8zM296 112h8v8h-8zM304 144h8v8h-8z' fill='%23c8443c'/%3E%3Cpath d='M0 64h8v8h-8zM56 80h8v8h-8zM136 96h8v8h-8zM160 104h8v8h-8zM176 104h8v8h-8zM200 104h8v8h-8z' fill='%23315da8'/%3E%3Cpath d='M0 88H8V88H16V88H24V88H32V88H40V88H48V96H56V88H64V88H72V88H80V88H88V96H96V88H104V96H112V88H120V88H128V96H136V104H144V112H152V112H160V112H168V120H176V120H184V120H192V120H200V120H208V120H216V120H224V120H232V120H240V120H248V120H256V112H264V112H272V104H280V104H288V112H296V112H304V112H312V112H320' fill='none' stroke='%23ffd54f' stroke-width='2.6' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E");
+  }
+
+  body.theme-claude .lab-preview-ising3d {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 180'%3E%3Crect width='320' height='180' fill='%23f4f7f7'/%3E%3Cpolygon points='160,20 238,59 160,98 82,59' fill='%23c8443c' fill-opacity='.82'/%3E%3Cpolygon points='82,59 160,98 160,164 82,125' fill='%23315da8' fill-opacity='.92'/%3E%3Cpolygon points='160,98 238,59 238,125 160,164' fill='%23315da8' fill-opacity='.78'/%3E%3Cpath d='M82 59L160 98L160 140.2L160 135.6L148.9 130L148.9 130L137.7 124.5L137.7 119.9L126.6 114.3L126.6 114.3L115.4 108.7L115.4 113.3L104.3 107.8L104.3 103.1L93.1 97.6L93.1 93L82 87.4Z' fill='%23c8443c' fill-opacity='.9'/%3E%3Cpath d='M160 98L238 59L238 92L238 96.6L226.9 102.2L226.9 97.6L215.7 103.1L215.7 103.1L204.6 108.7L204.6 108.7L193.4 114.3L193.4 118.9L182.3 124.5L182.3 119.9L171.1 125.4L171.1 134.7L160 140.2Z' fill='%23c8443c' fill-opacity='.74'/%3E%3Cpath d='M82 87.4L93.1 93L93.1 97.6L104.3 103.1L104.3 107.8L115.4 113.3L115.4 108.7L126.6 114.3L126.6 114.3L137.7 119.9L137.7 124.5L148.9 130L148.9 130L160 135.6L160 140.2M160 140.2L171.1 134.7L171.1 125.4L182.3 119.9L182.3 124.5L193.4 118.9L193.4 114.3L204.6 108.7L204.6 108.7L215.7 103.1L215.7 103.1L226.9 97.6L226.9 102.2L238 96.6L238 92' fill='none' stroke='%23ffd54f' stroke-width='2.4' stroke-linejoin='round' stroke-linecap='round'/%3E%3Cpath d='M160 98L160 164M82 59L160 98L238 59L160 20L82 59L82 125L160 164' fill='none' stroke='%23fff' stroke-opacity='.55' stroke-width='1'/%3E%3C/svg%3E");
+  }
+
+  body.theme-claude .lab-preview-image {
+    background: #ffffff;
+  }
+
+  /* ------------------------------------------------------------------------
+     18. Loose ends
+     ------------------------------------------------------------------------ */
+
+  /* Long interior pages: keep the footer off the last block. */
+  body.theme-claude.interior-page .page-wrapper .site-footer,
+  body.theme-claude.pma-page .site-footer {
+    margin-top: 72px;
+  }
+
+  /* A thesis title is a title: italic in the display face, as on the homepage. */
+  body.theme-claude .cv-entry-content p strong:has(> em:only-child) {
+    font-weight: inherit;
+  }
+
+  body.theme-claude .cv-entry-content p strong > em:only-child {
+    color: var(--site-text);
+    font-family: var(--site-font-display);
+    font-size: 1.1em;
+    font-weight: 500;
+  }
+
+  /* The copy confirmation follows the theme instead of a fixed brown. */
+  body.theme-claude .contact-toast,
+  [data-theme="dark"] body.theme-claude .contact-toast {
+    background: color-mix(in srgb, var(--site-text) 94%, transparent);
+    border: 0;
+    box-shadow: var(--site-shadow-pop);
+    color: var(--site-bg);
+  }
+
+  /* Mobile menu. */
+  @media (max-width: 640px) {
+    body.theme-claude .mobile-brand {
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    body.theme-claude .mobile-nav-overlay {
+      background: color-mix(in srgb, var(--site-text) 32%, transparent);
+    }
+
+    body.theme-claude .mobile-nav-panel {
+      background: var(--site-bg);
+      border-bottom: 1px solid var(--site-border);
+      box-shadow: var(--site-shadow-pop);
+      padding: 6px 22px 18px;
+    }
+
+    body.theme-claude .mobile-nav-panel a,
+    body.theme-claude .mobile-nav-more > summary {
+      border-bottom-color: var(--site-border);
+      color: var(--site-ink-soft);
+      font-size: 16px;
+      font-weight: 500;
+      letter-spacing: 0;
+      padding: 14px 0;
+    }
+
+    body.theme-claude .mobile-nav-panel a.mobile-nav-active {
+      color: var(--site-text);
+      font-weight: 600;
+    }
+
+    body.theme-claude .mobile-nav-panel a.mobile-nav-active::before {
+      background: var(--site-accent);
+      height: 5px;
+      margin-right: 10px;
+      width: 5px;
+    }
+
+    body.theme-claude .mobile-nav-more div a {
+      font-size: 15px;
+      padding: 11px 0;
+    }
+
+    body.theme-claude.interior-page .page-wrapper {
+      padding-top: 92px;
+    }
+
+    body.theme-claude.interior-page .page-wrapper .site-footer,
+    body.theme-claude.pma-page .site-footer {
+      margin-top: 56px;
+    }
+
+    body.theme-claude .essay-article {
+      font-size: 17.5px;
+    }
+
+    body.theme-claude .essay-article:not([lang="en"]):not([lang="fr"]) {
+      font-size: 16.5px;
+    }
+
+    body.theme-claude .translation-feature {
+      padding: 22px;
+    }
+
+    body.theme-claude .translation-feature-copy h2 {
+      font-size: 26px;
+    }
+
+    body.theme-claude .cv-entry {
+      gap: 6px;
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    body.theme-claude .reading-list strong {
+      font-size: 18.5px;
+    }
+
+    body.theme-claude .exp-header {
+      gap: 4px;
+    }
+
+    /* The reading guide fits the screen instead of scrolling sideways: the
+       version column repeats what each entry further down already says. */
+    body.theme-claude .translation-catalog table {
+      min-width: 0;
+    }
+
+    body.theme-claude .translation-catalog :is(th, td):nth-child(3) {
+      display: none;
+    }
+
+    body.theme-claude .translation-catalog tbody th {
+      width: 54%;
+    }
+
+    body.theme-claude .translation-catalog :is(th, td):last-child {
+      padding-right: 0;
+      text-align: right;
+      width: 36px;
+    }
+
+    /* The rule pages set two cards side by side with an inline grid. On a
+       phone they stack, which also keeps the unbreakable grade labels from
+       pushing the page wider than the screen. */
+    body.theme-claude.pma-page .pma-main div[style*="grid-template-columns:1fr 1fr"] {
+      grid-template-columns: minmax(0, 1fr) !important;
+    }
+
+    /* M2-PMA course rows: the title keeps the full line, credits and the
+       recommendation sit underneath. */
+    body.theme-claude.pma-page .ue-item {
+      flex-wrap: wrap;
+      gap: 7px 10px;
+      justify-content: flex-start;
+    }
+
+    body.theme-claude.pma-page .ue-item-left {
+      flex: 1 0 100%;
+    }
+
+    body.theme-claude.pma-page .ue-ects {
+      margin: 0;
+    }
+  }
+
+  @media (max-width: 420px) {
+    body.theme-claude .notebook-card,
+    body.theme-claude .notebook-placeholder {
+      padding: 20px;
+    }
+  }
+
+  /* On the narrowest phones a long inline formula scrolls inside its own
+     paragraph rather than widening the whole page. */
+  @media (max-width: 374px) {
+    body.theme-claude :is(.essay-article, .pma-main) :is(p, li):has(> mjx-container) {
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    body.theme-claude .reading-list a:hover > i {
+      transform: none;
+    }
+  }
+}
