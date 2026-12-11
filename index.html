@@ -316,7 +316,15 @@ description: Yuguang XIAO (肖煜光) — PhD student in mathematics at LAMA, Un
       el._built = true;
       var d = el.dataset;
       var office = [parseFloat(d.officeLat), parseFloat(d.officeLng)];
-      var map = L.map(el, { scrollWheelZoom: false, zoomControl: true, attributionControl: true });
+      // A fixed, nicely-framed locator: zoom/drag are off so the office, its
+      // stations and the metro/RER lines always stay in view (zooming re-centres
+      // on the map centre, which would otherwise drift the lines out of frame).
+      // The G / Apple buttons open the full interactive maps for real exploration.
+      var map = L.map(el, {
+        zoomControl: false, attributionControl: true,
+        dragging: false, scrollWheelZoom: false, doubleClickZoom: false,
+        boxZoom: false, touchZoom: false, keyboard: false, tap: false
+      });
       // A pane for the line casings, just above the basemap and below the
       // coloured lines (default overlay pane) and the markers.
       map.createPane('olCasing');
