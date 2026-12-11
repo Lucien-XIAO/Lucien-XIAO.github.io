@@ -711,6 +711,46 @@
     font-weight: 500;
   }
 
+  /* Wayfinding diagram: rail line, dotted walking route, bus glyph and badges.
+     Line colours are literal (official Île-de-France line colours); the rest follows the
+     theme so the diagram reads in both light and dark modes. */
+  body.theme-claude .office-map-rail {
+    fill: none;
+    opacity: 0.9;
+    stroke-linecap: round;
+    stroke-width: 3;
+    vector-effect: non-scaling-stroke;
+  }
+
+  body.theme-claude .office-map-walk {
+    fill: none;
+    stroke: color-mix(in srgb, var(--site-text) 38%, transparent);
+    stroke-dasharray: 0.1 5.5;
+    stroke-linecap: round;
+    stroke-width: 2.4;
+    vector-effect: non-scaling-stroke;
+  }
+
+  body.theme-claude .office-map-bus {
+    fill: var(--site-muted);
+  }
+
+  body.theme-claude .office-map-sub {
+    fill: var(--site-muted);
+    font-family: var(--site-font-text);
+    font-size: 8.5px;
+    font-weight: 600;
+    text-anchor: middle;
+  }
+
+  body.theme-claude .office-map-badge-text {
+    dominant-baseline: central;
+    fill: #fff;
+    font-family: var(--site-font-text);
+    font-weight: 700;
+    text-anchor: middle;
+  }
+
   /* The cue says the map can be opened; it is part of the same click target. */
   body.theme-claude .office-map-cue {
     align-items: center;
