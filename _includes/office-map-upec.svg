@@ -39,5 +39,7 @@
     <circle cx="13" cy="13.4" r="1.5"/>
   </g>
   <text class="office-map-label" x="40" y="160.5" style="text-anchor:start;font-size:9.5px">Bus 181 &#183; 281 &#183; TVM</text>
-  <text class="office-map-note" x="354" y="160.5" style="text-anchor:end">RER D &#183; Vert-de-Maisons</text>
+  <rect x="259" y="151" width="14" height="14" rx="3" style="fill:#00A94F"/>
+  <text class="office-map-badge-text" x="266" y="158.3" style="font-size:9.5px">D</text>
+  <text class="office-map-sub" x="279" y="160.5" style="text-anchor:start">Vert-de-Maisons</text>
 </svg>
