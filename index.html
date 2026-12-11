@@ -281,7 +281,7 @@ description: Yuguang XIAO (肖煜光) — PhD student in mathematics at LAMA, Un
     var OFM_ATTR = '&copy; <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> '
       + '&copy; <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> '
       + '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>';
-    var glLayers = [];  // built MapLibre layers, so the basemap can follow the theme
+    var builtMaps = [];  // { gl, net, mapId } per map, so basemap + lines follow the theme
 
     function isDark() {
       var t = document.documentElement.getAttribute('data-theme');
@@ -291,17 +291,40 @@ description: Yuguang XIAO (肖煜光) — PhD student in mathematics at LAMA, Un
     }
     function basemapStyle() { return OFM + (isDark() ? 'dark' : 'positron'); }
 
+    // Draw a map's metro/RER lines: a crisp casing (map-coloured halo) beneath
+    // each solid line, then the official colour on top; future lines are dotted.
+    function drawNetwork(group, mapId, dark) {
+      group.clearLayers();
+      var set = (window.OL_LINES || {})[mapId];
+      if (!set) return;
+      var casing = dark ? '#0f141a' : '#ffffff';
+      set.forEach(function (ln) {
+        if (ln.future) return;
+        ln.segs.forEach(function (seg) {
+          L.polyline(seg, { pane: 'olCasing', color: casing, weight: 8, opacity: 0.9, lineCap: 'round', lineJoin: 'round', interactive: false }).addTo(group);
+        });
+      });
+      set.forEach(function (ln) {
+        var opt = { color: ln.color, weight: 4.5, opacity: 0.95, lineCap: 'round', lineJoin: 'round', interactive: false };
+        if (ln.future) { opt.weight = 3.5; opt.dashArray = '1 10'; }
+        ln.segs.forEach(function (seg) { L.polyline(seg, opt).addTo(group); });
+      });
+    }
+
     function build(el) {
       if (el._built || !window.L) return;
       el._built = true;
       var d = el.dataset;
       var office = [parseFloat(d.officeLat), parseFloat(d.officeLng)];
       var map = L.map(el, { scrollWheelZoom: false, zoomControl: true, attributionControl: true });
-      var basemapOk = false;
+      // A pane for the line casings, just above the basemap and below the
+      // coloured lines (default overlay pane) and the markers.
+      map.createPane('olCasing');
+      map.getPane('olCasing').style.zIndex = 390;
+      var gl = null, basemapOk = false;
       if (L.maplibreGL) {
         try {
-          var gl = L.maplibreGL({ style: basemapStyle(), attribution: OFM_ATTR }).addTo(map);
-          glLayers.push(gl);
+          gl = L.maplibreGL({ style: basemapStyle(), attribution: OFM_ATTR }).addTo(map);
           basemapOk = true;
         } catch (e) { basemapOk = false; }
       }
@@ -311,16 +334,10 @@ description: Yuguang XIAO (肖煜光) — PhD student in mathematics at LAMA, Un
           maxZoom: 16, attribution: 'Tiles &copy; Esri'
         }).addTo(map);
       }
-      // Real metro/RER track paths (from OpenStreetMap, see office-map-lines.js),
-      // drawn in official line colours beneath the markers. Future lines dashed.
-      var set = (window.OL_LINES || {})[d.mapId];
-      if (set) {
-        set.forEach(function (ln) {
-          var opt = { color: ln.color, weight: 4.5, opacity: 0.9, lineCap: 'round', lineJoin: 'round', interactive: false };
-          if (ln.future) { opt.weight = 3.5; opt.opacity = 0.95; opt.dashArray = '6 7'; }
-          ln.segs.forEach(function (seg) { L.polyline(seg, opt).addTo(map); });
-        });
-      }
+      // Real metro/RER track paths (from OpenStreetMap, see office-map-lines.js).
+      var net = L.layerGroup().addTo(map);
+      drawNetwork(net, d.mapId, isDark());
+      builtMaps.push({ gl: gl, net: net, mapId: d.mapId });
       var pin = L.divIcon({ className: 'ol-pin-wrap', html: PIN, iconSize: [24, 32], iconAnchor: [12, 31], popupAnchor: [0, -30] });
       L.marker(office, { icon: pin, title: d.officeLabel }).addTo(map).bindPopup(d.officeLabel);
       // One or more nearby stations (data-stop-*, data-stop2-*). Each carries a
@@ -339,8 +356,8 @@ description: Yuguang XIAO (肖煜光) — PhD student in mathematics at LAMA, Un
             : 'background:' + ln.color + ';color:' + ln.text;
           return '<span class="ol-roundel ol-' + ln.shape + '" style="' + style + '">' + ln.badge + '</span>';
         }).join('');
-        var w = lines.length * 22 + (lines.length - 1) * 3;
-        var icon = L.divIcon({ className: 'ol-roundel-row', html: html, iconSize: [w, 22], iconAnchor: [w / 2, 11], popupAnchor: [0, -12] });
+        var w = lines.length * 24 + (lines.length - 1) * 3;
+        var icon = L.divIcon({ className: 'ol-roundel-row', html: html, iconSize: [w, 24], iconAnchor: [w / 2, 12], popupAnchor: [0, -14] });
         L.marker(ll, { icon: icon, title: d[p + 'Label'] }).addTo(map).bindPopup(d[p + 'Label']);
       });
       map.fitBounds(points, { padding: [38, 48], maxZoom: 16 });
@@ -363,9 +380,11 @@ description: Yuguang XIAO (肖煜光) — PhD student in mathematics at LAMA, Un
       }
       // Keep the basemap in step with the site theme (toggle or OS change).
       function applyTheme() {
+        var dark = isDark();
         var s = basemapStyle();
-        glLayers.forEach(function (gl) {
-          try { var m = gl.getMaplibreMap && gl.getMaplibreMap(); if (m) m.setStyle(s); } catch (e) {}
+        builtMaps.forEach(function (b) {
+          if (b.gl) { try { var m = b.gl.getMaplibreMap && b.gl.getMaplibreMap(); if (m) m.setStyle(s); } catch (e) {} }
+          drawNetwork(b.net, b.mapId, dark);
         });
       }
       if (window.matchMedia) {
