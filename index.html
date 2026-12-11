@@ -46,9 +46,11 @@ description: Yuguang XIAO (肖煜光) — PhD student in mathematics at LAMA, Un
     {% capture uge_map_query %}{{ site.data.profile.uge_map_name }}, {{ site.data.profile.uge_map_address }}{% endcapture %}
     {% capture upec_map_query %}{{ site.data.profile.upec_map_name }}, {{ site.data.profile.upec_map_address }}{% endcapture %}
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+    <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" integrity="sha256-V2sIX92Uh6ZaGSFTKMHghsB85b9toJtmazgG09AI2uk=" crossorigin="">
     <div class="home-office home-office-uge">
       <div class="office-map-live">
         <div class="office-map-canvas" role="group" aria-label="Map of the UGE office and Noisy–Champs station" data-i18n-aria-label="home.about.uge_map"
+          data-map-id="uge"
           data-office-lat="48.83921" data-office-lng="2.58752" data-office-label="Bâtiment Copernic · 4B 090"
           data-stop-lat="48.84327" data-stop-lng="2.58263" data-stop-label="Noisy–Champs · RER A · Métro 15 &amp; 16 (soon) · Bus 213 · 312"
           data-stop-lines='[{"badge":"A","color":"#E2231A","text":"#ffffff","shape":"square"},{"badge":"15","color":"#B90845","shape":"circle","future":true},{"badge":"16","color":"#F3A4BA","shape":"circle","future":true}]'></div>
@@ -63,6 +65,7 @@ description: Yuguang XIAO (肖煜光) — PhD student in mathematics at LAMA, Un
     <div class="home-office home-office-upec">
       <div class="office-map-live">
         <div class="office-map-canvas" role="group" aria-label="Map of the UPEC office, between Créteil–Université (Métro 8) and Le Vert-de-Maisons (RER D)" data-i18n-aria-label="home.about.upec_map"
+          data-map-id="upec"
           data-office-lat="48.78822" data-office-lng="2.44392" data-office-label="Bâtiment P · 2P 244"
           data-stop-lat="48.78990" data-stop-lng="2.45057" data-stop-label="Créteil–Université · Métro 8 · Bus 181 · 281 · TVM"
           data-stop-lines='[{"badge":"8","color":"#C58FC9","text":"#4a2250","shape":"circle"}]'
@@ -258,6 +261,9 @@ description: Yuguang XIAO (肖煜光) — PhD student in mathematics at LAMA, Un
 </div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" integrity="sha256-vpYzxNhw4m+zfxz+XFp3GBZnEUAD6hYgeseFDY2ordE=" crossorigin="" defer></script>
+<script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.0.22/leaflet-maplibre-gl.js" integrity="sha256-WezY0rMnedJPG9Jrh8iJDyfkpueFjZk70X5Nh45tJnc=" crossorigin="" defer></script>
+<script src="/assets/js/office-map-lines.js?v=1" defer></script>
 <script>
   /* Office maps (About me): each .office-map-canvas becomes a real OpenStreetMap
      map via Leaflet, with a pin on the building and a line-coloured roundel on
@@ -268,6 +274,22 @@ description: Yuguang XIAO (肖煜光) — PhD student in mathematics at LAMA, Un
     var PIN = '<svg width="24" height="32" viewBox="0 0 24 32" xmlns="http://www.w3.org/2000/svg">'
       + '<path class="ol-pin-body" d="M12 31 C6 20 2 15 2 10 A10 10 0 1 1 22 10 C22 15 18 20 12 31 Z"/>'
       + '<circle class="ol-pin-dot" cx="12" cy="10" r="3.4"/></svg>';
+    // Clean, Apple-Maps-style basemap (OpenFreeMap "positron" / "dark", free,
+    // no API key). Rendered via MapLibre GL inside Leaflet; the line polylines
+    // and markers stay as Leaflet layers on top.
+    var OFM = 'https://tiles.openfreemap.org/styles/';
+    var OFM_ATTR = '&copy; <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> '
+      + '&copy; <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> '
+      + '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>';
+    var glLayers = [];  // built MapLibre layers, so the basemap can follow the theme
+
+    function isDark() {
+      var t = document.documentElement.getAttribute('data-theme');
+      if (t === 'dark') return true;
+      if (t === 'light') return false;
+      return !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    }
+    function basemapStyle() { return OFM + (isDark() ? 'dark' : 'positron'); }
 
     function build(el) {
       if (el._built || !window.L) return;
@@ -275,10 +297,30 @@ description: Yuguang XIAO (肖煜光) — PhD student in mathematics at LAMA, Un
       var d = el.dataset;
       var office = [parseFloat(d.officeLat), parseFloat(d.officeLng)];
       var map = L.map(el, { scrollWheelZoom: false, zoomControl: true, attributionControl: true });
-      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        maxZoom: 19,
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-      }).addTo(map);
+      var basemapOk = false;
+      if (L.maplibreGL) {
+        try {
+          var gl = L.maplibreGL({ style: basemapStyle(), attribution: OFM_ATTR }).addTo(map);
+          glLayers.push(gl);
+          basemapOk = true;
+        } catch (e) { basemapOk = false; }
+      }
+      if (!basemapOk) {
+        // Fallback (no WebGL): Esri's clean light-grey canvas raster tiles.
+        L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+          maxZoom: 16, attribution: 'Tiles &copy; Esri'
+        }).addTo(map);
+      }
+      // Real metro/RER track paths (from OpenStreetMap, see office-map-lines.js),
+      // drawn in official line colours beneath the markers. Future lines dashed.
+      var set = (window.OL_LINES || {})[d.mapId];
+      if (set) {
+        set.forEach(function (ln) {
+          var opt = { color: ln.color, weight: 4.5, opacity: 0.9, lineCap: 'round', lineJoin: 'round', interactive: false };
+          if (ln.future) { opt.weight = 3.5; opt.opacity = 0.95; opt.dashArray = '6 7'; }
+          ln.segs.forEach(function (seg) { L.polyline(seg, opt).addTo(map); });
+        });
+      }
       var pin = L.divIcon({ className: 'ol-pin-wrap', html: PIN, iconSize: [24, 32], iconAnchor: [12, 31], popupAnchor: [0, -30] });
       L.marker(office, { icon: pin, title: d.officeLabel }).addTo(map).bindPopup(d.officeLabel);
       // One or more nearby stations (data-stop-*, data-stop2-*). Each carries a
@@ -318,6 +360,22 @@ description: Yuguang XIAO (肖煜光) — PhD student in mathematics at LAMA, Un
         els.forEach(function (el) { io.observe(el); });
       } else {
         els.forEach(build);
+      }
+      // Keep the basemap in step with the site theme (toggle or OS change).
+      function applyTheme() {
+        var s = basemapStyle();
+        glLayers.forEach(function (gl) {
+          try { var m = gl.getMaplibreMap && gl.getMaplibreMap(); if (m) m.setStyle(s); } catch (e) {}
+        });
+      }
+      if (window.matchMedia) {
+        var mq = window.matchMedia('(prefers-color-scheme: dark)');
+        if (mq.addEventListener) { mq.addEventListener('change', applyTheme); }
+        else if (mq.addListener) { mq.addListener(applyTheme); }
+      }
+      if (window.MutationObserver) {
+        new MutationObserver(applyTheme).observe(document.documentElement,
+          { attributes: true, attributeFilter: ['data-theme'] });
       }
     }
 
