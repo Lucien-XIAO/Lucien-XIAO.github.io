@@ -836,6 +836,15 @@
     width: 22px;
   }
 
+  body.theme-claude .ol-roundel-row {
+    display: flex;
+    gap: 3px;
+  }
+
+  body.theme-claude .ol-roundel {
+    box-sizing: border-box;
+  }
+
   body.theme-claude .ol-roundel.ol-circle {
     border-radius: 50%;
   }
