@@ -36,37 +36,41 @@ description: Yuguang XIAO (肖煜光) — PhD student in mathematics at LAMA, Un
     <p data-i18n-html="home.about.p2">I have also worked with <a href="https://perso.math.u-pem.fr/leny.arnaud/" target="_blank" rel="noopener noreferrer">Arnaud Le Ny</a> on the long-range Ising model, with <a href="https://www.alexandroseskenazis.com/" target="_blank" rel="noopener noreferrer">Alexandros Eskenazis</a> on the bi-Lipschitz equivalence of separated nets in Banach spaces, and with <a href="https://sites.google.com/site/dianepeurichard/home" target="_blank" rel="noopener noreferrer">Diane Peurichard</a> on collective motion modeling.</p>
     <p data-i18n="home.about.offices_intro">You can find me in either of my two offices:</p>
     {% comment %}
-      Each office is a card: a small map, then the office number and address.
-      Clicking the map opens a choice of Google Maps or Apple Maps. The two
-      links are built from the map name and address in _data/profile.yml.
+      Each office is a card: a real OpenStreetMap map (Leaflet), then the office
+      number and address. The map shows a pin on the building and a line-coloured
+      roundel on the nearest station; the Google / Apple buttons (top-right) open
+      the place in those apps. Coordinates and the labels are inline below; the
+      map-app links are built from the map name/address in _data/profile.yml.
+      The Leaflet script and the init live at the foot of this page.
     {% endcomment %}
     {% capture uge_map_query %}{{ site.data.profile.uge_map_name }}, {{ site.data.profile.uge_map_address }}{% endcapture %}
     {% capture upec_map_query %}{{ site.data.profile.upec_map_name }}, {{ site.data.profile.upec_map_address }}{% endcapture %}
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
     <div class="home-office home-office-uge">
-      <details class="office-map">
-        <summary aria-label="Map of the UGE office. Open it in Google Maps or Apple Maps." data-i18n-aria-label="home.about.uge_map">
-          {% include office-map-uge.svg %}
-          <span class="office-map-cue"><i class="fa-solid fa-location-arrow" aria-hidden="true"></i><span data-i18n="home.about.view_map">View on map</span></span>
-        </summary>
-        <div class="office-map-menu">
-          <a href="https://www.google.com/maps/search/?api=1&amp;query={{ uge_map_query | url_encode | replace: '+', '%20' }}" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-google" aria-hidden="true"></i><span data-i18n="home.about.map_google">Google Maps</span></a>
-          <a href="https://maps.apple.com/place?address={{ site.data.profile.uge_map_address | url_encode | replace: '+', '%20' }}&amp;name={{ site.data.profile.uge_map_name | url_encode | replace: '+', '%20' }}" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-apple" aria-hidden="true"></i><span data-i18n="home.about.map_apple">Apple Maps</span></a>
+      <div class="office-map-live">
+        <div class="office-map-canvas" role="group" aria-label="Map of the UGE office and Noisy–Champs station" data-i18n-aria-label="home.about.uge_map"
+          data-office-lat="48.83921" data-office-lng="2.58752" data-office-label="Bâtiment Copernic · 4B 090"
+          data-stop-lat="48.84327" data-stop-lng="2.58263" data-stop-label="Noisy–Champs · RER A · Bus 213 · 312"
+          data-stop-badge="A" data-stop-color="#E2231A" data-stop-text="#ffffff" data-stop-shape="square"></div>
+        <div class="office-map-links">
+          <a href="https://www.google.com/maps/search/?api=1&amp;query={{ uge_map_query | url_encode | replace: '+', '%20' }}" target="_blank" rel="noopener noreferrer" aria-label="Google Maps" data-i18n-aria-label="home.about.map_google"><i class="fa-brands fa-google" aria-hidden="true"></i></a>
+          <a href="https://maps.apple.com/place?address={{ site.data.profile.uge_map_address | url_encode | replace: '+', '%20' }}&amp;name={{ site.data.profile.uge_map_name | url_encode | replace: '+', '%20' }}" target="_blank" rel="noopener noreferrer" aria-label="Apple Maps" data-i18n-aria-label="home.about.map_apple"><i class="fa-brands fa-apple" aria-hidden="true"></i></a>
         </div>
-      </details>
+      </div>
       <p class="home-office-text"><strong><span data-i18n="home.about.uge_office">UGE office:</span> {{ site.data.profile.uge_office }}</strong><br>
         <span lang="fr">{{ site.data.profile.uge_address }}</span></p>
     </div>
     <div class="home-office home-office-upec">
-      <details class="office-map">
-        <summary aria-label="Map of the UPEC office. Open it in Google Maps or Apple Maps." data-i18n-aria-label="home.about.upec_map">
-          {% include office-map-upec.svg %}
-          <span class="office-map-cue"><i class="fa-solid fa-location-arrow" aria-hidden="true"></i><span data-i18n="home.about.view_map">View on map</span></span>
-        </summary>
-        <div class="office-map-menu">
-          <a href="https://www.google.com/maps/search/?api=1&amp;query={{ upec_map_query | url_encode | replace: '+', '%20' }}" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-google" aria-hidden="true"></i><span data-i18n="home.about.map_google">Google Maps</span></a>
-          <a href="https://maps.apple.com/place?address={{ site.data.profile.upec_map_address | url_encode | replace: '+', '%20' }}&amp;name={{ site.data.profile.upec_map_name | url_encode | replace: '+', '%20' }}" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-apple" aria-hidden="true"></i><span data-i18n="home.about.map_apple">Apple Maps</span></a>
+      <div class="office-map-live">
+        <div class="office-map-canvas" role="group" aria-label="Map of the UPEC office and Créteil–Université station" data-i18n-aria-label="home.about.upec_map"
+          data-office-lat="48.78822" data-office-lng="2.44392" data-office-label="Bâtiment P · 2P 244"
+          data-stop-lat="48.79028" data-stop-lng="2.44444" data-stop-label="Créteil–Université · Métro 8 · Bus 181 · 281 · TVM"
+          data-stop-badge="8" data-stop-color="#C58FC9" data-stop-text="#4a2250" data-stop-shape="circle"></div>
+        <div class="office-map-links">
+          <a href="https://www.google.com/maps/search/?api=1&amp;query={{ upec_map_query | url_encode | replace: '+', '%20' }}" target="_blank" rel="noopener noreferrer" aria-label="Google Maps" data-i18n-aria-label="home.about.map_google"><i class="fa-brands fa-google" aria-hidden="true"></i></a>
+          <a href="https://maps.apple.com/place?address={{ site.data.profile.upec_map_address | url_encode | replace: '+', '%20' }}&amp;name={{ site.data.profile.upec_map_name | url_encode | replace: '+', '%20' }}" target="_blank" rel="noopener noreferrer" aria-label="Apple Maps" data-i18n-aria-label="home.about.map_apple"><i class="fa-brands fa-apple" aria-hidden="true"></i></a>
         </div>
-      </details>
+      </div>
       <p class="home-office-text"><strong><span data-i18n="home.about.office">UPEC office:</span> {{ site.data.profile.office }}</strong><br>
         <span lang="fr">{{ site.data.profile.upec_address }}</span></p>
     </div>
@@ -251,45 +255,61 @@ description: Yuguang XIAO (肖煜光) — PhD student in mathematics at LAMA, Un
   </div>
 </div>
 
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
 <script>
-  /* Office maps (About me): each map is a <details> that opens a short menu of
-     map apps. Only one menu is open at a time; a click elsewhere, Escape, or
-     choosing an app closes it. Without JavaScript the menus still open. */
+  /* Office maps (About me): each .office-map-canvas becomes a real OpenStreetMap
+     map via Leaflet, with a pin on the building and a line-coloured roundel on
+     the nearest station. Coordinates and labels come from the element's data-*.
+     Maps are built only once they scroll near the viewport, to save tile loads.
+     Dark-mode tile inversion is pure CSS (see refine.css). */
   (function () {
-    var maps = document.querySelectorAll('details.office-map');
-    if (!maps.length) return;
+    var PIN = '<svg width="24" height="32" viewBox="0 0 24 32" xmlns="http://www.w3.org/2000/svg">'
+      + '<path class="ol-pin-body" d="M12 31 C6 20 2 15 2 10 A10 10 0 1 1 22 10 C22 15 18 20 12 31 Z"/>'
+      + '<circle class="ol-pin-dot" cx="12" cy="10" r="3.4"/></svg>';
 
-    var closeAll = function (except) {
-      maps.forEach(function (item) {
-        if (item !== except) item.removeAttribute('open');
+    function build(el) {
+      if (el._built || !window.L) return;
+      el._built = true;
+      var d = el.dataset;
+      var office = [parseFloat(d.officeLat), parseFloat(d.officeLng)];
+      var stop = [parseFloat(d.stopLat), parseFloat(d.stopLng)];
+      var map = L.map(el, { scrollWheelZoom: false, zoomControl: true, attributionControl: true });
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+      }).addTo(map);
+      var pin = L.divIcon({ className: 'ol-pin-wrap', html: PIN, iconSize: [24, 32], iconAnchor: [12, 31], popupAnchor: [0, -30] });
+      L.marker(office, { icon: pin, title: d.officeLabel }).addTo(map).bindPopup(d.officeLabel);
+      var roundel = L.divIcon({
+        className: 'ol-roundel-wrap',
+        html: '<span class="ol-roundel ol-' + d.stopShape + '" style="background:' + d.stopColor + ';color:' + d.stopText + '">' + d.stopBadge + '</span>',
+        iconSize: [22, 22], iconAnchor: [11, 11], popupAnchor: [0, -12]
       });
-    };
+      L.marker(stop, { icon: roundel, title: d.stopLabel }).addTo(map).bindPopup(d.stopLabel);
+      map.fitBounds([office, stop], { padding: [40, 50], maxZoom: 16 });
+      if (L.Browser.mobile) { map.dragging.disable(); map.touchZoom.disable(); map.doubleClickZoom.disable(); }
+      setTimeout(function () { map.invalidateSize(); }, 60);
+    }
 
-    maps.forEach(function (item) {
-      item.addEventListener('toggle', function () {
-        if (item.open) closeAll(item);
-      });
-      item.querySelectorAll('.office-map-menu a').forEach(function (link) {
-        link.addEventListener('click', function () {
-          item.removeAttribute('open');
-        });
-      });
-    });
+    function start() {
+      var els = document.querySelectorAll('.office-map-canvas');
+      if (!els.length || !window.L) return;
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) { build(e.target); io.unobserve(e.target); }
+          });
+        }, { rootMargin: '250px' });
+        els.forEach(function (el) { io.observe(el); });
+      } else {
+        els.forEach(build);
+      }
+    }
 
-    document.addEventListener('click', function (event) {
-      maps.forEach(function (item) {
-        if (!item.contains(event.target)) item.removeAttribute('open');
-      });
-    });
-
-    document.addEventListener('keydown', function (event) {
-      if (event.key !== 'Escape') return;
-      maps.forEach(function (item) {
-        if (!item.open) return;
-        var hadFocus = item.contains(document.activeElement);
-        item.removeAttribute('open');
-        if (hadFocus) item.querySelector('summary').focus();
-      });
-    });
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', start);
+    } else {
+      start();
+    }
   })();
 </script>

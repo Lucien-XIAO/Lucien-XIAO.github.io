@@ -751,6 +751,134 @@
     text-anchor: middle;
   }
 
+  /* Live office maps: a real OpenStreetMap map per office (Leaflet), with a pin
+     on the building and a line-coloured roundel on the nearest station. These
+     rules only theme Leaflet's output to match the site. */
+  body.theme-claude .office-map-live {
+    border-bottom: 1px solid var(--site-border);
+    border-radius: calc(var(--site-radius-lg) - 1px) calc(var(--site-radius-lg) - 1px) 0 0;
+    overflow: hidden;
+    position: relative;
+  }
+
+  body.theme-claude .office-map-canvas {
+    background: var(--site-sunk);
+    height: 196px;
+    width: 100%;
+  }
+
+  body.theme-claude .office-map-canvas.leaflet-container {
+    font-family: var(--site-font-text);
+  }
+
+  /* Dark theme: the OSM tiles are light, so invert them. Markers live in a
+     separate Leaflet pane, so they keep their own colours. Mirrors the site's
+     own dark-mode logic. */
+  [data-theme="dark"] .office-map-canvas .leaflet-tile {
+    filter: invert(1) hue-rotate(180deg) brightness(0.92) contrast(0.9) saturate(0.85);
+  }
+
+  /* Google / Apple quick links, layered over the map. */
+  body.theme-claude .office-map-links {
+    display: flex;
+    gap: 6px;
+    position: absolute;
+    right: 10px;
+    top: 10px;
+    z-index: 1000;
+  }
+
+  body.theme-claude.home-page #about-me .section-body .office-map-links a {
+    align-items: center;
+    background: var(--site-surface);
+    border: 1px solid var(--site-border-strong);
+    border-radius: 999px;
+    box-shadow: var(--site-shadow-pop);
+    color: var(--site-ink-soft);
+    display: inline-flex;
+    height: 30px;
+    justify-content: center;
+    padding: 0;
+    text-decoration: none;
+    width: 30px;
+  }
+
+  body.theme-claude.home-page #about-me .section-body .office-map-links a:hover,
+  body.theme-claude.home-page #about-me .section-body .office-map-links a:focus-visible {
+    background: var(--site-surface);
+    border-color: var(--site-accent-line);
+    color: var(--site-accent-strong);
+  }
+
+  body.theme-claude .office-map-links a i {
+    font-size: 14px;
+  }
+
+  /* Markers. */
+  body.theme-claude .ol-pin-body {
+    fill: var(--site-accent);
+    stroke: var(--site-surface);
+    stroke-width: 2;
+  }
+
+  body.theme-claude .ol-pin-dot {
+    fill: var(--site-surface);
+  }
+
+  body.theme-claude .ol-roundel {
+    align-items: center;
+    border: 2px solid var(--site-surface);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+    display: flex;
+    font: 700 12px/1 var(--site-font-text);
+    height: 22px;
+    justify-content: center;
+    width: 22px;
+  }
+
+  body.theme-claude .ol-roundel.ol-circle {
+    border-radius: 50%;
+  }
+
+  body.theme-claude .ol-roundel.ol-square {
+    border-radius: 5px;
+  }
+
+  /* Leaflet chrome, themed. */
+  body.theme-claude .office-map-live .leaflet-popup-content-wrapper,
+  body.theme-claude .office-map-live .leaflet-popup-tip {
+    background: var(--site-surface);
+    box-shadow: var(--site-shadow-pop);
+    color: var(--site-text);
+  }
+
+  body.theme-claude .office-map-live .leaflet-popup-content {
+    font-size: 12.5px;
+    font-weight: 500;
+    margin: 8px 12px;
+  }
+
+  body.theme-claude .office-map-live .leaflet-bar a {
+    background: var(--site-surface);
+    border-color: var(--site-border);
+    color: var(--site-ink-soft);
+  }
+
+  body.theme-claude .office-map-live .leaflet-bar a:hover {
+    background: var(--site-accent-soft);
+    color: var(--site-accent-strong);
+  }
+
+  body.theme-claude .office-map-live .leaflet-control-attribution {
+    background: color-mix(in srgb, var(--site-surface) 82%, transparent);
+    color: var(--site-faint);
+    font-size: 9px;
+  }
+
+  body.theme-claude .office-map-live .leaflet-control-attribution a {
+    color: var(--site-muted);
+  }
+
   /* The cue says the map can be opened; it is part of the same click target. */
   body.theme-claude .office-map-cue {
     align-items: center;
