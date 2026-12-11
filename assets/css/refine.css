@@ -572,24 +572,238 @@
     text-decoration-color: currentColor;
   }
 
-  /* Offices: two short facts on one line. */
-  body.theme-claude #about-me .home-office {
+  /* Offices: one card each. A small map on top (a click on it offers Google
+     Maps or Apple Maps), then the office number and the address. The two cards
+     stay direct children of the section body, so the body itself is the grid
+     and every paragraph spans it. */
+  body.theme-claude #about-me .section-body {
+    column-gap: 20px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  body.theme-claude #about-me .section-body > * {
+    grid-column: 1 / -1;
+  }
+
+  body.theme-claude #about-me .section-body > .home-office {
+    background: var(--site-surface);
+    border: 1px solid var(--site-border);
+    border-radius: var(--site-radius-lg);
+    grid-column: auto;
+    margin: 4px 0 0;
+    min-width: 0;
+  }
+
+  body.theme-claude #about-me .section-body > .home-office:hover,
+  body.theme-claude #about-me .section-body > .home-office:focus-within {
+    border-color: var(--site-accent-line);
+  }
+
+  body.theme-claude .office-map {
+    border-bottom: 1px solid var(--site-border);
+    position: relative;
+  }
+
+  body.theme-claude .office-map > summary {
+    border-radius: calc(var(--site-radius-lg) - 1px) calc(var(--site-radius-lg) - 1px) 0 0;
+    cursor: pointer;
+    display: block;
+    line-height: 0;
+    list-style: none;
+    overflow: hidden;
+    position: relative;
+  }
+
+  body.theme-claude .office-map > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  body.theme-claude .office-map > summary:focus-visible {
+    outline: 2px solid var(--site-accent);
+    outline-offset: 2px;
+  }
+
+  body.theme-claude .office-map-art {
+    aspect-ratio: 368 / 168;
+    display: block;
+    height: auto;
+    width: 100%;
+  }
+
+  /* The drawing itself (generated; see the comment in the include files).
+     It takes its colours from the site tokens, so it follows the theme. */
+  body.theme-claude .office-map-land {
+    fill: var(--site-sunk);
+  }
+
+  body.theme-claude .office-map-paris {
+    fill: color-mix(in srgb, var(--site-text) 7%, var(--site-sunk));
+  }
+
+  body.theme-claude .office-map-commune {
+    fill: color-mix(in srgb, var(--site-accent) 20%, var(--site-surface));
+  }
+
+  /* The outlines are written on a half-pixel grid and scaled back, so their
+     strokes are told not to scale with them. */
+  body.theme-claude .office-map-mesh {
+    fill: none;
+    stroke: color-mix(in srgb, var(--site-text) 17%, transparent);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 0.7;
+    vector-effect: non-scaling-stroke;
+  }
+
+  body.theme-claude .office-map-commune-edge {
+    fill: none;
+    opacity: 0.75;
+    stroke: var(--site-accent);
+    stroke-linejoin: round;
+    stroke-width: 1.1;
+    vector-effect: non-scaling-stroke;
+  }
+
+  body.theme-claude .office-map-label {
+    fill: var(--site-text);
+    font-family: var(--site-font-text);
+    font-size: 10.5px;
+    font-weight: 600;
+    paint-order: stroke;
+    stroke: var(--site-sunk);
+    stroke-linejoin: round;
+    stroke-width: 3px;
+    text-anchor: middle;
+  }
+
+  body.theme-claude .office-map-label-paris {
+    fill: var(--site-muted);
+    font-family: var(--site-font-display);
+    font-size: 13px;
+    font-style: italic;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    stroke: none;
+  }
+
+  body.theme-claude .office-map-pin {
+    fill: var(--site-accent);
+    stroke: var(--site-surface);
+    stroke-width: 1.6;
+  }
+
+  body.theme-claude .office-map-pin-halo {
+    fill: var(--site-accent);
+    opacity: 0.16;
+  }
+
+  body.theme-claude .office-map-scale {
+    fill: none;
+    stroke: var(--site-faint);
+    stroke-width: 1;
+  }
+
+  body.theme-claude .office-map-note {
+    fill: var(--site-faint);
+    font-family: var(--site-font-text);
+    font-size: 8.5px;
+    font-weight: 500;
+  }
+
+  /* The cue says the map can be opened; it is part of the same click target. */
+  body.theme-claude .office-map-cue {
+    align-items: center;
+    background: var(--site-surface);
+    border: 1px solid var(--site-border-strong);
+    border-radius: 999px;
+    color: var(--site-ink-soft);
+    display: inline-flex;
+    font-family: var(--site-font-text);
+    font-size: 12px;
+    font-weight: 600;
+    gap: 7px;
+    line-height: 1.2;
+    padding: 6px 11px 6px 9px;
+    position: absolute;
+    right: 10px;
+    top: 10px;
+  }
+
+  body.theme-claude .office-map-cue i {
+    color: var(--site-accent);
+    font-size: 10.5px;
+  }
+
+  body.theme-claude .office-map > summary:hover .office-map-cue,
+  body.theme-claude .office-map[open] .office-map-cue {
+    border-color: var(--site-accent-line);
+    color: var(--site-accent-strong);
+  }
+
+  body.theme-claude .office-map-menu {
+    background: var(--site-surface);
+    border: 1px solid var(--site-border);
+    border-radius: var(--site-radius-lg);
+    box-shadow: var(--site-shadow-pop);
+    display: grid;
+    gap: 1px;
+    min-width: 176px;
+    padding: 6px;
+    position: absolute;
+    right: 10px;
+    top: 46px;
+    z-index: 5;
+  }
+
+  /* Mirrors the "More" menu; the long selector outranks the running-text
+     link rule of the section body. */
+  body.theme-claude.home-page #about-me .section-body .office-map-menu a {
+    align-items: center;
+    border-radius: 6px;
+    color: var(--site-ink-soft);
+    display: flex;
+    font-size: 14px;
+    font-weight: 500;
+    gap: 10px;
+    line-height: 1.3;
+    padding: 9px 10px;
+    text-decoration: none;
+  }
+
+  body.theme-claude.home-page #about-me .section-body .office-map-menu a:hover,
+  body.theme-claude.home-page #about-me .section-body .office-map-menu a:focus-visible {
+    background: var(--site-accent-soft);
+    color: var(--site-accent-strong);
+  }
+
+  body.theme-claude .office-map-menu a i {
+    color: var(--site-muted);
+    font-size: 15px;
+    text-align: center;
+    width: 16px;
+  }
+
+  body.theme-claude #about-me .home-office-text {
+    color: var(--site-muted);
+    font-size: 14.5px;
+    line-height: 1.5;
+    margin: 0;
+    padding: 13px 16px 15px;
+  }
+
+  /* The address wraps into lines of similar length rather than leaving
+     "sur-Marne" alone on the last one. */
+  body.theme-claude #about-me .home-office-text > span[lang] {
+    display: block;
+    text-wrap: balance;
+  }
+
+  body.theme-claude #about-me .home-office-text strong {
     color: var(--site-text);
-    display: inline-block;
+    font-size: 15px;
     font-variant-numeric: tabular-nums;
     font-weight: 600;
-    margin: 0;
-  }
-
-  body.theme-claude #about-me .home-office span {
-    color: var(--site-muted);
-    font-weight: 400;
-  }
-
-  body.theme-claude #about-me .home-office + .home-office {
-    border-left: 1px solid var(--site-border-strong);
-    margin-left: 18px;
-    padding-left: 18px;
   }
 
   /* News: date column, then the item. */
@@ -937,6 +1151,15 @@
       padding: 56px 0 0;
     }
 
+    /* Office cards: one under the other. */
+    body.theme-claude #about-me .section-body {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    body.theme-claude #about-me .section-body > .home-office + .home-office {
+      margin-top: 14px;
+    }
+
     body.theme-claude .home-hero {
       min-height: calc(100svh - 56px);
       padding: 32px 0 176px;
@@ -1059,18 +1282,6 @@
     }
   }
 
-  @media (max-width: 460px) {
-    body.theme-claude #about-me .home-office {
-      display: block;
-    }
-
-    body.theme-claude #about-me .home-office + .home-office {
-      border-left: 0;
-      margin-left: 0;
-      margin-top: 4px;
-      padding-left: 0;
-    }
-  }
 }
 
 @media screen {
@@ -3138,5 +3349,13 @@
     body.theme-claude .reading-list a:hover > i {
       transform: none;
     }
+  }
+}
+
+/* The one exception to "screen only": on paper the office maps and their
+   menus are left out, and the addresses print as plain text. */
+@media print {
+  .office-map {
+    display: none;
   }
 }

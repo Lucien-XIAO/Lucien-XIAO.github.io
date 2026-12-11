@@ -3,6 +3,11 @@ office: 2P 244
 uge_office: 4B 090
 uge_address: Bâtiment Copernic, 5 Bd Descartes, 77420 Champs-sur-Marne
 upec_address: Bâtiment P, 61 Av. du Général de Gaulle, 94000 Créteil
+# What the two map links on the homepage search for (Google Maps, Apple Maps).
+uge_map_name: Université Gustave Eiffel, Bâtiment Copernic
+uge_map_address: 5 Boulevard Descartes, 77420 Champs-sur-Marne, France
+upec_map_name: Université Paris-Est Créteil, Bâtiment P
+upec_map_address: 61 Avenue du Général de Gaulle, 94000 Créteil, France
 phone: "+33 1 45 17 16 42"
 phone_uri: "+33145171642"
 street: 61 avenue du Général de Gaulle

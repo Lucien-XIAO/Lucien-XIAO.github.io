@@ -34,6 +34,31 @@
       fr: "Bureau à l’UGE :",
       zh: "UGE 办公室：",
     },
+    "home.about.view_map": {
+      en: "View on map",
+      fr: "Voir sur la carte",
+      zh: "查看地图",
+    },
+    "home.about.map_google": {
+      en: "Google Maps",
+      fr: "Google Maps",
+      zh: "Google 地图",
+    },
+    "home.about.map_apple": {
+      en: "Apple Maps",
+      fr: "Apple Plans",
+      zh: "Apple 地图",
+    },
+    "home.about.uge_map": {
+      en: "Map of the UGE office. Open it in Google Maps or Apple Maps.",
+      fr: "Carte du bureau à l’UGE. L’ouvrir dans Google Maps ou Apple Plans.",
+      zh: "UGE 办公室地图，可在 Google 地图或 Apple 地图中打开。",
+    },
+    "home.about.upec_map": {
+      en: "Map of the UPEC office. Open it in Google Maps or Apple Maps.",
+      fr: "Carte du bureau à l’UPEC. L’ouvrir dans Google Maps ou Apple Plans.",
+      zh: "UPEC 办公室地图，可在 Google 地图或 Apple 地图中打开。",
+    },
     "home.featured.title": {
       en: "Selected research",
       fr: "Travaux de recherche",

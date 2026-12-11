@@ -35,10 +35,41 @@ description: Yuguang XIAO (肖煜光) — PhD student in mathematics at LAMA, Un
     <p data-i18n-html="home.about.p1">Since 1 October 2026, I have been a PhD student in mathematics at <a href="https://www.univ-gustave-eiffel.fr/">Université Gustave Eiffel</a>, based at <a href="https://lama-umr8050.fr/">LAMA</a>. My thesis, entitled <em>Interface Models in Mathematical Statistical Mechanics</em>, is supervised by <a href="https://perso.math.u-pem.fr/leny.arnaud/" target="_blank" rel="noopener noreferrer">Arnaud Le Ny</a> (LAMA, <a href="https://www.u-pec.fr/">UPEC</a>) and <a href="https://perso.math.u-pem.fr/pmonmarc/" target="_blank" rel="noopener noreferrer">Pierre Monmarché</a> (LAMA, <a href="https://www.univ-gustave-eiffel.fr/">UGE</a>). This work lies at the intersection of probability theory, statistical mechanics, and ergodic theory. Previously, I studied in the <a href="https://www.lpsm.paris/masters/modale/index">M2 Probabilités et Modèles Aléatoires</a> program at <a href="https://www.sorbonne-universite.fr/">Sorbonne Université</a>.</p>
     <p data-i18n-html="home.about.p2">I have also worked with <a href="https://perso.math.u-pem.fr/leny.arnaud/" target="_blank" rel="noopener noreferrer">Arnaud Le Ny</a> on the long-range Ising model, with <a href="https://www.alexandroseskenazis.com/" target="_blank" rel="noopener noreferrer">Alexandros Eskenazis</a> on the bi-Lipschitz equivalence of separated nets in Banach spaces, and with <a href="https://sites.google.com/site/dianepeurichard/home" target="_blank" rel="noopener noreferrer">Diane Peurichard</a> on collective motion modeling.</p>
     <p data-i18n="home.about.offices_intro">You can find me in either of my two offices:</p>
-    <p class="home-office home-office-uge"><strong><span data-i18n="home.about.uge_office">UGE office:</span> {{ site.data.profile.uge_office }}</strong><br>
-      <span lang="fr">{{ site.data.profile.uge_address }}</span></p>
-    <p class="home-office home-office-upec"><strong><span data-i18n="home.about.office">UPEC office:</span> {{ site.data.profile.office }}</strong><br>
-      <span lang="fr">{{ site.data.profile.upec_address }}</span></p>
+    {% comment %}
+      Each office is a card: a small map, then the office number and address.
+      Clicking the map opens a choice of Google Maps or Apple Maps. The two
+      links are built from the map name and address in _data/profile.yml.
+    {% endcomment %}
+    {% capture uge_map_query %}{{ site.data.profile.uge_map_name }}, {{ site.data.profile.uge_map_address }}{% endcapture %}
+    {% capture upec_map_query %}{{ site.data.profile.upec_map_name }}, {{ site.data.profile.upec_map_address }}{% endcapture %}
+    <div class="home-office home-office-uge">
+      <details class="office-map">
+        <summary aria-label="Map of the UGE office. Open it in Google Maps or Apple Maps." data-i18n-aria-label="home.about.uge_map">
+          {% include office-map-uge.svg %}
+          <span class="office-map-cue"><i class="fa-solid fa-location-arrow" aria-hidden="true"></i><span data-i18n="home.about.view_map">View on map</span></span>
+        </summary>
+        <div class="office-map-menu">
+          <a href="https://www.google.com/maps/search/?api=1&amp;query={{ uge_map_query | url_encode | replace: '+', '%20' }}" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-google" aria-hidden="true"></i><span data-i18n="home.about.map_google">Google Maps</span></a>
+          <a href="https://maps.apple.com/place?address={{ site.data.profile.uge_map_address | url_encode | replace: '+', '%20' }}&amp;name={{ site.data.profile.uge_map_name | url_encode | replace: '+', '%20' }}" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-apple" aria-hidden="true"></i><span data-i18n="home.about.map_apple">Apple Maps</span></a>
+        </div>
+      </details>
+      <p class="home-office-text"><strong><span data-i18n="home.about.uge_office">UGE office:</span> {{ site.data.profile.uge_office }}</strong><br>
+        <span lang="fr">{{ site.data.profile.uge_address }}</span></p>
+    </div>
+    <div class="home-office home-office-upec">
+      <details class="office-map">
+        <summary aria-label="Map of the UPEC office. Open it in Google Maps or Apple Maps." data-i18n-aria-label="home.about.upec_map">
+          {% include office-map-upec.svg %}
+          <span class="office-map-cue"><i class="fa-solid fa-location-arrow" aria-hidden="true"></i><span data-i18n="home.about.view_map">View on map</span></span>
+        </summary>
+        <div class="office-map-menu">
+          <a href="https://www.google.com/maps/search/?api=1&amp;query={{ upec_map_query | url_encode | replace: '+', '%20' }}" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-google" aria-hidden="true"></i><span data-i18n="home.about.map_google">Google Maps</span></a>
+          <a href="https://maps.apple.com/place?address={{ site.data.profile.upec_map_address | url_encode | replace: '+', '%20' }}&amp;name={{ site.data.profile.upec_map_name | url_encode | replace: '+', '%20' }}" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-apple" aria-hidden="true"></i><span data-i18n="home.about.map_apple">Apple Maps</span></a>
+        </div>
+      </details>
+      <p class="home-office-text"><strong><span data-i18n="home.about.office">UPEC office:</span> {{ site.data.profile.office }}</strong><br>
+        <span lang="fr">{{ site.data.profile.upec_address }}</span></p>
+    </div>
   </div>
 </div>
 
@@ -219,3 +250,46 @@ description: Yuguang XIAO (肖煜光) — PhD student in mathematics at LAMA, Un
     </div>
   </div>
 </div>
+
+<script>
+  /* Office maps (About me): each map is a <details> that opens a short menu of
+     map apps. Only one menu is open at a time; a click elsewhere, Escape, or
+     choosing an app closes it. Without JavaScript the menus still open. */
+  (function () {
+    var maps = document.querySelectorAll('details.office-map');
+    if (!maps.length) return;
+
+    var closeAll = function (except) {
+      maps.forEach(function (item) {
+        if (item !== except) item.removeAttribute('open');
+      });
+    };
+
+    maps.forEach(function (item) {
+      item.addEventListener('toggle', function () {
+        if (item.open) closeAll(item);
+      });
+      item.querySelectorAll('.office-map-menu a').forEach(function (link) {
+        link.addEventListener('click', function () {
+          item.removeAttribute('open');
+        });
+      });
+    });
+
+    document.addEventListener('click', function (event) {
+      maps.forEach(function (item) {
+        if (!item.contains(event.target)) item.removeAttribute('open');
+      });
+    });
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key !== 'Escape') return;
+      maps.forEach(function (item) {
+        if (!item.open) return;
+        var hadFocus = item.contains(document.activeElement);
+        item.removeAttribute('open');
+        if (hadFocus) item.querySelector('summary').focus();
+      });
+    });
+  })();
+</script>
