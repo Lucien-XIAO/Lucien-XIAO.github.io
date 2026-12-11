@@ -62,10 +62,12 @@ description: Yuguang XIAO (肖煜光) — PhD student in mathematics at LAMA, Un
     </div>
     <div class="home-office home-office-upec">
       <div class="office-map-live">
-        <div class="office-map-canvas" role="group" aria-label="Map of the UPEC office and Créteil–Université station" data-i18n-aria-label="home.about.upec_map"
+        <div class="office-map-canvas" role="group" aria-label="Map of the UPEC office, between Créteil–Université (Métro 8) and Le Vert-de-Maisons (RER D)" data-i18n-aria-label="home.about.upec_map"
           data-office-lat="48.78822" data-office-lng="2.44392" data-office-label="Bâtiment P · 2P 244"
           data-stop-lat="48.78990" data-stop-lng="2.45057" data-stop-label="Créteil–Université · Métro 8 · Bus 181 · 281 · TVM"
-          data-stop-badge="8" data-stop-color="#C58FC9" data-stop-text="#4a2250" data-stop-shape="circle"></div>
+          data-stop-badge="8" data-stop-color="#C58FC9" data-stop-text="#4a2250" data-stop-shape="circle"
+          data-stop2-lat="48.78903" data-stop2-lng="2.43203" data-stop2-label="Le Vert-de-Maisons · RER D"
+          data-stop2-badge="D" data-stop2-color="#00A94F" data-stop2-text="#ffffff" data-stop2-shape="square"></div>
         <div class="office-map-links">
           <a href="https://www.google.com/maps/search/?api=1&amp;query={{ upec_map_query | url_encode | replace: '+', '%20' }}" target="_blank" rel="noopener noreferrer" aria-label="Google Maps" data-i18n-aria-label="home.about.map_google"><i class="fa-brands fa-google" aria-hidden="true"></i></a>
           <a href="https://maps.apple.com/place?address={{ site.data.profile.upec_map_address | url_encode | replace: '+', '%20' }}&amp;name={{ site.data.profile.upec_map_name | url_encode | replace: '+', '%20' }}" target="_blank" rel="noopener noreferrer" aria-label="Apple Maps" data-i18n-aria-label="home.about.map_apple"><i class="fa-brands fa-apple" aria-hidden="true"></i></a>
@@ -272,7 +274,6 @@ description: Yuguang XIAO (肖煜光) — PhD student in mathematics at LAMA, Un
       el._built = true;
       var d = el.dataset;
       var office = [parseFloat(d.officeLat), parseFloat(d.officeLng)];
-      var stop = [parseFloat(d.stopLat), parseFloat(d.stopLng)];
       var map = L.map(el, { scrollWheelZoom: false, zoomControl: true, attributionControl: true });
       L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
         maxZoom: 19,
@@ -280,13 +281,21 @@ description: Yuguang XIAO (肖煜光) — PhD student in mathematics at LAMA, Un
       }).addTo(map);
       var pin = L.divIcon({ className: 'ol-pin-wrap', html: PIN, iconSize: [24, 32], iconAnchor: [12, 31], popupAnchor: [0, -30] });
       L.marker(office, { icon: pin, title: d.officeLabel }).addTo(map).bindPopup(d.officeLabel);
-      var roundel = L.divIcon({
-        className: 'ol-roundel-wrap',
-        html: '<span class="ol-roundel ol-' + d.stopShape + '" style="background:' + d.stopColor + ';color:' + d.stopText + '">' + d.stopBadge + '</span>',
-        iconSize: [22, 22], iconAnchor: [11, 11], popupAnchor: [0, -12]
+      // One or more nearby stations (data-stop-*, data-stop2-*), each a
+      // line-coloured roundel. Every point is kept so the view frames them all.
+      var points = [office];
+      ['stop', 'stop2'].forEach(function (p) {
+        if (!d[p + 'Lat'] || !d[p + 'Lng']) return;
+        var ll = [parseFloat(d[p + 'Lat']), parseFloat(d[p + 'Lng'])];
+        points.push(ll);
+        var roundel = L.divIcon({
+          className: 'ol-roundel-wrap',
+          html: '<span class="ol-roundel ol-' + d[p + 'Shape'] + '" style="background:' + d[p + 'Color'] + ';color:' + d[p + 'Text'] + '">' + d[p + 'Badge'] + '</span>',
+          iconSize: [22, 22], iconAnchor: [11, 11], popupAnchor: [0, -12]
+        });
+        L.marker(ll, { icon: roundel, title: d[p + 'Label'] }).addTo(map).bindPopup(d[p + 'Label']);
       });
-      L.marker(stop, { icon: roundel, title: d.stopLabel }).addTo(map).bindPopup(d.stopLabel);
-      map.fitBounds([office, stop], { padding: [40, 50], maxZoom: 16 });
+      map.fitBounds(points, { padding: [38, 48], maxZoom: 16 });
       if (L.Browser.mobile) { map.dragging.disable(); map.touchZoom.disable(); map.doubleClickZoom.disable(); }
       setTimeout(function () { map.invalidateSize(); }, 60);
     }
