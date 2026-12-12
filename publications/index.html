@@ -18,7 +18,20 @@ author_profile: true
     </figure>
   </section>
 
-  <div class="empty-state-card">
+  <div class="empty-state-card pub-empty">
+    <div class="empty-state-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/>
+        <path d="M14 3v5h5"/>
+        <path d="M9 13h4M9 17h6"/>
+      </svg>
+    </div>
+    <h2 class="empty-state-title" data-i18n="publications.empty_title">In preparation</h2>
     <p class="empty-state-desc" data-i18n="publications.status">No publications or preprints are listed at present.</p>
+    <p class="empty-state-desc empty-state-body" data-i18n="publications.empty_body">My doctoral research is under way — preprints will appear here as they are released. In the meantime, you are welcome to read my essays or look at my CV.</p>
+    <div class="empty-state-actions">
+      <a class="pub-empty-link" href="{{ site.baseurl }}/misc/essays/" data-i18n="publications.empty_essays">Read my essays</a>
+      <a class="pub-empty-link pub-empty-link-ghost" href="{{ site.baseurl }}/cv/" data-i18n="publications.empty_cv">View CV</a>
+    </div>
   </div>
 </div>

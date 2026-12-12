@@ -314,6 +314,7 @@ description: Yuguang XIAO (肖煜光) — PhD student in mathematics at LAMA, Un
     function build(el) {
       if (el._built || !window.L) return;
       el._built = true;
+      el.classList.add('office-map-fade');
       var d = el.dataset;
       var office = [parseFloat(d.officeLat), parseFloat(d.officeLng)];
       // A fixed, nicely-framed locator: zoom/drag are off so the office, its
@@ -370,7 +371,7 @@ description: Yuguang XIAO (肖煜光) — PhD student in mathematics at LAMA, Un
       });
       map.fitBounds(points, { padding: [38, 48], maxZoom: 16 });
       if (L.Browser.mobile) { map.dragging.disable(); map.touchZoom.disable(); map.doubleClickZoom.disable(); }
-      setTimeout(function () { map.invalidateSize(); }, 60);
+      setTimeout(function () { map.invalidateSize(); requestAnimationFrame(function () { el.classList.add('office-map-shown'); }); }, 60);
     }
 
     function start() {

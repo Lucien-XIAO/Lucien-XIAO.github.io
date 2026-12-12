@@ -349,6 +349,26 @@
       fr: "Aucune publication ni prépublication n’est répertoriée pour le moment.",
       zh: "目前暂无已列出的论文或预印本。",
     },
+    "publications.empty_title": {
+      en: "In preparation",
+      fr: "En préparation",
+      zh: "筹备中",
+    },
+    "publications.empty_body": {
+      en: "My doctoral research is under way — preprints will appear here as they are released. In the meantime, you are welcome to read my essays or look at my CV.",
+      fr: "Mes recherches doctorales sont en cours — les prépublications paraîtront ici au fur et à mesure. En attendant, vous pouvez lire mes essais ou consulter mon CV.",
+      zh: "我的博士研究正在进行中——预印本发布后将陆续在此列出。在此期间，欢迎阅读我的数学随笔或查看我的简历。",
+    },
+    "publications.empty_essays": {
+      en: "Read my essays",
+      fr: "Lire mes essais",
+      zh: "阅读我的随笔",
+    },
+    "publications.empty_cv": {
+      en: "View CV",
+      fr: "Voir mon CV",
+      zh: "查看简历",
+    },
     "teaching.student": {
       en: "Individual tutoring for an École Polytechnique Bachelor of Science student",
       fr: "Tutorat individuel d’un étudiant du Bachelor of Science de l’École polytechnique",

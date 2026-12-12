@@ -21,11 +21,14 @@
 <meta property="og:title" content="{{ page.title | escape }}">
 <meta property="og:description" content="{{ page.description | default: site.description | escape }}">
 <meta property="og:url" content="{{ site.url }}{{ site.baseurl }}{{ page.url | replace:'index.html','' }}">
-<meta property="og:image" content="{{ site.url }}/assets/img/yuguang-xiao-snow-portrait.jpg">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="{{ site.url }}/assets/img/share-card.png?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Yuguang XIAO — PhD in Mathematics, Mathematical Statistical Mechanics">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{{ page.title | escape }}">
 <meta name="twitter:description" content="{{ page.description | default: site.description | escape }}">
-<meta name="twitter:image" content="{{ site.url }}/assets/img/yuguang-xiao-snow-portrait.jpg">
+<meta name="twitter:image" content="{{ site.url }}/assets/img/share-card.png?v=1">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#111618" media="(prefers-color-scheme: dark)">
 <script type="application/ld+json">
@@ -61,7 +64,12 @@
   ]
 }
 </script>
-<link rel="icon" href="/assets/img/yuguang-xiao-snow-portrait.jpg" type="image/jpeg" />
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg" />
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png" />
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/img/favicon-16.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png" />
+<link rel="manifest" href="/assets/img/site.webmanifest" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
@@ -75,8 +83,8 @@
 <link rel="stylesheet" href="/assets/css/theme-claude.css?v=39">
 <link rel="stylesheet" href="/assets/css/design-polish.css?v=2">
 {% unless page.layout == 'pma' %}<link rel="stylesheet" href="/assets/css/editorial.css?v=20">
-<link rel="stylesheet" href="/assets/css/refine.css?v=6">{% endunless %}
-<script src="/assets/js/site-i18n.js?v=98" defer></script>
+<link rel="stylesheet" href="/assets/css/refine.css?v=7">{% endunless %}
+<script src="/assets/js/site-i18n.js?v=99" defer></script>
 {% if page.mathjax %}
 <script>
   window.MathJax = {

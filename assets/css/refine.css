@@ -1637,16 +1637,76 @@
     }
   }
 
-  /* The empty state is a sentence, not a ruled box under an already ruled header. */
-  body.theme-claude .publications-page .empty-state-card {
-    border: 0;
-    padding: 0;
+  /* No papers yet: a considered "in preparation" panel with links onward to
+     the essays and the CV, rather than a lone sentence in a wide empty page. */
+  body.theme-claude .publications-page .empty-state-card.pub-empty {
+    align-items: flex-start;
+    background: var(--site-accent-soft);
+    border: 1px solid var(--site-accent-line);
+    border-radius: var(--site-radius-lg);
+    padding: 32px 36px;
+    max-width: 640px;
+    margin: 6px 0 0;
   }
-
-  body.theme-claude .empty-state-desc {
+  body.theme-claude .pub-empty .empty-state-icon {
+    color: var(--site-accent);
+    margin-bottom: 14px;
+  }
+  body.theme-claude .pub-empty .empty-state-icon svg {
+    width: 30px;
+    height: 30px;
+    display: block;
+  }
+  body.theme-claude .pub-empty .empty-state-title {
+    font-family: var(--site-font-display);
+    font-size: 23px;
+    font-weight: 600;
+    color: var(--site-text);
+    margin: 0 0 8px;
+  }
+  body.theme-claude .pub-empty .empty-state-desc {
     color: var(--site-ink-soft);
-    font-size: 16.5px;
+    font-size: 16px;
+    line-height: 1.7;
     margin: 0;
+    max-width: 560px;
+  }
+  body.theme-claude .pub-empty .empty-state-body {
+    color: var(--site-muted);
+    font-size: 15px;
+    margin-top: 10px;
+  }
+  body.theme-claude .pub-empty .empty-state-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 22px;
+  }
+  body.theme-claude .pub-empty-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 18px;
+    border-radius: 999px;
+    font-size: 14.5px;
+    font-weight: 600;
+    text-decoration: none;
+    background: var(--site-accent);
+    color: var(--site-on-accent);
+    border: 1px solid var(--site-accent);
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+  }
+  body.theme-claude .pub-empty-link:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--site-shadow-pop);
+  }
+  body.theme-claude .pub-empty-link-ghost {
+    background: transparent;
+    color: var(--site-accent-strong);
+    border-color: var(--site-accent-line);
+  }
+  body.theme-claude .pub-empty-link-ghost:hover {
+    background: var(--site-accent-soft);
   }
 
   body.theme-claude .exp-card {
@@ -3555,6 +3615,30 @@
     body.theme-claude .reading-list a:hover > i {
       transform: none;
     }
+  }
+}
+
+/* Scroll-reveal entrance. The hidden state is scoped to html.reveal-ready and a
+   data-reveal attribute, both added by reveal.js only when motion is welcome, so
+   with JS off or reduced motion the content is never hidden. */
+@media (prefers-reduced-motion: no-preference) {
+  html.reveal-ready [data-reveal] {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 0.61, 0.25, 1);
+    will-change: opacity, transform;
+  }
+  html.reveal-ready [data-reveal].is-revealed {
+    opacity: 1;
+    transform: none;
+  }
+  /* The office maps fade in once Leaflet has drawn them. */
+  .office-map-canvas.office-map-fade {
+    opacity: 0;
+  }
+  .office-map-canvas.office-map-fade.office-map-shown {
+    opacity: 1;
+    transition: opacity 0.8s ease;
   }
 }
 
