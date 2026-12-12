@@ -1682,7 +1682,7 @@
     gap: 12px;
     margin-top: 22px;
   }
-  body.theme-claude .pub-empty-link {
+  body.theme-claude .publications-page .pub-empty .empty-state-actions .pub-empty-link {
     display: inline-flex;
     align-items: center;
     gap: 7px;
@@ -1696,16 +1696,16 @@
     border: 1px solid var(--site-accent);
     transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
   }
-  body.theme-claude .pub-empty-link:hover {
+  body.theme-claude .publications-page .pub-empty .empty-state-actions .pub-empty-link:hover {
     transform: translateY(-1px);
     box-shadow: var(--site-shadow-pop);
   }
-  body.theme-claude .pub-empty-link-ghost {
+  body.theme-claude .publications-page .pub-empty .empty-state-actions .pub-empty-link-ghost {
     background: transparent;
     color: var(--site-accent-strong);
     border-color: var(--site-accent-line);
   }
-  body.theme-claude .pub-empty-link-ghost:hover {
+  body.theme-claude .publications-page .pub-empty .empty-state-actions .pub-empty-link-ghost:hover {
     background: var(--site-accent-soft);
   }
 
