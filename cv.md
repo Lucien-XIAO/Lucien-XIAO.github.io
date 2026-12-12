@@ -16,6 +16,9 @@ title: Curriculum Vitae
       <span>LAMA · CNRS · Université Gustave Eiffel · Université Paris-Est Créteil</span>
       <span>Probability & Mathematical Statistical Mechanics</span>
     </div>
+    <div class="cv-profile-line">
+      <span data-i18n="cv.born">Born 15 February 2001, Wuhan, China</span>
+    </div>
   </header>
 
   <section class="cv-document-section">

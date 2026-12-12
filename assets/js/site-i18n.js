@@ -719,6 +719,11 @@
       fr: "Profil académique",
       zh: "学术概况",
     },
+    "cv.born": {
+      en: "Born 15 February 2001, Wuhan, China",
+      fr: "Naissance : 15 février 2001, Wuhan (Chine)",
+      zh: "2001 年 2 月 15 日生于中国武汉",
+    },
     "cv.doctoral.project": {
       en: "Doctoral project: <strong><em>Modèles d’Interfaces en Mécanique Statistique Mathématique</em></strong>.",
       fr: "Sujet de thèse : <strong><em>Modèles d’Interfaces en Mécanique Statistique Mathématique</em></strong>.",
