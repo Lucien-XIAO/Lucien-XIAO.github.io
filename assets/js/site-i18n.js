@@ -19,6 +19,31 @@
       fr: "À propos",
       zh: "关于我",
     },
+    "home.hero.eyebrow": {
+      en: "PhD student in mathematics · LAMA, Université Gustave Eiffel",
+      fr: "Doctorant en mathématiques · LAMA, Université Gustave Eiffel",
+      zh: "数学博士生 · LAMA，Université Gustave Eiffel",
+    },
+    "home.hero.badge.role": {
+      en: "Doctoral researcher",
+      fr: "Doctorant contractuel",
+      zh: "博士研究人员",
+    },
+    "home.hero.badge.since": {
+      en: "Since October 2026",
+      fr: "Depuis octobre 2026",
+      zh: "自 2026 年 10 月起",
+    },
+    "home.offices.title": {
+      en: "Where to find me",
+      fr: "Où me trouver",
+      zh: "办公地点",
+    },
+    "home.offices.intro": {
+      en: "You can find me in either of my two offices.",
+      fr: "Vous pouvez me retrouver dans l’un de mes deux bureaux.",
+      zh: "您可以在以下两间办公室找到我。",
+    },
     "home.about.offices_intro": {
       en: "You can find me in either of my two offices:",
       fr: "Vous pouvez me retrouver dans l’un de mes deux bureaux :",
@@ -1542,6 +1567,16 @@
       fr: "Notes personnelles en cours de rédaction.",
       zh: "个人整理的笔记，目前仍在完善中。",
     },
+    "Apr 2026": {
+      en: "Apr 2026",
+      fr: "avr. 2026",
+      zh: "2026 年 4 月",
+    },
+    "Oct 2026": {
+      en: "Oct 2026",
+      fr: "oct. 2026",
+      zh: "2026 年 10 月",
+    },
     "[Apr 2026]": {
       en: "[Apr 2026]",
       fr: "[avr. 2026]",
@@ -2944,8 +2979,9 @@
 
     document.querySelectorAll("[data-lang-option]").forEach((button) => {
       const targetLanguage = normalizeLanguage(button.dataset.langOption);
-      button.hidden = targetLanguage === language;
-      button.setAttribute("aria-hidden", targetLanguage === language ? "true" : "false");
+      button.hidden = false;
+      button.removeAttribute("aria-hidden");
+      button.setAttribute("aria-pressed", targetLanguage === language ? "true" : "false");
       button.setAttribute("aria-label", translateKey(`language.switch.${targetLanguage}`, language, ""));
       button.setAttribute("title", translateKey(`language.switch.${targetLanguage}`, language, ""));
     });

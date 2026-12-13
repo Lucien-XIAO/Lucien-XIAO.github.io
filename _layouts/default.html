@@ -3,22 +3,17 @@
 <head>
   {% include head.html %}
 </head>
-<body class="theme-claude{% if page.url == '/' %} home-page{% endif %}">
+<body id="site" class="theme-claude{% if page.url == '/' %} home-page{% endif %}">
   <a class="skip-link" href="#main-content" data-i18n="accessibility.skip">Skip to main content</a>
   {% include nav.html %}
-  <div class="wrapper">
-    {% unless page.url == "/" %}
-      {% include sidebar.html %}
-    {% endunless %}
-    <main class="content" id="main-content">
-      {{ content }}
-    </main>
-    {% include footer.html %}
-  </div>
+  <main id="main-content">
+    {{ content }}
+  </main>
+  {% include footer.html %}
   <script src="/assets/js/site.js?v=5" defer></script>
-  <script src="/assets/js/reveal.js?v=1" defer></script>
+  <script src="/assets/js/reveal.js?v=3" defer></script>
   {% if page.url == "/" %}
-  <script src="/assets/js/home-research-animation.js?v=3" defer></script>
+  <script src="/assets/js/home-research-animation.js?v=4" defer></script>
   {% endif %}
 </body>
 </html>

@@ -1639,9 +1639,9 @@
 
     document.querySelectorAll("[data-lang-option]").forEach((button) => {
       const target = button.dataset.langOption;
-      const hidden = target === language;
-      button.hidden = hidden;
-      button.setAttribute("aria-hidden", hidden ? "true" : "false");
+      button.hidden = false;
+      button.removeAttribute("aria-hidden");
+      button.setAttribute("aria-pressed", target === language ? "true" : "false");
       const label = labels[target] && labels[target][language];
       if (label) {
         button.title = label;

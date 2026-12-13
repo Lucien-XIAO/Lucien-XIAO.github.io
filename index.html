@@ -4,50 +4,102 @@ title: Yuguang XIAO - Homepage
 description: Yuguang XIAO (肖煜光) — PhD student in mathematics at LAMA, Université Gustave Eiffel. Research in probability and mathematical statistical mechanics, including Ising models, height models, and random interfaces.
 ---
 
-<section class="home-hero" aria-labelledby="home-name">
-  <canvas class="home-research-canvas" id="homeResearchCanvas" aria-hidden="true"></canvas>
-  <div class="home-hero-inner">
-    <img class="home-portrait" src="/assets/img/yuguang-xiao-snow-portrait.jpg"
-      alt="Portrait of Yuguang XIAO" decoding="async" fetchpriority="high" />
-    <div class="home-hero-copy">
+{% comment %}
+  Homepage. Styled by assets/css/soft.css (.ui-…).
+  The hero canvas is drawn by assets/js/home-research-animation.js, which looks
+  for [data-hero], [data-hero-copy], [data-hero-portrait] and #about-me.
+  Section ids (about-me, news, interests, education, experience, materials)
+  are link targets and are kept as they were.
+{% endcomment %}
+<section class="ui-hero" data-hero aria-labelledby="home-name">
+  <canvas class="ui-hero-canvas" id="homeResearchCanvas" aria-hidden="true"></canvas>
+  <div class="ui-hero-inner">
+    <div class="ui-hero-copy" data-hero-copy>
+      <p class="ui-eyebrow" data-i18n="home.hero.eyebrow">PhD student in mathematics · LAMA, Université Gustave Eiffel</p>
       <h1 id="home-name">Yuguang XIAO <span lang="zh-CN">肖煜光</span></h1>
-      <p data-i18n="home.hero.intro">My research focuses on models of statistical mechanics, particularly long-range models.</p>
-      <button type="button" class="home-email js-email-link" id="home-email"
+      <p class="ui-lede" data-i18n="home.hero.intro">My research focuses on models of statistical mechanics, particularly long-range models.</p>
+      <div class="ui-actions">
+        <a class="ui-btn ui-btn-primary" href="/cv/" data-i18n="home.hero.cv">View CV</a>
+        <a class="ui-btn" href="/pub/" data-i18n="home.hero.publications">Publications</a>
+        <button type="button" class="ui-email js-email-link" id="home-email"
         data-contact-code="128-124-110-124-104-117-110-53-127-112-104-118-57-71-124-117-112-125-52-108-112-109-109-108-115-53-109-121"
         data-email-target="#home-email" data-i18n-title="contact.reveal" data-i18n-aria-label="contact.reveal"
         title="Copy email address" aria-label="Copy email address">yuguang.xiao2 [at] univ-eiffel.fr</button>
-      <div class="home-hero-actions" aria-label="Profile shortcuts">
-        <a class="home-action home-action-primary" href="/cv/" data-i18n="home.hero.cv">View CV</a>
-        <a class="home-action" href="/pub/" data-i18n="home.hero.publications">Publications</a>
+      </div>
+    </div>
+    <div class="ui-hero-photo">
+      <img data-hero-portrait src="/assets/img/yuguang-xiao-snow-portrait.jpg" width="960" height="1178"
+        alt="Portrait of Yuguang XIAO" decoding="async" fetchpriority="high" />
+      <div class="ui-hero-badge">
+        <img class="ui-logo" src="/assets/img/uge-mark.svg" width="40" height="40" alt="" />
+        <div>
+          <strong data-i18n="home.hero.badge.role">Doctoral researcher</strong>
+          <span data-i18n="home.hero.badge.since">Since October 2026</span>
+        </div>
       </div>
     </div>
   </div>
-  <a class="home-scroll-cue" href="#about-me" data-home-scroll-next
-    data-i18n-aria-label="home.hero.scroll_label" aria-label="Continue to About Me">
-    <span data-i18n="home.hero.scroll">Scroll down</span>
-    <i aria-hidden="true"></i>
-  </a>
 </section>
 
-<div class="section" id="about-me">
-  <h3 class="section-title">About Me</h3>
-  <div class="section-body intro-copy">
-    <p data-i18n-html="home.about.p1">Since 1 October 2026, I have been a PhD student in mathematics at <a href="https://www.univ-gustave-eiffel.fr/">Université Gustave Eiffel</a>, based at <a href="https://lama-umr8050.fr/">LAMA</a>. My thesis, entitled <em>Interface Models in Mathematical Statistical Mechanics</em>, is supervised by <a href="https://perso.math.u-pem.fr/leny.arnaud/" target="_blank" rel="noopener noreferrer">Arnaud Le Ny</a> (LAMA, <a href="https://www.u-pec.fr/">UPEC</a>) and <a href="https://perso.math.u-pem.fr/pmonmarc/" target="_blank" rel="noopener noreferrer">Pierre Monmarché</a> (LAMA, <a href="https://www.univ-gustave-eiffel.fr/">UGE</a>). This work lies at the intersection of probability theory, statistical mechanics, and ergodic theory. Previously, I studied in the <a href="https://www.lpsm.paris/masters/modale/index">M2 Probabilités et Modèles Aléatoires</a> program at <a href="https://www.sorbonne-universite.fr/">Sorbonne Université</a>.</p>
-    <p data-i18n-html="home.about.p2">I have also worked with <a href="https://perso.math.u-pem.fr/leny.arnaud/" target="_blank" rel="noopener noreferrer">Arnaud Le Ny</a> on the long-range Ising model, with <a href="https://www.alexandroseskenazis.com/" target="_blank" rel="noopener noreferrer">Alexandros Eskenazis</a> on the bi-Lipschitz equivalence of separated nets in Banach spaces, and with <a href="https://sites.google.com/site/dianepeurichard/home" target="_blank" rel="noopener noreferrer">Diane Peurichard</a> on collective motion modeling.</p>
-    <p data-i18n="home.about.offices_intro">You can find me in either of my two offices:</p>
-    {% comment %}
-      Each office is a card: a real OpenStreetMap map (Leaflet), then the office
-      number and address. The map shows a pin on the building and a line-coloured
-      roundel on the nearest station; the Google / Apple buttons (top-right) open
-      the place in those apps. Coordinates and the labels are inline below; the
-      map-app links are built from the map name/address in _data/profile.yml.
-      The Leaflet script and the init live at the foot of this page.
-    {% endcomment %}
-    {% capture uge_map_query %}{{ site.data.profile.uge_map_name }}, {{ site.data.profile.uge_map_address }}{% endcapture %}
+{% capture uge_map_query %}{{ site.data.profile.uge_map_name }}, {{ site.data.profile.uge_map_address }}{% endcapture %}
     {% capture upec_map_query %}{{ site.data.profile.upec_map_name }}, {{ site.data.profile.upec_map_address }}{% endcapture %}
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
     <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" integrity="sha256-V2sIX92Uh6ZaGSFTKMHghsB85b9toJtmazgG09AI2uk=" crossorigin="">
-    <div class="home-office home-office-uge">
+
+<div class="ui-main">
+  <div class="ui-grid">
+
+    <section class="ui-card ui-span-8" id="about-me" aria-labelledby="about-title">
+      <h2 class="ui-card-title" id="about-title">About Me</h2>
+      <div class="ui-prose">
+        <p data-i18n-html="home.about.p1">Since 1 October 2026, I have been a PhD student in mathematics at <a href="https://www.univ-gustave-eiffel.fr/">Université Gustave Eiffel</a>, based at <a href="https://lama-umr8050.fr/">LAMA</a>. My thesis, entitled <em>Interface Models in Mathematical Statistical Mechanics</em>, is supervised by <a href="https://perso.math.u-pem.fr/leny.arnaud/" target="_blank" rel="noopener noreferrer">Arnaud Le Ny</a> (LAMA, <a href="https://www.u-pec.fr/">UPEC</a>) and <a href="https://perso.math.u-pem.fr/pmonmarc/" target="_blank" rel="noopener noreferrer">Pierre Monmarché</a> (LAMA, <a href="https://www.univ-gustave-eiffel.fr/">UGE</a>). This work lies at the intersection of probability theory, statistical mechanics, and ergodic theory. Previously, I studied in the <a href="https://www.lpsm.paris/masters/modale/index">M2 Probabilités et Modèles Aléatoires</a> program at <a href="https://www.sorbonne-universite.fr/">Sorbonne Université</a>.</p>
+        <p data-i18n-html="home.about.p2">I have also worked with <a href="https://perso.math.u-pem.fr/leny.arnaud/" target="_blank" rel="noopener noreferrer">Arnaud Le Ny</a> on the long-range Ising model, with <a href="https://www.alexandroseskenazis.com/" target="_blank" rel="noopener noreferrer">Alexandros Eskenazis</a> on the bi-Lipschitz equivalence of separated nets in Banach spaces, and with <a href="https://sites.google.com/site/dianepeurichard/home" target="_blank" rel="noopener noreferrer">Diane Peurichard</a> on collective motion modeling.</p>
+      </div>
+    </section>
+
+    <section class="ui-card ui-span-4" id="news" aria-labelledby="news-title">
+      <h2 class="ui-card-title" id="news-title">News</h2>
+      <ul class="ui-news">
+        <li>
+          <time class="ui-date" datetime="2026-10">Oct 2026</time>
+          <span data-i18n-html="home.news.stat_mech_creteil">I attended <a href="https://statmechcreteil.sciencesconf.org/?lang=en" target="_blank" rel="noopener noreferrer">Stat-Mech in Créteil 2026</a> on 8–9 October 2026 as an audience member.</span>
+        </li>
+        <li>
+          <time class="ui-date" datetime="2026-04">Apr 2026</time>
+          <span data-i18n-html="home.news.long_range">I worked on the long-range Ising model with <a href="https://perso.math.u-pem.fr/leny.arnaud/" target="_blank" rel="noopener noreferrer">Arnaud LE NY</a> during my M2 internship at Université Paris-Est Créteil (UPEC), from April 20 to July 20, 2026.</span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="ui-card ui-span-12" id="interests" aria-labelledby="research-title">
+      <h2 class="ui-card-title" id="research-title">Research</h2>
+      <div class="ui-tiles">
+        <article class="ui-tile">
+          <span class="ui-tile-icon" aria-hidden="true"><i class="fa-solid fa-table-cells"></i></span>
+          <h3>Statistical Mechanics</h3>
+          <p>Ising and Potts models, percolation, height models, and random interfaces.</p>
+        </article>
+        <article class="ui-tile">
+          <span class="ui-tile-icon" aria-hidden="true"><i class="fa-solid fa-compass"></i></span>
+          <h3>Research Perspectives</h3>
+          <p>Glauber dynamics for the Ising model and Schramm–Loewner evolution (SLE).</p>
+        </article>
+      </div>
+    </section>
+
+    {% comment %}
+      Offices. Each card is a real map (Leaflet + MapLibre, built by the script
+      at the foot of this page) with a pin on the building, line-coloured
+      roundels on the nearby stations and the metro / RER lines drawn in. The
+      Google / Apple buttons open the place in those apps; their links are
+      built from the map name and address in _data/profile.yml.
+    {% endcomment %}
+    <header class="ui-section-head" id="offices">
+      <h2 data-i18n="home.offices.title">Where to find me</h2>
+      <p data-i18n="home.offices.intro">You can find me in either of my two offices.</p>
+    </header>
+
+    <article class="ui-card ui-office ui-span-6">
       <div class="office-map-live">
         <div class="office-map-canvas" role="group" aria-label="Map of the UGE office and Noisy–Champs station" data-i18n-aria-label="home.about.uge_map"
           data-map-id="uge"
@@ -59,10 +111,16 @@ description: Yuguang XIAO (肖煜光) — PhD student in mathematics at LAMA, Un
           <a href="https://maps.apple.com/place?address={{ site.data.profile.uge_map_address | url_encode | replace: '+', '%20' }}&amp;name={{ site.data.profile.uge_map_name | url_encode | replace: '+', '%20' }}" target="_blank" rel="noopener noreferrer" aria-label="Apple Maps" data-i18n-aria-label="home.about.map_apple"><i class="fa-brands fa-apple" aria-hidden="true"></i></a>
         </div>
       </div>
-      <p class="home-office-text"><strong><span data-i18n="home.about.uge_office">UGE office:</span> {{ site.data.profile.uge_office }}</strong><br>
-        <span lang="fr">{{ site.data.profile.uge_address }}</span></p>
-    </div>
-    <div class="home-office home-office-upec">
+      <div class="ui-office-body">
+        <img class="ui-logo" loading="lazy" decoding="async" src="/assets/img/uge-mark.svg" alt="Université Gustave Eiffel logo" />
+        <div>
+          <h3><span data-i18n="home.about.uge_office">UGE office:</span> {{ site.data.profile.uge_office }}</h3>
+          <p lang="fr">{{ site.data.profile.uge_address }}</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="ui-card ui-office ui-span-6">
       <div class="office-map-live">
         <div class="office-map-canvas" role="group" aria-label="Map of the UPEC office, between Créteil–Université (Métro 8) and Le Vert-de-Maisons (RER D)" data-i18n-aria-label="home.about.upec_map"
           data-map-id="upec"
@@ -76,187 +134,137 @@ description: Yuguang XIAO (肖煜光) — PhD student in mathematics at LAMA, Un
           <a href="https://maps.apple.com/place?address={{ site.data.profile.upec_map_address | url_encode | replace: '+', '%20' }}&amp;name={{ site.data.profile.upec_map_name | url_encode | replace: '+', '%20' }}" target="_blank" rel="noopener noreferrer" aria-label="Apple Maps" data-i18n-aria-label="home.about.map_apple"><i class="fa-brands fa-apple" aria-hidden="true"></i></a>
         </div>
       </div>
-      <p class="home-office-text"><strong><span data-i18n="home.about.office">UPEC office:</span> {{ site.data.profile.office }}</strong><br>
-        <span lang="fr">{{ site.data.profile.upec_address }}</span></p>
-    </div>
-  </div>
-</div>
+      <div class="ui-office-body">
+        <img class="ui-logo" loading="lazy" decoding="async" src="/assets/img/lama-upec-logo.png" alt="UPEC logo" />
+        <div>
+          <h3><span data-i18n="home.about.office">UPEC office:</span> {{ site.data.profile.office }}</h3>
+          <p lang="fr">{{ site.data.profile.upec_address }}</p>
+        </div>
+      </div>
+    </article>
 
-<div class="section" id="news">
-  <h3 class="section-title">News</h3>
-  <div class="section-body">
-    <div class="news-list">
-      <article class="card news-card">
-        <p><strong>[Oct 2026]</strong> <span data-i18n-html="home.news.stat_mech_creteil">I attended <a href="https://statmechcreteil.sciencesconf.org/?lang=en" target="_blank" rel="noopener noreferrer">Stat-Mech in Créteil 2026</a> on 8–9 October 2026 as an audience member.</span></p>
-      </article>
-      <article class="card news-card">
-        <p><strong>[Apr 2026]</strong> <span data-i18n-html="home.news.long_range">I worked on the long-range Ising model with <a
-              href="https://perso.math.u-pem.fr/leny.arnaud/" target="_blank" rel="noopener noreferrer">Arnaud LE NY</a> during my M2 internship at Université Paris-Est
-            Créteil (UPEC), from April 20 to July 20, 2026.</span></p>
-      </article>
-    </div>
-  </div>
-</div>
+    <section class="ui-card ui-span-12 ui-education" id="education" aria-labelledby="education-title">
+      <h2 class="ui-card-title" id="education-title">Education</h2>
+      <ol class="ui-timeline">
+        <li class="ui-step">
+          <img class="ui-logo" loading="lazy" decoding="async" src="/assets/img/sorbonne-universite-logo.jpg" alt="Sorbonne Université logo" />
+          <p class="ui-step-period">2020–2024</p>
+          <p class="ui-step-title">Bachelor’s degrees in Mathematics and Physics</p>
+          <p class="ui-step-place">Sorbonne Université, Paris</p>
+        </li>
+        <li class="ui-step">
+          <img class="ui-logo" loading="lazy" decoding="async" src="/assets/img/sorbonne-universite-logo.jpg" alt="Sorbonne Université logo" />
+          <p class="ui-step-period">2024–2025</p>
+          <p class="ui-step-title">Master 1 in Mathematics and Applications</p>
+          <p class="ui-step-place">Sorbonne Université, Paris</p>
+        </li>
+        <li class="ui-step">
+          <img class="ui-logo" loading="lazy" decoding="async" src="/assets/img/sorbonne-universite-logo.jpg" alt="Sorbonne Université logo" />
+          <p class="ui-step-period">2025–2026</p>
+          <p class="ui-step-title">Master 2 in Probability and Random Models (PMA)</p>
+          <p class="ui-step-place">Sorbonne Université, Paris</p>
+        </li>
+        <li class="ui-step is-current">
+          <img class="ui-logo" loading="lazy" decoding="async" src="/assets/img/uge-mark.svg" alt="Université Gustave Eiffel logo" />
+          <p class="ui-step-period" data-i18n="cv.doctoral.period">2026 – Present</p>
+          <p class="ui-step-title" data-i18n="home.education.phd">PhD in Mathematics · LAMA</p>
+          <p class="ui-step-place" data-i18n="cv.doctoral.institution">Université Gustave Eiffel, Champs-sur-Marne</p>
+        </li>
+      </ol>
+    </section>
 
-<div class="section" id="interests">
-  <h3 class="section-title">Research</h3>
-  <div class="section-body">
-    <div class="research-list">
-      <article class="research-item">
-        <h4>Statistical Mechanics</h4>
-        <p>Ising and Potts models, percolation, height models, and random interfaces.</p>
-      </article>
-      <article class="research-item">
-        <h4>Research Perspectives</h4>
-        <p>Glauber dynamics for the Ising model and Schramm–Loewner evolution (SLE).</p>
-      </article>
-    </div>
-  </div>
-</div>
+    <header class="ui-section-head" id="experience">
+      <h2>Research Experience</h2>
+    </header>
 
-<div class="section" id="education">
-  <h3 class="section-title">Education</h3>
-  <div class="section-body">
-    <div class="card timeline-item">
-      <div class="experience-item">
-        <img class="institution-logo institution-logo-uge" loading="lazy" decoding="async" src="/assets/img/uge-mark.svg" alt="Université Gustave Eiffel logo" />
-        <div class="experience-content">
-          <p class="exp-title"><strong data-i18n="cv.doctoral.institution">Université Gustave Eiffel, Champs-sur-Marne</strong></p>
-          <p class="exp-detail" data-i18n="home.education.phd">PhD in Mathematics · LAMA</p>
-          <p class="exp-period" data-i18n="cv.doctoral.period">2026 – Present</p>
+    <article class="ui-card ui-exp ui-span-4">
+      <div class="ui-exp-head">
+        <img class="ui-logo" loading="lazy" decoding="async" src="/assets/img/lama-upec-logo.png" alt="UPEC logo" />
+        <div>
+          <p class="ui-exp-kind">M2 Research Internship</p>
+          <p class="ui-exp-period" data-i18n="home.research.m2.period">April–July 2026</p>
         </div>
       </div>
-    </div>
-    <div class="card timeline-item">
-      <div class="experience-item">
-        <img class="institution-logo" loading="lazy" decoding="async" src="assets/img/sorbonne-universite-logo.jpg" alt="Sorbonne Université logo" />
-        <div class="experience-content">
-          <p class="exp-title"><strong>Sorbonne Université, Paris</strong></p>
-          <p class="exp-detail">Master 2 in Probability and Random Models (PMA)</p>
-          <p class="exp-period">2025–2026</p>
-        </div>
+      <h3 class="ui-exp-topic" data-i18n="home.research.m2.topic">The Long-Range Ising Model in 1D at Inverse-Square Decay</h3>
+      <p class="ui-exp-meta">LAMA – Université Paris-Est Créteil, Créteil</p>
+      <p class="ui-exp-meta"><em data-i18n="home.research.supervision">Supervisor:</em> <a href="https://perso.math.u-pem.fr/leny.arnaud/" target="_blank" rel="noopener noreferrer">Arnaud LE NY</a></p>
+      <div class="ui-exp-actions">
+        <a class="ui-pill-link" href="/interships/StageM2/long-range-ising-model-m2-report.pdf" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-file-pdf"></i> Report</a>
+        <a class="ui-pill-link" href="/interships/StageM2/long-range-ising-model-m2-slides.pdf" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-file-powerpoint"></i> Slides</a>
       </div>
-    </div>
-    <div class="card timeline-item">
-      <div class="experience-item">
-        <img class="institution-logo" loading="lazy" decoding="async" src="assets/img/sorbonne-universite-logo.jpg" alt="Sorbonne Université logo" />
-        <div class="experience-content">
-          <p class="exp-title"><strong>Sorbonne Université, Paris</strong></p>
-          <p class="exp-detail">Master 1 in Mathematics and Applications</p>
-          <p class="exp-period">2024–2025</p>
-        </div>
-      </div>
-    </div>
-    <div class="card timeline-item">
-      <div class="experience-item">
-        <img class="institution-logo" loading="lazy" decoding="async" src="assets/img/sorbonne-universite-logo.jpg" alt="Sorbonne Université logo" />
-        <div class="experience-content">
-          <p class="exp-title"><strong>Sorbonne Université, Paris</strong></p>
-          <p class="exp-detail">Bachelor’s degrees in Mathematics and Physics</p>
-          <p class="exp-period">2020–2024</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
+    </article>
 
-<div class="section" id="experience">
-  <h3 class="section-title">Research Experience</h3>
-  <div class="section-body">
-    <div class="card timeline-item">
-      <div class="experience-item">
-        <img class="institution-logo" loading="lazy" decoding="async" src="assets/img/lama-upec-logo.png" alt="UPEC logo" />
-        <div class="experience-content">
-          <p class="exp-title"><strong>LAMA – Université Paris-Est Créteil, Créteil</strong></p>
-          <p class="exp-detail">M2 Research Internship</p>
-          <p class="exp-detail"><em>Topic:</em> <span class="exp-subject" data-i18n="home.research.m2.topic">The Long-Range Ising Model in 1D at Inverse-Square Decay</span></p>
-          <p class="exp-detail"><em data-i18n="home.research.supervision">Supervisor:</em> <a href="https://perso.math.u-pem.fr/leny.arnaud/" target="_blank" rel="noopener noreferrer">Arnaud LE NY</a>
-          </p>
-          <p class="exp-period" data-i18n="home.research.m2.period">April–July 2026</p>
-          <div class="action-links">
-            <a href="/interships/StageM2/long-range-ising-model-m2-report.pdf" target="_blank" rel="noopener noreferrer"><i
-                class="fa-solid fa-file-pdf"></i> Report</a>
-            <a href="/interships/StageM2/long-range-ising-model-m2-slides.pdf" target="_blank" rel="noopener noreferrer"><i
-                class="fa-solid fa-file-powerpoint"></i> Slides</a>
-          </div>
+    <article class="ui-card ui-exp ui-span-4">
+      <div class="ui-exp-head">
+        <img class="ui-logo" loading="lazy" decoding="async" src="/assets/img/imj-prg-logo.png" alt="IMJ-PRG logo" />
+        <div>
+          <p class="ui-exp-kind">M1 Research Internship</p>
+          <p class="ui-exp-period" data-i18n="home.research.m1.period">February–May 2025</p>
         </div>
       </div>
-    </div>
-    <div class="card timeline-item">
-      <div class="experience-item">
-        <img class="institution-logo" loading="lazy" decoding="async" src="assets/img/imj-prg-logo.png" alt="IMJ-PRG logo" />
-        <div class="experience-content">
-          <p class="exp-title"><strong>Sorbonne Université, Paris</strong></p>
-          <p class="exp-detail">M1 Research Internship</p>
-          <p class="exp-detail"><em>Topic:</em> <span class="exp-subject">Bi-Lipschitz equivalence of separated nets in
-              Banach spaces</span></p>
-          <p class="exp-detail"><em data-i18n="home.research.supervision">Supervisor:</em> <a href="https://www.alexandroseskenazis.com/" target="_blank"
-              rel="noopener noreferrer">Alexandros ESKENAZIS</a></p>
-          <p class="exp-period" data-i18n="home.research.m1.period">February–May 2025</p>
-          <div class="action-links">
-            <a href="/interships/StageM1/rapport_M1.pdf" target="_blank" rel="noopener noreferrer"><i
-                class="fa-solid fa-file-pdf"></i> Report</a>
-            <a href="/interships/StageM1/diapo_M1.pdf" target="_blank" rel="noopener noreferrer"><i
-                class="fa-solid fa-file-powerpoint"></i> Slides</a>
-          </div>
-        </div>
+      <h3 class="ui-exp-topic">Bi-Lipschitz equivalence of separated nets in Banach spaces</h3>
+      <p class="ui-exp-meta">Sorbonne Université, Paris</p>
+      <p class="ui-exp-meta"><em data-i18n="home.research.supervision">Supervisor:</em> <a href="https://www.alexandroseskenazis.com/" target="_blank" rel="noopener noreferrer">Alexandros ESKENAZIS</a></p>
+      <div class="ui-exp-actions">
+        <a class="ui-pill-link" href="/interships/StageM1/rapport_M1.pdf" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-file-pdf"></i> Report</a>
+        <a class="ui-pill-link" href="/interships/StageM1/diapo_M1.pdf" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-file-powerpoint"></i> Slides</a>
       </div>
-    </div>
-    <div class="card timeline-item">
-      <div class="experience-item">
-        <img class="institution-logo" loading="lazy" decoding="async" src="assets/img/ljll-logo.jpg" alt="LJLL logo" />
-        <div class="experience-content">
-          <p class="exp-title"><strong>Sorbonne Université, Paris</strong></p>
-          <p class="exp-detail">L3 Research Internship</p>
-          <p class="exp-detail"><em>Topic:</em> <span class="exp-subject">Collective motion modeling</span></p>
-          <p class="exp-detail"><em data-i18n="home.research.supervision">Supervisor:</em> <a href="https://sites.google.com/site/dianepeurichard/home/"
-              target="_blank" rel="noopener noreferrer">Diane PEURICHARD</a></p>
-          <p class="exp-period" data-i18n="home.research.l3.period">February–May 2024</p>
-          <div class="action-links">
-            <a href="/interships/StageL3/rappot.pdf" target="_blank" rel="noopener noreferrer"><i
-                class="fa-solid fa-file-pdf"></i> Report</a>
-            <a href="/interships/StageL3/diapo.pdf" target="_blank" rel="noopener noreferrer"><i
-                class="fa-solid fa-file-powerpoint"></i> Slides</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
+    </article>
 
-<div class="section" id="materials">
-  <h3 class="section-title">Selected Resources</h3>
-  <div class="section-body">
-    <div class="materials-grid">
-      <a class="material-link" href="/cv/">
-        <span class="material-link-icon"><i class="fa-solid fa-file-lines"></i></span>
-        <span>
-          <strong>CV</strong>
-          <em data-i18n="home.materials.cv.summary">Academic background.</em>
-        </span>
-      </a>
-      <a class="material-link" href="/PMA/">
-        <span class="material-link-icon"><i class="fa-solid fa-route"></i></span>
-        <span>
-          <strong data-i18n="home.materials.pma">M2-PMA guide</strong>
-          <em data-i18n="home.materials.pma.summary">Course choices and personal experience from the 2025–2026 cohort.</em>
-        </span>
-      </a>
-      <a class="material-link" href="/mathreader/">
-        <span class="material-link-icon"><i class="fa-solid fa-book-open-reader"></i></span>
-        <span>
-          <strong>MathReader</strong>
-          <em>A macOS tool for reading and organizing mathematical papers.</em>
-        </span>
-      </a>
-      <a class="material-link" href="/misc/essays/measure-theory/">
-        <span class="material-link-icon"><i class="fa-solid fa-square-root-variable"></i></span>
-        <span>
-          <strong>Measure Theory Notes</strong>
-          <em data-i18n="home.materials.notes.summary">Personal notes, still in progress.</em>
-        </span>
-      </a>
-    </div>
+    <article class="ui-card ui-exp ui-span-4">
+      <div class="ui-exp-head">
+        <img class="ui-logo" loading="lazy" decoding="async" src="/assets/img/ljll-logo.jpg" alt="LJLL logo" />
+        <div>
+          <p class="ui-exp-kind">L3 Research Internship</p>
+          <p class="ui-exp-period" data-i18n="home.research.l3.period">February–May 2024</p>
+        </div>
+      </div>
+      <h3 class="ui-exp-topic">Collective motion modeling</h3>
+      <p class="ui-exp-meta">Sorbonne Université, Paris</p>
+      <p class="ui-exp-meta"><em data-i18n="home.research.supervision">Supervisor:</em> <a href="https://sites.google.com/site/dianepeurichard/home/" target="_blank" rel="noopener noreferrer">Diane PEURICHARD</a></p>
+      <div class="ui-exp-actions">
+        <a class="ui-pill-link" href="/interships/StageL3/rappot.pdf" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-file-pdf"></i> Report</a>
+        <a class="ui-pill-link" href="/interships/StageL3/diapo.pdf" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-file-powerpoint"></i> Slides</a>
+      </div>
+    </article>
+
+    <header class="ui-section-head" id="materials">
+      <h2>Selected Resources</h2>
+    </header>
+
+    <a class="ui-card ui-res ui-span-3" href="/cv/">
+      <span class="ui-res-icon" aria-hidden="true"><i class="fa-solid fa-file-lines"></i></span>
+      <span class="ui-res-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
+      <span class="ui-res-text">
+        <strong>CV</strong>
+        <em data-i18n="home.materials.cv.summary">Academic background.</em>
+      </span>
+    </a>
+    <a class="ui-card ui-res ui-span-3" href="/PMA/">
+      <span class="ui-res-icon" aria-hidden="true"><i class="fa-solid fa-route"></i></span>
+      <span class="ui-res-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
+      <span class="ui-res-text">
+        <strong data-i18n="home.materials.pma">M2-PMA guide</strong>
+        <em data-i18n="home.materials.pma.summary">Course choices and personal experience from the 2025–2026 cohort.</em>
+      </span>
+    </a>
+    <a class="ui-card ui-res ui-span-3" href="/mathreader/">
+      <span class="ui-res-icon" aria-hidden="true"><i class="fa-solid fa-book-open-reader"></i></span>
+      <span class="ui-res-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
+      <span class="ui-res-text">
+        <strong>MathReader</strong>
+        <em>A macOS tool for reading and organizing mathematical papers.</em>
+      </span>
+    </a>
+    <a class="ui-card ui-res ui-span-3" href="/misc/essays/measure-theory/">
+      <span class="ui-res-icon" aria-hidden="true"><i class="fa-solid fa-square-root-variable"></i></span>
+      <span class="ui-res-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
+      <span class="ui-res-text">
+        <strong>Measure Theory Notes</strong>
+        <em data-i18n="home.materials.notes.summary">Personal notes, still in progress.</em>
+      </span>
+    </a>
+
   </div>
 </div>
 

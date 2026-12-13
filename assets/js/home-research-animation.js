@@ -11,12 +11,12 @@
   'use strict';
 
   window.addEventListener('DOMContentLoaded', function () {
-    var hero = document.querySelector('.home-hero');
+    var hero = document.querySelector('[data-hero]');
     var canvas = document.getElementById('homeResearchCanvas');
     var nextSection = document.getElementById('about-me');
     if (!hero || !canvas || !nextSection) return;
-    var copy = hero.querySelector('.home-hero-copy');
-    var portrait = hero.querySelector('.home-portrait');
+    var copy = hero.querySelector('[data-hero-copy]');
+    var portrait = hero.querySelector('[data-hero-portrait]');
 
     var context = canvas.getContext('2d');
     if (!context) return;
