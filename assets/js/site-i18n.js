@@ -724,6 +724,11 @@
       fr: "Naissance : 15 février 2001, Wuhan (Chine)",
       zh: "2001 年 2 月 15 日生于中国武汉",
     },
+    "cv.born_map": {
+      en: "Wuhan, where I was born, in central China",
+      fr: "Wuhan, ma ville natale, au centre de la Chine",
+      zh: "武汉，我的出生地，位于中国中部",
+    },
     "cv.doctoral.project": {
       en: "Doctoral project: <strong><em>Modèles d’Interfaces en Mécanique Statistique Mathématique</em></strong>.",
       fr: "Sujet de thèse : <strong><em>Modèles d’Interfaces en Mécanique Statistique Mathématique</em></strong>.",

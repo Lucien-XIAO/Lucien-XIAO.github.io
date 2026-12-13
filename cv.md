@@ -19,7 +19,55 @@ title: Curriculum Vitae
     <div class="cv-profile-line">
       <span data-i18n="cv.born">Born 15 February 2001, Wuhan, China</span>
     </div>
+    <figure class="cv-birth-map">
+      {% include wuhan-map.svg %}
+      <figcaption data-i18n="cv.born_map">Wuhan, where I was born, in central China</figcaption>
+    </figure>
   </header>
+
+  <style>
+    /* Locator map under the birth line: an outline of China with Wuhan marked.
+       Colours come from the site variables, so it follows light and dark. */
+    body.theme-claude .cv-birth-map { margin: 20px 0 0; max-width: 380px; }
+    body.theme-claude .cv-birth-map .cn-map-svg {
+      background: var(--site-surface);
+      border: 1px solid var(--site-border);
+      border-radius: var(--site-radius-lg);
+      display: block;
+      height: auto;
+      width: 100%;
+    }
+    body.theme-claude .cv-birth-map .cn-land {
+      fill: color-mix(in srgb, var(--site-accent) 12%, var(--site-surface));
+      stroke: var(--site-accent-line);
+      stroke-linejoin: round;
+      stroke-width: 1.6;
+    }
+    body.theme-claude .cv-birth-map .cn-ref-dot { fill: var(--site-muted); opacity: 0.55; }
+    body.theme-claude .cv-birth-map .cn-ref-label {
+      fill: var(--site-muted);
+      font-family: var(--site-font-text);
+      font-size: 21px;
+      font-weight: 500;
+    }
+    body.theme-claude .cv-birth-map .cn-wuhan-halo { fill: var(--site-accent); opacity: 0.18; }
+    body.theme-claude .cv-birth-map .cn-wuhan-dot {
+      fill: var(--site-accent);
+      stroke: var(--site-surface);
+      stroke-width: 2.4;
+    }
+    body.theme-claude .cv-birth-map .cn-wuhan-label {
+      fill: var(--site-text);
+      font-family: var(--site-font-display);
+      font-size: 27px;
+      font-weight: 600;
+    }
+    body.theme-claude .cv-birth-map figcaption {
+      color: var(--site-muted);
+      font-size: 12.5px;
+      margin-top: 8px;
+    }
+  </style>
 
   <section class="cv-document-section">
     <h2>Education</h2>
