@@ -13,3 +13,7 @@ phone_uri: "+33145171642"
 street: 61 avenue du Général de Gaulle
 city: 94000 Créteil, France
 building: Bâtiment P
+# Profile links shown beside the email on the homepage and listed in the
+# page metadata (head.html).
+github_url: https://github.com/Lucien-XIAO
+linkedin_url: https://www.linkedin.com/in/yuguang-xiao-00b1281ba/

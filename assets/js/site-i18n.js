@@ -2838,6 +2838,29 @@
     return "en";
   }
 
+  /* The visitor's browser languages, in their order of preference: the first
+     one the site is written in wins (null when none of them is). This only
+     decides a first visit. A language picked with the switcher, or given as
+     ?lang=, is stored and comes first from then on. */
+  function getBrowserLanguage() {
+    let candidates;
+    try {
+      candidates = window.navigator.languages && window.navigator.languages.length
+        ? Array.from(window.navigator.languages)
+        : [window.navigator.language || window.navigator.userLanguage || ""];
+    } catch (error) {
+      return null;
+    }
+
+    for (let index = 0; index < candidates.length; index += 1) {
+      const value = String(candidates[index] || "").toLowerCase();
+      if (value.startsWith("zh")) return "zh";
+      if (value.startsWith("fr")) return "fr";
+      if (value.startsWith("en")) return "en";
+    }
+    return null;
+  }
+
   function normalizeText(text) {
     return String(text || "").replace(/\s+/g, " ").trim();
   }
@@ -2883,6 +2906,14 @@
     const stored = storageGet(STORAGE_KEY);
     if (stored && SUPPORTED_LANGUAGES.includes(normalizeLanguage(stored))) {
       return normalizeLanguage(stored);
+    }
+
+    // No choice made yet: open in the visitor's browser language. An essay is
+    // the exception: it exists once per language, each at its own address, so
+    // there the address decides (the layout marks such pages).
+    if (document.documentElement.dataset.langFixed !== "true") {
+      const browserLanguage = getBrowserLanguage();
+      if (browserLanguage) return browserLanguage;
     }
 
     return normalizeLanguage(document.documentElement.dataset.defaultLang || document.documentElement.lang || "en");
@@ -3054,6 +3085,7 @@
 
   window.SiteI18n = {
     applyLanguage,
+    browserLanguage: getBrowserLanguage,
     getLanguage() {
       return currentLanguage;
     },

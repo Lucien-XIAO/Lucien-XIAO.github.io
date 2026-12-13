@@ -58,9 +58,9 @@
     "name": "Université Gustave Eiffel"
   },
   "sameAs": [
-    "https://lama-umr8050.fr/membres/xiao.yuguang",
-    "https://github.com/Lucien-XIAO",
-    "https://www.linkedin.com/in/yuguang-xiao-00b1281ba/"
+    {{ site.data.profile.lama_url | jsonify }},
+    {{ site.data.profile.github_url | jsonify }},
+    {{ site.data.profile.linkedin_url | jsonify }}
   ]
 }
 </script>
@@ -84,8 +84,8 @@
 <link rel="stylesheet" href="/assets/css/design-polish.css?v=2">
 {% unless page.layout == 'pma' %}<link rel="stylesheet" href="/assets/css/editorial.css?v=20">
 <link rel="stylesheet" href="/assets/css/refine.css?v=8">
-<link rel="stylesheet" href="/assets/css/soft.css?v=2">{% endunless %}
-<script src="/assets/js/site-i18n.js?v=102" defer></script>
+<link rel="stylesheet" href="/assets/css/soft.css?v=3">{% endunless %}
+<script src="/assets/js/site-i18n.js?v=103" defer></script>
 {% if page.mathjax %}
 <script>
   window.MathJax = {

@@ -21,10 +21,16 @@ description: Yuguang XIAO (肖煜光) — PhD student in mathematics at LAMA, Un
       <div class="ui-actions">
         <a class="ui-btn ui-btn-primary" href="/cv/" data-i18n="home.hero.cv">View CV</a>
         <a class="ui-btn" href="/pub/" data-i18n="home.hero.publications">Publications</a>
-        <button type="button" class="ui-email js-email-link" id="home-email"
-        data-contact-code="128-124-110-124-104-117-110-53-127-112-104-118-57-71-124-117-112-125-52-108-112-109-109-108-115-53-109-121"
-        data-email-target="#home-email" data-i18n-title="contact.reveal" data-i18n-aria-label="contact.reveal"
-        title="Copy email address" aria-label="Copy email address">yuguang.xiao2 [at] univ-eiffel.fr</button>
+        <span class="ui-contact">
+          <button type="button" class="ui-email js-email-link" id="home-email"
+          data-contact-code="128-124-110-124-104-117-110-53-127-112-104-118-57-71-124-117-112-125-52-108-112-109-109-108-115-53-109-121"
+          data-email-target="#home-email" data-i18n-title="contact.reveal" data-i18n-aria-label="contact.reveal"
+          title="Copy email address" aria-label="Copy email address">yuguang.xiao2 [at] univ-eiffel.fr</button>
+          <span class="ui-social">
+            <a href="{{ site.data.profile.github_url }}" target="_blank" rel="me noopener noreferrer" title="GitHub" aria-label="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
+            <a href="{{ site.data.profile.linkedin_url }}" target="_blank" rel="me noopener noreferrer" title="LinkedIn" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
+          </span>
+        </span>
       </div>
     </div>
     <div class="ui-hero-photo">

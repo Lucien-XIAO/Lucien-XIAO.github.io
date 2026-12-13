@@ -75,7 +75,13 @@
       if (storedLanguage) {
         routeTo(storedLanguage, false);
       } else if (currentPageLanguage === "zh") {
-        routeTo("en", false);
+        // First visit to the plain address, no choice made yet: the version
+        // in the visitor's browser language (Chinese stays here), otherwise
+        // English as before.
+        var browserLanguage = window.SiteI18n && window.SiteI18n.browserLanguage
+          ? window.SiteI18n.browserLanguage()
+          : null;
+        routeTo(browserLanguage || "en", false);
       }
     });
   })();

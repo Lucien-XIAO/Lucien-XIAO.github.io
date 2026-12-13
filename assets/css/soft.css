@@ -710,10 +710,12 @@
     min-width: 0;
   }
 
+  /* 16px is a full capsule while the line fits (the chip is 31px tall) and a
+     soft rectangle when a longer translation or a narrow screen wraps it. */
   #site .ui-eyebrow {
     align-items: center;
     background: var(--site-accent-soft);
-    border-radius: 999px !important;
+    border-radius: 16px !important;
     color: var(--site-accent-strong);
     display: inline-flex;
     font: 600 13px/1.3 var(--site-font-text);
@@ -801,6 +803,43 @@
   #site .ui-email:hover {
     background: var(--site-accent-soft);
     color: var(--site-accent-strong);
+  }
+
+  /* The email and the profile links travel together when the row wraps. */
+  #site .ui-contact {
+    align-items: center;
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 2px 8px;
+  }
+
+  #site .ui-social {
+    align-items: center;
+    display: inline-flex;
+    gap: 6px;
+  }
+
+  /* Round buttons, the size of the ones in the navigation bar. */
+  #site .ui-social a {
+    align-items: center;
+    background: var(--ui-control);
+    border-radius: 50% !important;
+    box-sizing: border-box;
+    color: var(--site-ink-soft);
+    display: inline-flex;
+    flex: none;
+    font-size: 16px;
+    height: 36px;
+    justify-content: center;
+    text-decoration: none;
+    transition: background-color 0.15s ease, color 0.15s ease, transform 0.15s ease !important;
+    width: 36px;
+  }
+
+  #site .ui-social a:hover {
+    background: var(--ui-ink);
+    color: var(--ui-on-ink);
+    transform: translateY(-1px);
   }
 
   #site .ui-hero-photo {
@@ -1385,6 +1424,16 @@
       right: -78px;
     }
 
+    /* The email and the two profile buttons share one line on a phone. */
+    #site .ui-contact {
+      column-gap: 6px;
+    }
+
+    #site .ui-email {
+      margin-left: 0;
+      padding: 0 6px;
+    }
+
     #site .ui-grid {
       gap: 14px;
     }
@@ -1481,12 +1530,6 @@
 
     #site .ui-hero-badge {
       right: -110px;
-    }
-
-    /* The status line wraps onto two lines here: a soft rectangle, not a
-       two-line capsule. */
-    #site .ui-eyebrow {
-      border-radius: 14px !important;
     }
 
     #site .ui-btn {
@@ -3515,6 +3558,7 @@
   .ui-hero-canvas,
   .ui-hero-badge,
   .ui-actions .ui-btn,
+  .ui-social,
   .ui-res-arrow,
   .ui-res-icon,
   .ui-tile-icon,
