@@ -41,25 +41,25 @@ title: Curriculum Vitae
       fill: color-mix(in srgb, var(--site-accent) 12%, var(--site-surface));
       stroke: var(--site-accent-line);
       stroke-linejoin: round;
-      stroke-width: 1.6;
+      stroke-width: 2.2;
     }
     body.theme-claude .cv-birth-map .cn-ref-dot { fill: var(--site-muted); opacity: 0.55; }
     body.theme-claude .cv-birth-map .cn-ref-label {
       fill: var(--site-muted);
       font-family: var(--site-font-text);
-      font-size: 21px;
+      font-size: 31px;
       font-weight: 500;
     }
     body.theme-claude .cv-birth-map .cn-wuhan-halo { fill: var(--site-accent); opacity: 0.18; }
     body.theme-claude .cv-birth-map .cn-wuhan-dot {
       fill: var(--site-accent);
       stroke: var(--site-surface);
-      stroke-width: 2.4;
+      stroke-width: 4;
     }
     body.theme-claude .cv-birth-map .cn-wuhan-label {
       fill: var(--site-text);
       font-family: var(--site-font-display);
-      font-size: 27px;
+      font-size: 42px;
       font-weight: 600;
     }
     body.theme-claude .cv-birth-map figcaption {
