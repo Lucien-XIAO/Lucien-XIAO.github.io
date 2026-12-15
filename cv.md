@@ -17,7 +17,7 @@ title: Curriculum Vitae
       <span>Probability & Mathematical Statistical Mechanics</span>
     </div>
     <div class="cv-profile-line">
-      <span data-i18n="cv.born">Born 15 February 2001, Wuhan, China</span>
+      <span data-i18n-html="cv.born">Born 15 February 2001, <a href="https://fr.wikipedia.org/wiki/Wuhan" target="_blank" rel="noopener noreferrer">Wuhan</a>, China</span>
     </div>
     <figure class="cv-birth-map">
       {% include wuhan-map.svg %}

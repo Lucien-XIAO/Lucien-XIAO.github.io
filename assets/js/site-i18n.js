@@ -745,9 +745,9 @@
       zh: "学术概况",
     },
     "cv.born": {
-      en: "Born 15 February 2001, Wuhan, China",
-      fr: "Naissance : 15 février 2001, Wuhan (Chine)",
-      zh: "2001 年 2 月 15 日生于中国武汉",
+      en: "Born 15 February 2001, <a href='https://fr.wikipedia.org/wiki/Wuhan' target='_blank' rel='noopener noreferrer'>Wuhan</a>, China",
+      fr: "Naissance : 15 février 2001, <a href='https://fr.wikipedia.org/wiki/Wuhan' target='_blank' rel='noopener noreferrer'>Wuhan</a> (Chine)",
+      zh: "2001 年 2 月 15 日生于中国<a href='https://fr.wikipedia.org/wiki/Wuhan' target='_blank' rel='noopener noreferrer'>武汉</a>",
     },
     "cv.born_map": {
       en: "Wuhan, where I was born, in central China",

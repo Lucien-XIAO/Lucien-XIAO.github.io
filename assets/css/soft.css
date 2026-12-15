@@ -2000,6 +2000,18 @@
     content: none;
   }
 
+  #site .cv-profile-line a {
+    color: var(--site-accent);
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    transition: color 0.15s ease;
+  }
+
+  #site .cv-profile-line a:hover {
+    color: var(--site-accent-strong);
+  }
+
   #site .cv-birth-map {
     align-self: center;
     grid-column: 2;
