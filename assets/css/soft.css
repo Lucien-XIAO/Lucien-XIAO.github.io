@@ -1372,7 +1372,7 @@
 
     /* News follows About at full width; the third internship closes its row. */
     #site #news,
-    #site .ui-exp + .ui-exp + .ui-exp {
+    #site .ui-exp.ui-span-4 + .ui-exp.ui-span-4 + .ui-exp.ui-span-4 {
       grid-column: 1 / -1;
     }
 

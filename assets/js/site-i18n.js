@@ -709,6 +709,21 @@
       fr: "Encadrement :",
       zh: "指导教师：",
     },
+    "home.research.supervisors": {
+      en: "Supervisors:",
+      fr: "Direction de thèse :",
+      zh: "导师：",
+    },
+    "home.research.phd.kind": {
+      en: "PhD Project",
+      fr: "Projet de thèse",
+      zh: "博士课题",
+    },
+    "home.research.phd.topic": {
+      en: "Interface Models in Mathematical Statistical Mechanics",
+      fr: "Modèles d’interfaces en mécanique statistique mathématique",
+      zh: "数学统计力学中的界面模型",
+    },
     "home.last_updated": {
       en: "Last updated:",
       fr: "Dernière mise à jour :",
