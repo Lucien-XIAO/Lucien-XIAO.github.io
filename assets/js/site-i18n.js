@@ -754,6 +754,11 @@
       fr: "Wuhan, ma ville natale, au centre de la Chine",
       zh: "武汉，我的出生地，位于中国中部",
     },
+    "cv.talk_slides": {
+      en: "Thesis presentation (PDF)",
+      fr: "Présentation de la thèse (PDF)",
+      zh: "博士论文报告（PDF）",
+    },
     "cv.doctoral.project": {
       en: "Doctoral project: <strong><em>Modèles d’Interfaces en Mécanique Statistique Mathématique</em></strong>.",
       fr: "Sujet de thèse : <strong><em>Modèles d’Interfaces en Mécanique Statistique Mathématique</em></strong>.",
