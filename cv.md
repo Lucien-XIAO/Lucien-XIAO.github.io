@@ -82,11 +82,7 @@ title: Curriculum Vitae
           </p>
           <p data-i18n="cv.doctoral.unit">Research unit: LAMA (CNRS, Université Gustave Eiffel & Université Paris-Est Créteil).</p>
           <p data-i18n-html="cv.doctoral.project">Doctoral project: <strong><em>Modèles d’Interfaces en Mécanique Statistique Mathématique</em></strong>.</p>
-          <p data-i18n="cv.doctoral.supervisors_plain">Supervisor: Arnaud LE NY (LAMA, Université Paris-Est Créteil). Co-supervisor: Pierre MONMARCHÉ (LAMA, Université Gustave Eiffel).</p>
-          <div class="action-links">
-            <a href="/publications/Talks/phd-project-introduction.pdf" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-file-powerpoint" aria-hidden="true"></i> <span data-i18n="cv.phd_intro">Introduction to my PhD project (PDF)</span></a>
-          </div>
-        </div>
+          <p data-i18n="cv.doctoral.supervisors_plain">Supervisor: Arnaud LE NY (LAMA, Université Paris-Est Créteil). Co-supervisor: Pierre MONMARCHÉ (LAMA, Université Gustave Eiffel).</p>        </div>
       </article>
 
       <article class="cv-entry">
