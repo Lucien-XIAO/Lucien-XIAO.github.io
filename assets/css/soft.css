@@ -2011,6 +2011,17 @@
     margin: 0 0 20px;
   }
 
+  /* The PDF download under the CV intro, a size below the homepage buttons. */
+  #site .cv-actions {
+    margin: 0 0 22px;
+  }
+
+  #site .cv-actions .ui-btn {
+    font-size: 15px;
+    min-height: 42px;
+    padding: 0 20px;
+  }
+
   #site .cv-profile-line {
     color: var(--site-muted);
     display: block;
@@ -3612,6 +3623,7 @@
   .ui-hero-canvas,
   .ui-hero-badge,
   .ui-actions .ui-btn,
+  .cv-actions,
   .ui-social,
   .ui-res-arrow,
   .ui-res-icon,

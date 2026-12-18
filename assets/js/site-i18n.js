@@ -784,6 +784,12 @@
       fr: "En cours",
       zh: "在职",
     },
+    // The PDF CV exists in English only, so the French and Chinese labels say so.
+    "cv.download_pdf": {
+      en: "Download PDF",
+      fr: "Télécharger le PDF (en anglais)",
+      zh: "下载 PDF（英文版）",
+    },
     "cv.employment.contract": {
       en: "Fixed-term doctoral contract (non-permanent position), since October 2026.",
       fr: "Contrat doctoral à durée déterminée (poste non permanent), depuis octobre 2026.",

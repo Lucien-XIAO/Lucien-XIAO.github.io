@@ -12,6 +12,9 @@ title: Curriculum Vitae
     <p class="cv-kicker">Curriculum Vitae</p>
     <h1>Education & Academic Background</h1>
     <p class="cv-lede">A concise record of my academic training and doctoral path.</p>
+    <p class="cv-actions">
+      <a class="ui-btn ui-btn-primary" href="/cv/Yuguang-XIAO-CV.pdf" download="Yuguang-XIAO-CV.pdf"><i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i><span data-i18n="cv.download_pdf">Download PDF</span></a>
+    </p>
     <div class="cv-profile-line" aria-label="Academic profile" data-i18n-aria-label="cv.academic_profile">
       <span>LAMA (UMR 8050) · Université Gustave Eiffel · Université Paris-Est Créteil</span>
       <span>Probability & Mathematical Statistical Mechanics</span>
