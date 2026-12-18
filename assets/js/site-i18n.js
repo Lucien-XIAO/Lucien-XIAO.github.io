@@ -779,6 +779,21 @@
       fr: "Wuhan, ma ville natale, au centre de la Chine",
       zh: "武汉，我的出生地，位于中国中部",
     },
+    "cv.employment.status": {
+      en: "Current",
+      fr: "En cours",
+      zh: "在职",
+    },
+    "cv.employment.contract": {
+      en: "Fixed-term doctoral contract (non-permanent position), since October 2026.",
+      fr: "Contrat doctoral à durée déterminée (poste non permanent), depuis octobre 2026.",
+      zh: "定期博士合同（非永久职位），自 2026 年 10 月起。",
+    },
+    "cv.employment.lab": {
+      en: "Laboratory: LAMA (UMR 8050).",
+      fr: "Laboratoire : LAMA (UMR 8050).",
+      zh: "所属实验室：LAMA（UMR 8050）。",
+    },
     "cv.doctoral.project": {
       en: "Doctoral project: <strong><em>Modèles d’Interfaces en Mécanique Statistique Mathématique</em></strong>.",
       fr: "Sujet de thèse : <strong><em>Modèles d’Interfaces en Mécanique Statistique Mathématique</em></strong>.",

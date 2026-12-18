@@ -2071,6 +2071,13 @@
     margin: 0 0 6px;
   }
 
+  /* A second section (Employment) is set off like Education is from the header. */
+  #site .cv-document-section + .cv-document-section {
+    border-top: 1px solid var(--site-border);
+    margin-top: 40px;
+    padding-top: 40px;
+  }
+
   #site .cv-entry {
     border: 0;
     border-top: 1px solid var(--site-border);
