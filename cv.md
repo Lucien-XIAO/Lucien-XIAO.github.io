@@ -17,6 +17,9 @@ title: Curriculum Vitae
       <span>Probability & Mathematical Statistical Mechanics</span>
     </div>
     <div class="cv-profile-line">
+      <span><i class="fa-brands fa-orcid cv-orcid-icon" aria-hidden="true"></i> ORCID <a href="{{ site.data.profile.orcid_url }}" target="_blank" rel="me noopener noreferrer">{{ site.data.profile.orcid_id }}</a></span>
+    </div>
+    <div class="cv-profile-line">
       <span data-i18n-html="cv.born">Born 15 February 2001, <a href="https://fr.wikipedia.org/wiki/Wuhan" target="_blank" rel="noopener noreferrer">Wuhan</a>, China</span>
     </div>
     <figure class="cv-birth-map">

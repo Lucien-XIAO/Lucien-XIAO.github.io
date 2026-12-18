@@ -2041,6 +2041,12 @@
     color: var(--site-accent-strong);
   }
 
+  /* ORCID's own green for its iD mark. */
+  #site .cv-orcid-icon {
+    color: #a6ce39;
+    margin-right: 2px;
+  }
+
   #site .cv-birth-map {
     align-self: center;
     grid-column: 2;
