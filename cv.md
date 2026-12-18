@@ -69,6 +69,25 @@ title: Curriculum Vitae
     }
   </style>
 
+  <!-- In France the PhD is also a salaried job (contrat doctoral), so it is listed here as well as under Education. -->
+  <section class="cv-document-section">
+    <h2 data-i18n="home.employment.title">Employment</h2>
+    <div class="cv-entry-list">
+      <article class="cv-entry">
+        <time datetime="2026" data-i18n="cv.doctoral.period">2026–Present</time>
+        <div class="cv-entry-content">
+          <h3><span data-i18n="home.hero.badge.role">Doctoral researcher</span> <span class="cv-status" data-i18n="cv.employment.status">Current</span></h3>
+          <p class="cv-institution">
+            <img class="cv-school-logo cv-school-logo-uge" src="/assets/img/uge-mark.svg" width="24" height="24" alt="" loading="lazy" decoding="async">
+            <span data-i18n="cv.doctoral.institution">Université Gustave Eiffel, Champs-sur-Marne</span>
+          </p>
+          <p data-i18n="cv.employment.contract">Fixed-term doctoral contract (non-permanent position), since October 2026.</p>
+          <p data-i18n="cv.employment.lab">Laboratory: LAMA (UMR 8050).</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
   <section class="cv-document-section">
     <h2>Education</h2>
     <div class="cv-entry-list">
@@ -128,25 +147,6 @@ title: Curriculum Vitae
             <span>Sorbonne Université, Paris</span>
           </p>
           <p>Completed the MIPI (Math, CS, Physics, Engineering) track in the first year, followed by a Physics Major and Mathematics Minor.</p>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <!-- In France the PhD is also a salaried job (contrat doctoral), so it is listed here as well as under Education. -->
-  <section class="cv-document-section">
-    <h2 data-i18n="home.employment.title">Employment</h2>
-    <div class="cv-entry-list">
-      <article class="cv-entry">
-        <time datetime="2026" data-i18n="cv.doctoral.period">2026–Present</time>
-        <div class="cv-entry-content">
-          <h3><span data-i18n="home.hero.badge.role">Doctoral researcher</span> <span class="cv-status" data-i18n="cv.employment.status">Current</span></h3>
-          <p class="cv-institution">
-            <img class="cv-school-logo cv-school-logo-uge" src="/assets/img/uge-mark.svg" width="24" height="24" alt="" loading="lazy" decoding="async">
-            <span data-i18n="cv.doctoral.institution">Université Gustave Eiffel, Champs-sur-Marne</span>
-          </p>
-          <p data-i18n="cv.employment.contract">Fixed-term doctoral contract (non-permanent position), since October 2026.</p>
-          <p data-i18n="cv.employment.lab">Laboratory: LAMA (UMR 8050).</p>
         </div>
       </article>
     </div>

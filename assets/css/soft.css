@@ -2071,7 +2071,7 @@
     margin: 0 0 6px;
   }
 
-  /* A second section (Employment) is set off like Education is from the header. */
+  /* The second section (Education, after Employment) gets a divider above it. */
   #site .cv-document-section + .cv-document-section {
     border-top: 1px solid var(--site-border);
     margin-top: 40px;
