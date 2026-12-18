@@ -29,6 +29,16 @@
       fr: "Doctorant contractuel",
       zh: "博士研究人员",
     },
+    "home.employment.title": {
+      en: "Employment",
+      fr: "Emploi",
+      zh: "工作经历",
+    },
+    "home.employment.phd.title": {
+      en: "Doctoral researcher (doctoral contract)",
+      fr: "Doctorant contractuel (contrat doctoral)",
+      zh: "博士研究人员（博士合同）",
+    },
     "home.hero.badge.since": {
       en: "Since October 2026",
       fr: "Depuis octobre 2026",

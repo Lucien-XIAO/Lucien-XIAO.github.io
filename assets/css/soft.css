@@ -1202,6 +1202,35 @@
     margin: 0;
   }
 
+  /* 6.7b Employment: logo, then dates, role and place, as in the timeline. */
+  #site .ui-job {
+    align-items: flex-start;
+    display: flex;
+    gap: 14px;
+  }
+
+  #site .ui-job .ui-logo {
+    box-shadow: 0 0 0 2px var(--site-accent), 0 0 0 6px var(--site-accent-soft);
+  }
+
+  #site .ui-job-text {
+    flex: 1;
+    min-width: 0;
+  }
+
+  #site .ui-job-title {
+    color: var(--site-text);
+    font: 600 16px/1.32 var(--site-font-text);
+    letter-spacing: -0.014em;
+    margin: 0 0 3px;
+  }
+
+  #site .ui-job-place {
+    color: var(--site-muted);
+    font: 400 14px/1.4 var(--site-font-text);
+    margin: 0;
+  }
+
   /* 6.8 Research experience. */
   #site .ui-exp {
     display: flex;
