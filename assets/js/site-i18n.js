@@ -2811,9 +2811,9 @@
       zh: '我于 2026 年 4 月 20 日至 7 月 20 日在 Université Paris-Est Créteil (UPEC) 完成了 M2 实习，跟随 <a href="https://perso.math.u-pem.fr/leny.arnaud/" target="_blank" rel="noopener noreferrer">Arnaud LE NY</a> 研究长程 Ising 模型。',
     },
     "home.news.lama_conference": {
-      en: "I presented my PhD project at the LAMA Conference (<a href=\"/publications/Talks/phd-project-introduction.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">slides</a>).",
-      fr: "J’ai présenté mon projet de thèse à la Conférence du LAMA (<a href=\"/publications/Talks/phd-project-introduction.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">diapositives</a>).",
-      zh: "我在 LAMA 学术会议上介绍了我的博士课题（<a href=\"/publications/Talks/phd-project-introduction.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">幻灯片</a>）。",
+      en: "I presented my PhD project at the LAMA General Assembly (<a href=\"/publications/Talks/phd-project-introduction.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">slides</a>).",
+      fr: "J’ai présenté mon projet de thèse à l’Assemblée générale du LAMA (<a href=\"/publications/Talks/phd-project-introduction.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">diapositives</a>).",
+      zh: "我在 LAMA 全体大会上介绍了我的博士课题（<a href=\"/publications/Talks/phd-project-introduction.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">幻灯片</a>）。",
     },
     "home.news.stat_mech_creteil": {
       en: "I attended <a href=\"https://statmechcreteil.sciencesconf.org/?lang=en\" target=\"_blank\" rel=\"noopener noreferrer\">Stat-Mech in Créteil 2026</a> on 8–9 October 2026 as an audience member.",
