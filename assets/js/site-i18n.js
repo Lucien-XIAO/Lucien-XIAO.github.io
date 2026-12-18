@@ -340,9 +340,9 @@
       zh: "在读",
     },
     "cv.doctoral.unit": {
-      en: "Research unit: LAMA (CNRS, UGE & UPEC).",
-      fr: "Unité de recherche : LAMA (CNRS, UGE et UPEC).",
-      zh: "研究单位：LAMA（CNRS、UGE 与 UPEC）。",
+      en: "Research unit: LAMA (UMR 8050, UGE & UPEC).",
+      fr: "Unité de recherche : LAMA (UMR 8050, UGE et UPEC).",
+      zh: "研究单位：LAMA（UMR 8050、UGE 与 UPEC）。",
     },
     "cv.research_team": {
       en: "Probability & Statistics research team",

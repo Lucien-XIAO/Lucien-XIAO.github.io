@@ -13,7 +13,7 @@ title: Curriculum Vitae
     <h1>Education & Academic Background</h1>
     <p class="cv-lede">A concise record of my academic training and doctoral path.</p>
     <div class="cv-profile-line" aria-label="Academic profile" data-i18n-aria-label="cv.academic_profile">
-      <span>LAMA · CNRS · Université Gustave Eiffel · Université Paris-Est Créteil</span>
+      <span>LAMA (UMR 8050) · Université Gustave Eiffel · Université Paris-Est Créteil</span>
       <span>Probability & Mathematical Statistical Mechanics</span>
     </div>
     <div class="cv-profile-line">
@@ -99,7 +99,7 @@ title: Curriculum Vitae
             <img class="cv-school-logo cv-school-logo-uge" src="/assets/img/uge-mark.svg" width="24" height="24" alt="" loading="lazy" decoding="async">
             <span data-i18n="cv.doctoral.institution">Université Gustave Eiffel, Champs-sur-Marne</span>
           </p>
-          <p data-i18n="cv.doctoral.unit">Research unit: LAMA (CNRS, Université Gustave Eiffel & Université Paris-Est Créteil).</p>
+          <p data-i18n="cv.doctoral.unit">Research unit: LAMA (UMR 8050, Université Gustave Eiffel & Université Paris-Est Créteil).</p>
           <p data-i18n-html="cv.doctoral.project">Doctoral project: <strong><em>Modèles d’Interfaces en Mécanique Statistique Mathématique</em></strong>.</p>
           <p data-i18n="cv.doctoral.supervisors_plain">Supervisor: Arnaud LE NY (LAMA, Université Paris-Est Créteil). Co-supervisor: Pierre MONMARCHÉ (LAMA, Université Gustave Eiffel).</p>        </div>
       </article>
