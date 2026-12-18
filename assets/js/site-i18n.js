@@ -35,9 +35,9 @@
       zh: "工作经历",
     },
     "home.employment.phd.title": {
-      en: "Doctoral researcher (doctoral contract)",
-      fr: "Doctorant contractuel (contrat doctoral)",
-      zh: "博士研究人员（博士合同）",
+      en: "Doctoral researcher · Fixed-term doctoral contract (non-permanent position)",
+      fr: "Doctorant contractuel · Contrat doctoral à durée déterminée (poste non permanent)",
+      zh: "博士研究人员 · 定期博士合同（非永久职位）",
     },
     "home.hero.badge.since": {
       en: "Since October 2026",
